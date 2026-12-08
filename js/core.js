@@ -37,7 +37,7 @@ window.DCE = window.DCE || {};
   /* ---------- data ---------- */
   D.data = null;
   D.loadData = async function () {
-    const files = { questions: "data/questions.json", topics: "data/topics.json", flashcards: "data/flashcards.json", config: "data/config.json" };
+    const files = { questions: "data/questions.json", topics: "data/topics.json", flashcards: "data/flashcards.json", config: "data/config.json", slides: "data/slides.json", abbreviations: "data/abbreviations.json" };
     if (location.protocol.startsWith("http")) {
       try {
         const out = {};
@@ -89,7 +89,7 @@ window.DCE = window.DCE || {};
     if (p.active === id) p.active = p.list[0].id;
     D.saveProfiles(p); D.progress = D.loadProgress(); return true;
   };
-  const emptyProgress = () => ({ v: 1, q: {}, calc: {}, cards: {}, exams: [], examDraft: null, created: Date.now() });
+  const emptyProgress = () => ({ v: 1, q: {}, calc: {}, cards: {}, slides: {}, exams: [], examDraft: null, created: Date.now() });
   D.loadProgress = function () {
     const raw = safeGet("dce:p:" + D.profiles().active);
     try { const p = raw ? JSON.parse(raw) : null; return p && p.v ? Object.assign(emptyProgress(), p) : emptyProgress(); } catch (e) { return emptyProgress(); }

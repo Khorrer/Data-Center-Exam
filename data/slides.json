@@ -1,0 +1,3075 @@
+[
+ {
+  "lecture": 1,
+  "file": "PowerPoint-1.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "The first big question",
+    "points": [
+     "Save money at the start → higher running costs; invest more at the start → higher energy efficiency, saves money in the long run.",
+     "Also decide: how high availability exactly, one vs. many data centers (scale, capacity, availability, disaster recovery), workload types (server/storage/networking), future growth, do it yourself or use suppliers."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Planning process",
+    "points": [
+     "Planning mistakes magnify and propagate through later deployment phases → delays, cost overruns, wasted time, compromised system.",
+     "Reference designs help avoid such mistakes (e.g. Schneider Electric Data Center Reference Designs)."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "Modeling software",
+    "points": [
+     "Useful for planning: CoolSim, 6SigmaDC, SketchUp."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Basic design requirements",
+    "points": [
+     "Support infrastructure · Plan and design · Location · Architecture."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "Critical support infrastructure",
+    "points": [
+     "Power source, HVAC (heating, ventilation, air conditioning), fire protection systems, raised floor systems, security systems."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "Power distribution backbone",
+    "points": [
+     "Maintenance and emergency shutdown switches at all entry points of the site.",
+     "Standard grounding system; signal reference grid (SRG) to reduce high-frequency impedance.",
+     "Higher-gauge wire for scalable electrical expansion; PDUs to integrate circuit breakers; equipment connections."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "UPS and generators",
+    "points": [
+     "UPS: sized to power all electrical equipment for at least 3-10 minutes during outages, sized for peak load, continuously operational to filter and condition the power.",
+     "Generators: required for outages longer than the UPS run time; plan maintenance, fuel contracts and scheduled tests in the design phase."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Air conditioning",
+    "points": [
+     "Maintain ambient temperature, relative humidity and static pressure within the raised floor.",
+     "Thorough airflow across the racks, no air leakage in the raised floor.",
+     "Use spot cooling, install multiple HVAC systems for redundancy, avoid centralized systems."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "Fire protection",
+    "points": [
+     "Detection: smoke alarms, heat detectors.",
+     "Suppression: automated firefighting systems (automated deployment of fire retardants), sprinkler systems."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Availability tiers",
+    "points": [
+     "Standardized by the Uptime Institute into 4 tiers.",
+     "Availability = probability that a system is functioning as planned at any given point in time.",
+     "Availability of IT alone is not enough – all supporting services must be at least at the same level."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Tier I",
+    "points": [
+     "Smaller companies; availability is a secondary factor.",
+     "Non-redundant capacity components, single non-redundant distribution network; no emergency power, no UPS, no double floors.",
+     "Maintenance on schedules; faults may paralyze operations.",
+     "99.67 % availability (28.8 h downtime/year), about 3000 €/kW. Example: university computing cluster (shutting down for maintenance is OK)."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Tier II",
+    "points": [
+     "Companies processing business online during business hours; occasional unavailability acceptable, but no data loss; delays not business-critical.",
+     "Redundant capacity components (N+1), single non-redundant distribution network.",
+     "UPS and double floors required.",
+     "99.75 % availability (22 h downtime/year)."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Tier III",
+    "points": [
+     "IT ready for operation and available around the clock.",
+     "Redundant capacity components (N+1) and multiple distribution networks (2N); usually only one path serves the servers at a time (redundant components in standby).",
+     "99.98 % availability (1.6 h ≈ 96 min downtime/year), about 6300 €/kW."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Tier IV",
+    "points": [
+     "Must also be fault tolerant.",
+     "Multiple independent, physically isolated systems, each with redundant capacity components, and multiple independent, diverse, active distribution paths simultaneously serving the IT (2N).",
+     "All IT equipment dual powered; redundant components are in active mode.",
+     "99.99 % availability (0.8 h ≈ 48 min downtime/year), about 10 000 €/kW."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "Cost of availability",
+    "points": [
+     "Higher availability = more security measures = higher costs.",
+     "Tier III → Tier IV: cost increase about 37 %.",
+     "A typical data center outage costs about 8000 $/minute, in total > 600 000 $."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Tier III+ in practice",
+    "points": [
+     "Most common approach: \"Tier III+\" – generators and cooling not completely redundant, but UPS duplicated.",
+     "Tier IV is overkill in Finland: the main grid is extremely reliable (no need to duplicate generators) and the cool climate allows direct cooling in an emergency."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Construction cost per MW (2026 benchmarks)",
+    "points": [
+     "Cost per MW: Enterprise/Tier II 8-10 M$, Colocation/Tier III 10-12 M$, Hyperscale/Tier IV 12-15 M$, AI-optimized 15-20+ M$.",
+     "Budget split of a typical data center: electrical & power 40-45 %, cooling 15-25 %, structure 10-15 %, site & civil 8-12 %, fire & safety 5-10 %, network & connectivity 5-8 %.",
+     "AI-optimized centers cost 50-100 % more per sq ft (liquid cooling, 30-50+ kW/rack density)."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Location and availability",
+    "points": [
+     "Location affects availability. Key areas: natural disasters, site-related and man-made risks, location and space planning in a building, proximity to emergency services and personnel.",
+     "Costs of urban vs. rural locations (electricity, cooling …), legal requirements (sensitive data), reachability and latency to customers (submarine cable map)."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "Natural disasters",
+    "points": [
+     "Rainfall, storms, snow, floods, tornadoes, earthquakes, tsunamis …"
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Site-related and man-made risks",
+    "points": [
+     "Population density and demand, power reliability, location of the transmission grid, proximity to a power substation.",
+     "Electromagnetic interference (EMI), radio-frequency interference (RFI), vibration (e.g. railroads).",
+     "High-risk neighbors: airports, prisons, chemical companies, freeways.",
+     "Utility and emergency services (power, water, telecom, sewer, gas, fire, hospital); building quality (age, wiring, electrical loads, insurance rating)."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "Space planning in a building",
+    "points": [
+     "Area for service and cooling equipment, chilled water, space for future expansion, adequate ceiling height, option for raised floor.",
+     "Delivery routes: loading docks, hall/aisle/door widths, freight elevator.",
+     "Floor load capability (batteries weigh about 1500-2000 kg/m²); sharing the building with others?"
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Server room dimensions",
+    "points": [
+     "About 2-3 m² floor space per rack: usually 1200 mm in front and 800 mm behind the rack; with multiple rows the requirement is halved in practice; plus room for fairways, installation and maintenance.",
+     "Room height at least 3000 mm; standard racks are 2000-2200 mm high; underfloor cooling needs at least 500 mm raised floor (Tier III+ > 1000 mm); remember cabling and airflow above the racks.",
+     "Space for supporting services: cooling devices, UPS with batteries, installation room.",
+     "Server room not next to the outer wall (basement can be problematic too), no windows."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "Raised floor",
+    "points": [
+     "Typical height 50-100 cm, needs a high room.",
+     "Carries power cabling, cool air delivery and water to the cooling devices; also protects from vibrations (earthquakes, nearby traffic).",
+     "Costs about 100-150 € per m² incl. installation."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "Perforated tiles",
+    "points": [
+     "Used with raised floors to guide the cool air to the devices."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Basement risks",
+    "points": [
+     "Think twice before putting a data center in the basement: fire upstairs (extinguishing water), floods – examples from Helsinki center and Mikkeli (4.7.2016, 5.9.2024)."
+    ]
+   },
+   {
+    "slide": 29,
+    "title": "Container / modular data center",
+    "points": [
+     "Example Rittal RiMatrix S: Single 6 = 60 kW n+1, Single 9 = 90 kW n+1, Double 6 = 120 kW n+1, Double 9 = 180 kW n+1.",
+     "Inner dimensions e.g. 7000 × 2750 × 2710 mm (Single 6)."
+    ]
+   },
+   {
+    "slide": 30,
+    "title": "Normal room vs. safety room",
+    "points": [
+     "Diagram comparing a normal room, a container and a safety room against threats: fire, extinguishing water, corrosive gases, vandalism, unauthorized access, electromagnetic interference, dust, falling debris, theft/burglary."
+    ]
+   },
+   {
+    "slide": 31,
+    "title": "Location costs",
+    "points": [
+     "Electrical rates, taxes, land and construction costs, skilled labor availability and cost, political climate, operating costs relative to other locations.",
+     "Climate (warm climate → more cooling), availability of cooling (river, lake, sea), overall business objectives."
+    ]
+   },
+   {
+    "slide": 32,
+    "title": "Electricity prices 2025",
+    "points": [
+     "Chart of wholesale electricity prices 2025 in EU, Norway and Switzerland (EUR/MWh; data Nord Pool & Energy-Charts). The Nordic countries are at the low end."
+    ]
+   },
+   {
+    "slide": 33,
+    "title": "Grid connection waiting time",
+    "points": [
+     "Estimated waiting time for new data centers: Finland 2.5-3 years, Italy 3, Spain 5, Norway 2-7, Germany 7, UK 8, Ireland 8+, Netherlands 8+ (National Roadmap for Data Centres, 2025)."
+    ]
+   },
+   {
+    "slide": 34,
+    "title": "Sustainability metrics",
+    "points": [
+     "PUE (Power Usage Effectiveness): ratio of total energy (IT + cooling and other facility use) to IT energy – the lower, the better.",
+     "REF (Renewable Energy Factor): share of renewable energy in consumption.",
+     "WUE (Water Usage Effectiveness): water consumption relative to computing power – the smaller, the better.",
+     "ERF (Energy Reuse Factor): share of reused energy – the higher, the better."
+    ]
+   },
+   {
+    "slide": 35,
+    "title": "Finland in EU comparison",
+    "points": [
+     "Finland is EU's best in REF and WUE, EU's second best in PUE and ERF (Borderstep Institute)."
+    ]
+   },
+   {
+    "slide": 36,
+    "title": "Data centers in Finland",
+    "points": [
+     "Why so many data centers in Finland? Finnish data center map, Google Hamina, Compute Nordic Mikkeli data center, European data center rankings by country."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 2,
+  "file": "PowerPoint-2.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Why redundant power",
+    "points": [
+     "Redundant power supply is one part of data center reliability aiming at high availability; consumers demand 24/7 (internet, video on demand, social media, online shopping, e-mail).",
+     "Interruption in process industry can cause severe material loss (millions in the worst case).",
+     "Some applications need continuous power for safety: air traffic control, hospitals, authority networks, military.",
+     "1 hour of downtime can cost tens of millions in lost revenue for a credit card company or other financial institution."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Typical redundant power distribution",
+    "points": [
+     "Double-conversion UPS: power line → AC/DC → battery → DC/AC → server PSU (AC/DC) → motherboard; bypass switch around the UPS.",
+     "2N fully redundant: utility grid A and grid B, each with main power panel, back-up generator, automatic transfer switch, power panel, MBP, UPS, PDU with branch circuit breakers, and a rack PDU feeding the same rack."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "Redundancy in distribution level (cooling)",
+    "points": [
+     "The cooling unit is fed from two power sources (Power A, Power B) and two cooling circuits (Cooling A, Cooling B)."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Redundancy in distribution level (UPS)",
+    "points": [
+     "Vertical modularity = internal UPS design (more modules inside one UPS).",
+     "Horizontal modularity = more UPS systems side by side (N, N+1, 2N …)."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "Redundancy areas",
+    "points": [
+     "Redundant power supply, redundant cooling, redundant I/O."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "Backup power and A/B feeds",
+    "points": [
+     "Backup power: UPS of different types, battery banks, diesel generators.",
+     "Avoid single points of failure also in power: all electrical elements (incl. backup) are typically fully duplicated.",
+     "Critical servers connect to both the A-side and B-side (sometimes C-side) power feeds."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "What is a UPS",
+    "points": [
+     "\"Combination of convertors, switches and energy storage devices (such as batteries), constituting a power system for maintaining continuity of load power in case of input power failure.\"",
+     "Input power failure = voltage and frequency outside specs, or distortion/interruptions outside limits.",
+     "Server PSUs tolerate about 15-27 ms outage; all UPSs switch within 10 ms (usually ~2-5 ms).",
+     "UPS is like insurance; it is part of the whole power delivery system, which must be designed to be compatible."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "UPS topologies",
+    "points": [
+     "Off-line (standby): \"system or data loss is an inconvenience\".",
+     "Line-interactive: \"system or data loss is a serious problem\".",
+     "On-line: \"system or data loss is unacceptable\"."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "Eaton UPS series",
+    "points": [
+     "Eaton (the biggest UPS manufacturer) classifies its UPS products into three series based on protective specifications."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "UPS size classes",
+    "points": [
+     "Home and work computers: 500-2000 VA, single phase (small businesses, consumers).",
+     "Network & server UPS: 500-60 000 VA, single and 3-phase (IT in small/medium companies).",
+     "Data center & facility UPS: 8000-1 100 000 VA, single and 3-phase (data centers, hospitals, process industry, medium/large companies)."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "kVA vs. kW",
+    "points": [
+     "kVA = apparent power, total power in use; in a 100 % efficient system kW = kVA.",
+     "kW = actual/working power converted into useful output.",
+     "UPS commonly designed with power factor 0.9: a 1 kVA UPS can power 900 W."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "UPS efficiency at low load",
+    "points": [
+     "UPS systems are rarely loaded at full capacity.",
+     "Below 40 % of the full load rating, UPS efficiency decreases → higher overall energy consumption."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "VMMS (Variable Module Management System)",
+    "points": [
+     "Load is concentrated on the required number of power modules; the others are suspended with minimal idle losses; the system starts/suspends modules automatically.",
+     "Suspended modules are rotated monthly for equal running hours.",
+     "Lower stress in suspend state → longer lifetime and higher MTBF."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "ESS / Eco mode (Energy Saver System)",
+    "points": [
+     "If mains conditions allow, all power modules are suspended and the load runs via static bypass.",
+     "Mains and output voltage monitored continuously; reacts in < 2 ms on interruption.",
+     "Efficiency > 99 % and longer UPS module lifetime."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "Eco mode and grid support",
+    "points": [
+     "Eco mode saves lots of electricity in the long run.",
+     "Data centers can support the grid and be compensated: the UPS helps energy providers balance sustainable energy demand (e.g. Eaton UPS-as-a-Reserve)."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Batteries",
+    "points": [
+     "Batteries provide energy for the inverter during mains failure; back-up time depends on battery size and health. Typical 3-8 minutes.",
+     "Sometimes 60 s is enough (concentrate VMs, power off servers); Facebook Luleå: 4 min 30 s, then other data centers take over.",
+     "Lead acid is still the most common; NiCd, SoNick, lithium are more expensive.",
+     "Other storage: ultracapacitors, flywheels (kinetic), pressurised air, fuel cells – for high power and short duration, not large energy amounts."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Battery lifetime",
+    "points": [
+     "Lead acid battery life halves with every 10 °C temperature increase. Servers use 24-27 °C intake air – too warm → separate air-conditioned battery room, optimal 20-22 °C.",
+     "Specs are measured in optimal conditions: 5-year battery lasts ~3 years, 10-year battery ~7 years; wet batteries 15-20 years (need water added).",
+     "Depth of discharge heavily impacts cycle life.",
+     "End of practical life = capacity dropped to 80 % of nominal."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Other battery technologies",
+    "points": [
+     "Nickel cadmium: high power rating, wide temperature range, long life – but expensive, high self-discharge.",
+     "Sodium: wide temp range, many cycles, long life, 100 % recyclable – but expensive, internal temp 250-300 °C (long warm-up, uses energy).",
+     "Lithium-ion polymer: wide temp range, many cycles, long life, fast recharge – but expensive, safety concerns.",
+     "Ultra(super)capacitors: excellent for cyclic operation, fast discharge/recharge, long life – but backup only for seconds, expensive."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "UPS design tips",
+    "points": [
+     "Design for scalability: day-one load is often far from the final design load; adding modules is faster and easier than replacing the whole UPS.",
+     "Don't select from the catalog yourself – give requirements (power, supply time) to the UPS provider to optimize it."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Battery in each server",
+    "points": [
+     "Alternative to large UPS: each server has its own 12 V battery (e.g. \"the Google server\").",
+     "Cheaper; costs scale directly with the number of servers.",
+     "Requires a special motherboard and power supply unit."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "Flywheel",
+    "points": [
+     "Stores energy kinetically, not chemically.",
+     "Pros: \"unlimited\" cycles (cyclic operation, peak shaving), −20 to +40 °C, high power density, compact and light, constant DC output, lifetime up to 20 years, low maintenance.",
+     "Cons: back-up time much shorter than batteries (typically < 1 minute, sometimes seconds); expensive – used where lead acid cannot be used and short ride-through is needed."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Generators",
+    "points": [
+     "Battery/flywheel UPS lasts minutes (up to tens of minutes); generators cover longer outages. Most use diesel; tank size determines supply length; keep fresh diesel; avoid biodiesel; test regularly.",
+     "Open generator: 11-3300 kVA, indoor, needs exhaust pipe and ventilation.",
+     "Protected generator: 11-500 kVA, outdoor, ready to use, operated from outside the case.",
+     "Container-based generator: 600-2250 kVA, outdoor, ready to use, operated from inside the container."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "Example: XAMK generators",
+    "points": [
+     "Photo of the XAMK generator enclosure next to Restaurant Talli."
+    ]
+   },
+   {
+    "slide": 27,
+    "title": "Rotary UPS + diesel (DRUPS)",
+    "points": [
+     "Mains OK: the generator with a mass acts as a motor and stores kinetic energy in a flywheel.",
+     "Mains fails: flywheel energy drives the generator → supply continues without interruption.",
+     "Mains does not return quickly: the flywheel jump-starts the diesel engine, which keeps the generator rotating."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 3,
+  "file": "PowerPoint-3.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "What is a server",
+    "points": [
+     "A physical computer dedicated to running one or more services for users of other computers on the network; most differences to a desktop are software related.",
+     "Roles: application, database, file, mail, print, web, DHCP, DNS, Active Directory, virtualization server …"
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Server vs. desktop hardware",
+    "points": [
+     "Same basic components (motherboard, CPU, memory, storage, PSU), but a more complex environment and more advanced components.",
+     "Built for reliability and easy maintenance (low price is not the main factor): higher build quality, all critical components duplicated.",
+     "Several CPUs (dual/quad) and more RAM (e.g. a 12 TB server); different storage needs (SCSI, iSCSI, FC, SAS, NL-SAS, RAID, SAN, NAS).",
+     "Power efficiency very important; different form factors for rack mounting and denser installation."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "PC hardware",
+    "points": [
+     "Picture: motherboard with CPU + cooler, memory, power supply, optical drive, hard disk, expansion card."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Motherboard",
+    "points": [
+     "Physically connects the components, allows and controls communication through buses, provides electricity to many components.",
+     "Often contains integrated video, sound and network interface card."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "Desktop form factors",
+    "points": [
+     "ATX: most common in desktop PCs; MicroATX for small PCs (cash registers, home theater); Mini-ATX smaller still (small desktops, car computers).",
+     "BTX: successor of ATX, better ventilation, common in pre-made systems.",
+     "VIA EPIA series (integrated VIA CPUs, small, low power → embedded PCs): Mini-ITX, Nano-ITX, Pico-ITX, Mobile-ITX."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "Server motherboard form factors",
+    "points": [
+     "Mostly ATX or ATX-compatible: Extended ATX (EATX) – common in rack servers, two or more CPUs, upper mounting holes match ATX.",
+     "SSI (Server System Infrastructure) CEB, EEB, MEB, TEB: two or more CPUs, same mounting holes and I/O area as ATX.",
+     "(S)WTX: large, multiple CPUs, not ATX-compatible."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "Server motherboard examples",
+    "points": [
+     "Pictures: a 4-socket and a 2-socket server board with many DIMM slots."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Riser card",
+    "points": [
+     "Rack cases may be too slim for normal expansion cards.",
+     "A riser card lets two or three PCI cards be installed horizontally, so ATX boards can be used in 1U/2U systems; the remaining motherboard slots can then not be used."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "CPU",
+    "points": [
+     "The \"brain\": executes software. PC CPUs are x86-compatible (Intel, AMD), nowadays 64-bit.",
+     "32-bit CPU addresses 2³² bytes (4 GB); 64-bit addresses 2⁶⁴ bytes (16 exabytes); wider buses → faster data processing.",
+     "Multi-core: several cores on one chip multiply potential performance (if OS and software use them); some parts (bus interface, L2 cache) may be shared."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Server CPUs",
+    "points": [
+     "Main difference servers vs. workstations: support for multiple CPU sockets.",
+     "Consumer Intel/AMD: multiple cores, single-socket only.",
+     "Server Intel Xeon / AMD EPYC: more cores (currently up to 144), interconnect to schedule processes across processors, larger cache."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Multi-CPU scaling",
+    "points": [
+     "NUMA-aware workload: 2 CPUs 1.9-1.95× (~95 %), 4 CPUs 3.6-3.8× (~90 %), 8 CPUs 6.8-7.4× (~85 %+).",
+     "NUMA-unaware / high contention: 2 CPUs 1.3-1.6×, 4 CPUs 2.0-2.5×, 8 CPUs 2.5-3.5×."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Memory hierarchy",
+    "points": [
+     "Top: faster, smaller capacity, more expensive. Bottom: slower, higher capacity, less expensive."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Main memory",
+    "points": [
+     "SRAM (cache, integrated in the CPU, balances speed differences) and SDRAM (working memory, typically DDR5, holds running programs and data).",
+     "Directly accessible by the CPU, much faster but much more expensive per capacity than mass storage.",
+     "Volatile → not suitable for long-term storage."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Server memory features",
+    "points": [
+     "ECC, larger supported RAM amount, mirrored memory (like RAID-1 RAM), hot-spare memory, multiple CPUs accessing memory."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "ECC memory",
+    "points": [
+     "Memory controller and modules must support it (one extra chip per 8 chips).",
+     "Parity check before and after read/write; detects and repairs single-bit errors without stopping the system; multi-bit errors still give a parity error (very rare).",
+     "Minimizes memory corruption at reasonable cost → should always be used in servers."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Hard vs. soft errors",
+    "points": [
+     "Hard errors: fabrication defects, cannot be corrected → module must be replaced.",
+     "Soft errors: electrical disturbances, single bit flips corrected by ECC.",
+     "Causes of soft errors: cosmic rays (~5× per km altitude), high memory speed, high memory density, electrical interference."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Memory mirroring",
+    "points": [
+     "\"RAID-1 for RAM\": contents written to two banks of identical modules; a faulty bank is taken offline, the other used exclusively.",
+     "Controller handles failover without the OS noticing → prevents unscheduled downtime.",
+     "Not very common because modules are reliable and ECC prevents most trouble."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Hot-spare and hot-swap memory",
+    "points": [
+     "Hot spare: an extra module not used normally; replaces a faulty bank. Worst case: crash, automatic reboot, then the spare comes online. Cheaper – only one extra module.",
+     "Hot-swappable memory: replace faulty RAM without shutting down the server."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "SMP memory bottleneck",
+    "points": [
+     "CPUs are much faster than memory; waiting for memory wastes time.",
+     "With SMP (Symmetric Multi-Processing) a memory location can be accessed by only one CPU at a time.",
+     "Fine in desktops (one CPU), a problem in servers: e.g. 4 CPUs × 8 cores = 32 cores competing for memory and bus."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "NUMA",
+    "points": [
+     "Designed to surpass SMP scalability limits: cores and memory are partitioned into NUMA nodes, usually one node per CPU (not per core)."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "Optimal NUMA",
+    "points": [
+     "Memory and thread allocation within the same node; memory populated in each node.",
+     "One node per CPU prevents CPUs competing for memory and makes memory management more efficient (smaller amount per CPU)."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Non-optimal NUMA",
+    "points": [
+     "Imbalanced system: allocations across nodes, multiple node hops, odd number of DIMMs, too little memory, a node with no local memory (worst case).",
+     "Accessing a non-local node is usually not a problem, but local requests are much faster."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "Mass storage",
+    "points": [
+     "Non-volatile, greater capacity and lower price per MB than RAM, much slower.",
+     "Magnetic (HDD, tape), memory (SSD/flash), optical (CD, DVD, Blu-ray)."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "Server drives",
+    "points": [
+     "Servers used SCSI instead of IDE/ATA: faster, 15 drives per channel, hot-swap.",
+     "SAS has mostly replaced SCSI: 128 directly attached devices per controller (up to 16 384 with 128 port expanders), cables up to 8 m, multipath I/O (dual-port drives → redundancy).",
+     "SATA when price/capacity matters and speed is not crucial; consumer SATA not reliable enough → near-line SAS (NL-SAS) as compromise.",
+     "SSD when high IO rate matters and capacity demand is lower; watch flash write bottlenecks and wear."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Server storage controllers",
+    "points": [
+     "No firmware-based on-board SATA RAID that uses CPU cycles.",
+     "Dedicated ASICs, lots of cache (even GBs), advanced RAID (5, 6, 10), interfaces to external storage."
+    ]
+   },
+   {
+    "slide": 27,
+    "title": "SAN connection",
+    "points": [
+     "The chassis limits the number of drives → connect to SANs via Fibre Channel or iSCSI.",
+     "iSCSI: cheaper, uses Ethernet. Fibre Channel: faster, needs own fiber interfaces, cabling and switches."
+    ]
+   },
+   {
+    "slide": 28,
+    "title": "Optical discs",
+    "points": [
+     "Data in microscopic pits on a reflective layer along a continuous spiral, read by a laser.",
+     "Spiral length: CD 4-6 km, single-layer DVD 12.6 km, double-layer DVD 25.2 km, single-layer BD 27 km, double-layer BD 54 km.",
+     "Rarely used in servers (some backup scenarios)."
+    ]
+   },
+   {
+    "slide": 29,
+    "title": "Video card",
+    "points": [
+     "Integrated (motherboard/CPU, cheaper, uses system RAM) or dedicated (own fast RAM, PCIe slot, more powerful).",
+     "Servers are usually inferior here; integrated video is adequate.",
+     "Exceptions: AI, machine learning, simulations, rendering, cloud gaming → server-grade GPUs (e.g. NVIDIA Data Center GPUs)."
+    ]
+   },
+   {
+    "slide": 30,
+    "title": "NIC (desktop)",
+    "points": [
+     "Joins computers into a LAN; most boards have an integrated NIC; most common LAN speed 1 Gbps.",
+     "Mobile devices have a wireless NIC (WNIC); desktops via USB or PCIe adapter."
+    ]
+   },
+   {
+    "slide": 31,
+    "title": "Server NICs",
+    "points": [
+     "Faster (typically 10 Gbps or more); several (4+) integrated adapters that can be teamed for fault tolerance.",
+     "Almost all support VLAN trunking (reconfigurations, virtual switches).",
+     "TCP Offload Engine: ~1 GHz of CPU is needed for TCP at Gigabit speed – offloaded from the CPU, less data over the buses.",
+     "Large buffers (features, small benefit for inter-VLAN routing). Wireless is rarely used with servers."
+    ]
+   },
+   {
+    "slide": 32,
+    "title": "Remote management",
+    "points": [
+     "Integrated component allows management even when the server is off: remote KVM, USB media redirection, remote power actions, health monitoring, embedded web server, dedicated management network.",
+     "Advantages: setup, monitoring, troubleshooting; no messy hardware KVM; remote data centers/branch offices/headless systems; lower management costs."
+    ]
+   },
+   {
+    "slide": 33,
+    "title": "Power supply unit",
+    "points": [
+     "Converts wall voltage (110/220 V) to DC (12 V, 5 V, 3.3 V); conditions power and bridges very brief drops.",
+     "Rated in watts of DC output: typically at least 300 W, high-end desktop up to 2 kW."
+    ]
+   },
+   {
+    "slide": 34,
+    "title": "Server power supply",
+    "points": [
+     "Desktops use standard ATX PSUs with Molex connectors; servers avoid cable clutter (cooling).",
+     "Drives powered via a backplane, fans plug into the mainboard, PSUs use PCB connectors → easy hot-swap.",
+     "Redundant PSUs: one fails, the other keeps the server running, replace while running. Data centers also supply racks with two separate circuits plus UPS and generators."
+    ]
+   },
+   {
+    "slide": 35,
+    "title": "Computer cases",
+    "points": [
+     "Desktop (horizontal, rare today), tower / mid-tower / mini-tower (upright), brick/cube (e.g. Mac Mini), laptop/notebook."
+    ]
+   },
+   {
+    "slide": 36,
+    "title": "Server form factors",
+    "points": [
+     "Small installations: tower and mid-tower. Larger installations: rack-mounted servers or blade servers."
+    ]
+   },
+   {
+    "slide": 37,
+    "title": "Tower servers",
+    "points": [
+     "Standalone upright case; used in smaller installations; standard PC hardware → cheap; better components possible.",
+     "Large data centers avoid them: lots of space, noisy, messy cabling reduces airflow, reliability issues with standard parts."
+    ]
+   },
+   {
+    "slide": 38,
+    "title": "Rack and rack unit",
+    "points": [
+     "Standardized mounting unit for servers, routers, switches. EIA-310 standard for 19\" equipment; opening between rails 17.72\" (450 mm); holes in groups of three.",
+     "1U = 1.75\" (44.5 mm); an 8U rack holds eight 1U devices.",
+     "Server racks commonly 600 mm wide, 1200 mm deep; networking racks 750 mm wide for cabling."
+    ]
+   },
+   {
+    "slide": 39,
+    "title": "Rack types",
+    "points": [
+     "Two-post frame and four-post frame."
+    ]
+   },
+   {
+    "slide": 40,
+    "title": "Open frame racks",
+    "points": [
+     "Pros: easy access, easy to assemble, low cost.",
+     "Cons: no physical security, equipment exposed, not for dense or high-heat setups (no airflow optimization)."
+    ]
+   },
+   {
+    "slide": 41,
+    "title": "Rack enclosures",
+    "points": [
+     "Doors, side panels and roof add security and force airflow through the equipment; options for cable management, PDUs, cooling, environmental monitoring.",
+     "Doors usually perforated; blanking panels (1, 2, 4, 8U) cover empty spaces so cool air does not bypass and mix with warm air.",
+     "Sizes e.g. 14U, 20U, 24U, 30U, 35U, 40U, 42U, 44U, 48U."
+    ]
+   },
+   {
+    "slide": 42,
+    "title": "Enclosure examples",
+    "points": [
+     "Pictures of rack enclosures and cable management."
+    ]
+   },
+   {
+    "slide": 43,
+    "title": "Rack server sizes",
+    "points": [
+     "Servers occupy whole-number U spaces (1U, 2U …), rarely fractional (1.5U).",
+     "Most servers are 1U or 2U; 4U and 8U when more resources are needed (more than two CPUs, several video cards, lots of storage)."
+    ]
+   },
+   {
+    "slide": 44,
+    "title": "Rack server components",
+    "points": [
+     "Labeled: memory module sockets, power module, storage drives, fan module, board-to-board, edge cards, input/output, integrated products."
+    ]
+   },
+   {
+    "slide": 45,
+    "title": "Example: HP ProLiant DL360 G5",
+    "points": [
+     "1U general purpose server for medium-to-high density: up to two quad-core Xeons, up to 32 GB DDR2 fully-buffered ECC DIMMs, two PCIe x8 slots, six 2.5\" SAS drives, dual Gigabit NICs with TOE, redundant fans standard, redundant power optional."
+    ]
+   },
+   {
+    "slide": 46,
+    "title": "DL360 front and rear view",
+    "points": [
+     "Front: hood cover, up to two CPUs, video connector, slide-out System Insight Display, removable fan modules, 18 DIMM slots (DDR3 RDIMM/UDIMM), redundant hot-plug PSUs, 2 PCIe slots.",
+     "Rear: PCIe slots, 2 power supply bays, iLO 3 NIC connector, serial and video connectors, 4 NIC connectors, USB."
+    ]
+   },
+   {
+    "slide": 47,
+    "title": "Inside layout",
+    "points": [
+     "Redundant fans at the front, storage controllers and CPUs right behind, then redundant PSUs, PCIe riser cage and RAM – every component oriented to optimize airflow."
+    ]
+   },
+   {
+    "slide": 48,
+    "title": "Air baffles",
+    "points": [
+     "Between fans and CPU heat sinks, maximize airflow through the heat sinks."
+    ]
+   },
+   {
+    "slide": 49,
+    "title": "SAS controller",
+    "points": [
+     "SmartArray P400 SAS controller under the air baffle; cache board with 256 MB plus a battery that preserves cache content during a power cut; two SAS cables to the drive backplane."
+    ]
+   },
+   {
+    "slide": 50,
+    "title": "Hot-plug drives",
+    "points": [
+     "2.5\" SAS/SATA hot-plug drives at the front; easy replacement; SAS and power via the disk backplane."
+    ]
+   },
+   {
+    "slide": 51,
+    "title": "CPU socket",
+    "points": [
+     "Xeon uses Socket J; notches on the heat sink ensure correct orientation; copper heat pipes inside."
+    ]
+   },
+   {
+    "slide": 52,
+    "title": "Internal USB",
+    "points": [
+     "USB stick can be used to update firmware during boot or install drivers during remote installation."
+    ]
+   },
+   {
+    "slide": 53,
+    "title": "Fans",
+    "points": [
+     "Fan trays at the front; six fans in redundant pairs; trays lift off the main board."
+    ]
+   },
+   {
+    "slide": 54,
+    "title": "RAM slots",
+    "points": [
+     "8 slots, up to eight 4 GB modules = 32 GB, aligned for airflow.",
+     "Installed in pairs into banks: slots 1 & 3 = bank A, 2 & 4 = bank B, etc."
+    ]
+   },
+   {
+    "slide": 55,
+    "title": "IPMI",
+    "points": [
+     "Intelligent Platform Management Interface controller on the motherboard (HP: \"Integrated Lights Out\").",
+     "Active whenever the server has power – manage the server even when switched off."
+    ]
+   },
+   {
+    "slide": 56,
+    "title": "Redundant PSUs",
+    "points": [
+     "At the back, locked with latches, connected to the motherboard via PCB connection."
+    ]
+   },
+   {
+    "slide": 57,
+    "title": "Rear ports",
+    "points": [
+     "Two NICs, keyboard, mouse, video, serial, two USB.",
+     "IPMI port above USB, plugged into a management network; web server for remote administration."
+    ]
+   },
+   {
+    "slide": 58,
+    "title": "Cable management arms",
+    "points": [
+     "Reduce cable clutter, improve airflow, swing back for access to rear ports."
+    ]
+   },
+   {
+    "slide": 59,
+    "title": "Front panel",
+    "points": [
+     "Pop-out panel gives an at-a-glance overview of server health; VGA and USB ports at the front."
+    ]
+   },
+   {
+    "slide": 60,
+    "title": "Blade servers",
+    "points": [
+     "Standard size, mounted in a chassis designed to be modular and minimize space and energy.",
+     "Chassis provides non-core services: power (multiple PSUs, UPS), cooling (fans, liquid), networking (interfaces, switching), storage (blades can have own storage)."
+    ]
+   },
+   {
+    "slide": 61,
+    "title": "Blade chassis",
+    "points": [
+     "Vendor proprietary – e.g. a Dell blade does not fit an HP chassis.",
+     "Holds multiple PSUs, multiple blades and other components (network adapters, storage and cooling modules)."
+    ]
+   },
+   {
+    "slide": 62,
+    "title": "Blade chassis front",
+    "points": [
+     "Full-height blade (2 slots), half-height blades, tape blade and storage blade linked to the adjacent server, blanking plates in empty slots for cooling, modular PSUs, LCD control panel (IP config, firmware updates)."
+    ]
+   },
+   {
+    "slide": 63,
+    "title": "Blade chassis rear",
+    "points": [
+     "Hot-swap fans in pairs, blanking plates, Virtual Connect Ethernet modules (shared uplinks), 4 Gb/s Fibre Channel passthroughs, switches, enclosure interlink ports (manage other chassis), power connectors."
+    ]
+   },
+   {
+    "slide": 64,
+    "title": "Rack vs. blade",
+    "points": [
+     "Rack servers are fully self-contained (own cooling, power …), minimum 1U.",
+     "Blades are thin modular boards lacking some components (provided by the chassis) → much smaller, higher density."
+    ]
+   },
+   {
+    "slide": 65,
+    "title": "Blade example",
+    "points": [
+     "Labeled blade: onboard storage, Xeon processor, Opteron processors (2), memory and sockets, front of blade, hot-swap connector."
+    ]
+   },
+   {
+    "slide": 66,
+    "title": "Storage blades",
+    "points": [
+     "Many drives in a small space; chassis can connect storage to blades directly or via a SAN."
+    ]
+   },
+   {
+    "slide": 67,
+    "title": "Blade management",
+    "points": [
+     "Management software configures everything at chassis level (servers, SAN, networking, I/O) – almost no physical changes needed."
+    ]
+   },
+   {
+    "slide": 68,
+    "title": "Blade pros and cons",
+    "points": [
+     "Pros: improved reliability (fewer components), density up to 128 servers in a 42U rack, minimal airflow obstruction, better power efficiency, hot-swappable blades, easier management.",
+     "Cons: each server much more expensive (overall cost can be lower for many servers), vendor lock-in, chassis heavy and awkward.",
+     "Only a couple of servers or saving money → forget blades."
+    ]
+   },
+   {
+    "slide": 69,
+    "title": "Blade vs. rack-mount comparison",
+    "points": [
+     "Blades: shared fans/PSUs/switching/storage, fewer cables, up to half the space, easy deployment by non-technical staff, hot-swap; but proprietary, and shared chassis cooling can cause issues.",
+     "Rack-mount: own PSU, fans, cables; more floor space, harder deployment; but more supplier choice, mixed components, many coolers, separate fans help cooling."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 4,
+  "file": "PowerPoint-4.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Why cooling",
+    "points": [
+     "Consuming electrical power generates heat – at chip, server, rack and room level.",
+     "Excess heat must be moved away, otherwise the room temperature rises until IT equipment shuts down or fails."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Rack power densities",
+    "points": [
+     "Typical full rack: 3-6 kW; high-performance servers: 8-12 kW; blade high density: > 20 kW; highest-density servers: > 30 kW.",
+     "GPU racks for AI: up to 200 kW, maybe a megawatt in the future.",
+     "Storage and communications equipment also consume a lot. Compare: a Finnish sauna heater is 6-9 kW."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "Sources and delivery of cooling",
+    "points": [
+     "Sources of cool: direct expansion (DX), adiabatic (mist or sponge), free cooling with air or water.",
+     "Delivery: liquids (water, oil, special fluids) or air (room cooling, cold/hot aisle containment, row cooling, rack cooling)."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Direct expansion (DX)",
+    "points": [
+     "Refrigerant vapour expansion/compression (RVEC) cycle cools the supply air directly. Four parts: evaporator, compressor, condenser, thermal expansion control device.",
+     "Evaporator absorbs heat by expanding refrigerant → compressor compresses it → condenser releases the heat → expansion device controls flow and pressure back to the evaporator.",
+     "Same as in fridges and freezers. In data centers: very inexpensive, simple to install, easy to extend – BUT uses lots of electricity → lower energy efficiency."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "Adiabatic / evaporative cooling",
+    "points": [
+     "\"Reducing heat through a change in air pressure caused by volume expansion.\" Used in evaporative coolers.",
+     "A large fan draws warm air through water-moistened pads; evaporation chills the air. Temperature controlled by airflow and mixing with warm return air; used water is directed out.",
+     "Water must be clean (normal cold tap water is enough). Advantage: lower electricity costs. Disadvantage: needs clean water → WUE. Direct evaporative cooling helps save water."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "Free air cooling",
+    "points": [
+     "Filter, humidify and bring cool outside air directly into the data center → reduce or eliminate CRAC use.",
+     "Works as long as the outside air is about 2 °C lower than needed in the server room.",
+     "Not entirely free: pumps, fans, air/water handling need repairs and maintenance; when too warm outside other cooling is needed → commonly used as a supplement."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "Free water cooling",
+    "points": [
+     "Cold water from a local river, lake or sea instead of a chiller-cooled closed loop – e.g. Google Hamina uses seawater.",
+     "Environmental effects must be considered. Extreme examples: Microsoft's underwater data center, Google's floating data center."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Traditional room air cooling",
+    "points": [
+     "Lower the air temperature in the server room. Servers take cool air (24-27 °C) at the front and blow hot air (about 35-40 °C) out of the back.",
+     "Hot air returns to the CRAC (computer room air conditioner) / CRAH (air handler), which cools it and blows it back, typically below the raised floor."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "CRAH structure",
+    "points": [
+     "Internal data room unit (above floor), internal fan base section (below floor), refrigerant hot gas discharge line, refrigerant liquid line, controller, external air/water cooled condenser, fan speed controller."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Room cooling",
+    "points": [
+     "Conditions room ambient air; for small/low-density installations (up to 4-6 kW per rack).",
+     "Air forced under the raised floor, perforated tiles let it rise to the rack fronts; hot air rises to the ceiling and returns to the CRAC; airflow is free in the room.",
+     "Limits: lower air pressure far from the CRAC, hot air mixes with cool air, top-of-rack servers get less cooling."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Aisle containment",
+    "points": [
+     "Containment panels prevent hot and cool air from mixing → efficient up to 15-20 kW per rack, prevents hot spots.",
+     "Too fast airflow may cause underpressure, reducing efficiency."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Cold aisle containment",
+    "points": [
+     "Focuses on cooling the IT equipment, not the entire room."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Hot aisle containment",
+    "points": [
+     "Captures server exhaust air and restricts it from entering the rest of the data center."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Hot vs. cold aisle containment",
+    "points": [
+     "Hot aisle containment: + fewer hot spots, less fan energy, higher densities with predictable capacity, max AC capacity, room stays cool (tapes and UPS in the same room), longer ride-through on cooling outage, flexible cool air guiding; − extra cost for aisle, lowered ceiling and air channel.",
+     "Cold aisle containment: + fewer hot spots, no lowered ceiling needed; − room too hot for tapes and UPS, uncomfortable for workers, needs high enough airflow, room already hot during a cooling outage."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "Row cooling",
+    "points": [
+     "Like room cooling, but a dedicated CRAC per row (or pair of rows) supplies all racks of that row.",
+     "Hot/cool compartments prevent mixing; more flexible – rows with different power densities get different-power CRACs."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "In-row cooling",
+    "points": [
+     "Unit placed between racks: draws exhaust air from the hot aisle, cools it, delivers it to the cold aisle → short direct return path (\"close coupled cooling\"), less fan energy.",
+     "No raised floor needed; cools the whole rack evenly, also top-of-rack servers."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "In-row cooler size",
+    "points": [
+     "About 30 cm wide; saves space (no separate CRACs), but more coolers are needed → higher costs."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "CRAC vs. in-row cooler",
+    "points": [
+     "CRAC: low/middle/high densities, easy to maximize total cooling, can be away from IT, broad selection with dual circuits; may need airflow guiding against hot spots, needs a high room.",
+     "In-row: close to heat source, open or contained, new and existing buildings, no raised floor needed, for rooms where air cannot be guided in the ceiling; about 30 % more expensive than CRAC, cannot be away from IT, cooler size limits power, more units for N+1, not all have humidifiers/heating, hard to fit into existing data centers."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "Rack cooling",
+    "points": [
+     "Most precise air cooling: cold air must pass through the servers, hot air must pass through the heat exchanger; thermally neutral to the room.",
+     "Shorter airflow paths than in-row → less fan energy; exhaust captured at its hottest point → maximum delta T.",
+     "Low density: fans on top/bottom of rack may be enough; high density: cooling inside the rack (can even be in office space). Needs more AC units and piping."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Liquid cooling",
+    "points": [
+     "Water is about 3000 times more effective at dissipating heat than air.",
+     "Cold water direct to the chip is extremely effective (AI, supercomputers, mainframes) – but installation and service are complex, leaks catastrophic.",
+     "Immersion: submerge devices in non-conductive mineral oil. Drawbacks: access during maintenance or failure, leaks."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "Summary of cooling strategies",
+    "points": [
+     "By power per rack: traditional open-area cooling (up to ~8 kW) → supplemented data center cooling → cold/hot aisle containment (~16-20 kW) → closed-loop cooling (up to ~40 kW) → chassis/component-level cooling, future technologies (> 40 kW)."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Humidity and purity",
+    "points": [
+     "Computers need control of humidity and purity (filtration), not only temperature.",
+     "Too high (> 60 % RH): tape and surface deterioration, condensation, corrosion, paper handling problems, gold and silver migration → component/board failure.",
+     "Too low (< 40 % RH): static electric discharges → corrupt data, damage hardware."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "Cooling failure",
+    "points": [
+     "You have some time to react: all material in the room is thermal storage (especially with hot aisle containment); larger volume → slower temperature rise; water tanks can be backup.",
+     "Chiller restart can take several minutes and is required after power outages.",
+     "Plan for the worst case (open doors and windows). Trouble starts when intake air reaches about 40-50 °C and components about 70 °C."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "Recommendations",
+    "points": [
+     "Ordinary AC is designed for people, not for concentrated IT heat; rapid temperature swings harm hardware (one reason hardware stays powered on).",
+     "Cool only what you need, move only the needed air (automatic fan speed), separate cold and hot sides.",
+     "Cool air as high as possible: 24-27 °C with < 1 °C variation. Hot air as high as possible (even > 40 °C) to maximize delta T. Avoid hot spots.",
+     "Cool water as high as possible (12 °C). Relative humidity about 40-55 % (20-60 % acceptable)."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Choosing a cooling system",
+    "points": [
+     "Cheapest is usually least efficient and flexible; most expensive is rarely the most efficient.",
+     "The best system can only be chosen after a sufficient requirement analysis of actual requirements and priorities."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 5,
+  "file": "PowerPoint-5.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Energy costs",
+    "points": [
+     "Power draw ranges from a few kW (rack in a closet) to hundreds of MW; some facilities have > 100× the power density of an office building.",
+     "IBM analysis over 20 years: operating costs are 3-6 times the original investment; energy is about 75-80 % of all operating costs."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Best practices",
+    "points": [
+     "Measure power usage accurately at all levels of the power delivery system → find ways to reduce it.",
+     "Each element at optimal efficiency; cool without chillers/electricity (free cool air/water); keep the data center as warm as possible.",
+     "Optimize power delivery: efficient UPS, avoid unnecessary voltage conversions."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "PUE (Power Usage Effectiveness)",
+    "points": [
+     "Standard ISO/IEC 30134-2:2021: ratio of total facility power to the power delivered to IT equipment.",
+     "PUE = total facility power / IT equipment power. Ideal PUE = 1 (100 % of electricity goes to IT).",
+     "Shows how much power drives IT vs. non-IT elements (power delivery, UPS, cooling, lighting)."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Why PUE matters",
+    "points": [
+     "Managers consider measuring PUE very important; high global power demand drives outright PUE competition.",
+     "Helps manage grid connection limits and efficient use of peak power; cooling plays a massive role (Uptime Institute survey 2021)."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "PUE trends",
+    "points": [
+     "Uptime Institute global survey: average annual PUE fell from 2.50 (2007) to about 1.98 (2011) and roughly 1.55-1.6 since then (≈1.58 in 2023).",
+     "Average PUE is better for newer facilities (≈1.45 at 1-5 years since commissioning) and worse for older ones (≈1.6+)."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "PUE values",
+    "points": [
+     "PUE 2.0 → 50 % of the energy goes to support equipment (overhead), 50 % to IT.",
+     "Average traditional data center ≈ 1.6; state of the art below 1.2; Google publishes its fleet average PUE."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "PUE limits and other metrics",
+    "points": [
+     "PUE does not measure how efficient the IT itself is – making IT more efficient actually makes PUE worse.",
+     "Peak PUE: total power needed on the hottest summer day at max capacity without redundant systems.",
+     "ERF (Energy Reuse Factor): reused waste heat / total energy, usually annual. ERE (Energy Reuse Effectiveness): combines infrastructure efficiency and reused heat in one metric.",
+     "DCiE = 1/PUE, efficiency in percent. WUE: like PUE but for water. CUE: carbon emissions (renewables → lower CUE).",
+     "Code of Conduct for UPS / for Data Centres (JRC, European Commission), EnergyStar (US label), LEED (green building ratings), Carbon Trust ECA (UK tax benefit)."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "EU Energy Efficiency Directive",
+    "points": [
+     "Directive (EU) 2023/1791, in force 10 Oct 2023; member states have two years to transpose it.",
+     "Data centers with total rated energy input over 1 MW must use waste heat or waste heat recovery, unless not technically or economically feasible (cost-benefit analysis)."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "Does efficiency matter? (example)",
+    "points": [
+     "Server 2500 €, 5 years, 400 W: 24 h × 365 = 8760 h × 0.4 kW = 3504 kWh/year × 0.15 €/kWh = 525.60 €/year.",
+     "With PUE 2.0: 1051.20 €/year; PUE 1.1: 578.16 €/year.",
+     "5 years: server alone 2628 €, PUE 2.0 5256 €, PUE 1.1 2890.80 € – power costs exceed the hardware price. Yes, it matters!"
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Computer efficiency trends",
+    "points": [
+     "Performance doubled every 1.5 years since the 1970s (100× per decade); energy efficiency (computations per kWh) also doubled every 1.5 years.",
+     "A MacBook Air at 1991 efficiency would last about 2.5 s on a full battery.",
+     "For servers, raw computing power is usually no longer the bottleneck; most operating costs are energy; energy-efficient ARM CPUs are often favored (not for computational workloads)."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Autoscaling",
+    "points": [
+     "Web demand fluctuates between peak and off-peak; fixed capacity for peak + disaster buffer leaves capacity unused off-peak.",
+     "Autoscaling: predict spikes from past patterns, test machines under real load, add servers before traffic rises and remove them when it slows, small cautious changes with safeguards.",
+     "Surplus capacity runs background tasks; unneeded servers powered off via IPMI (near-zero draw), remaining nodes run at higher utilization."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Resources",
+    "points": [
+     "Electricity in Finland is much cheaper for industry than for small consumers (Eurostat).",
+     "The Green Grid: energy efficiency tips and best practices. Open Compute Project: shared data center designs (e.g. Facebook)."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Google facts",
+    "points": [
+     "Google data centers use 50 % less energy than a typical data center; Google uses about 43.6 TWh/year (more than over 100 countries).",
+     "One search ≈ 0.0003 kWh (0.3 Wh) and 0.21 g CO₂; a car (11 l/100 km) emits 263 g/km ≈ 1250 queries; 200-400 searches ≈ a desktop PC running one hour.",
+     "Average Google PUE = 1.12 (world average 1.8)."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "AI energy use",
+    "points": [
+     "AI text prompt: 0.24-3.0 Wh (median Gemini 0.24 Wh; larger models 1.5-3.0 Wh); CO₂ 0.03 g (clean grid) up to 2-4 g; 10-30× more than a keyword search.",
+     "Complex reasoning / code tasks: 4-40 Wh, 10-20× a basic text response.",
+     "One AI image: 2.0-3.0 Wh, 1.5-2.0 g CO₂e ≈ fully charging a smartphone ≈ about 100 text prompts."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "Waste heat reuse",
+    "points": [
+     "Excess heat can warm offices, local buildings, greenhouses, swimming pools or a district heating grid.",
+     "Allows PUE even below 1.0 (with a free source of cold)."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Yandex Mäntsälä",
+    "points": [
+     "Keeps 5000 homes warm; built for local wind conditions, free air cooling, building optimized for airflow.",
+     "Exhaust air 37 °C (≈20 °C hotter than input); heat pump raises it so district heating gets 85 °C water.",
+     "Phase 1: 6 MW IT load, sells about 3.6 MW heat (≈20 GWh/year); carbon footprint reduced by 40 %."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Heat reuse in Finland",
+    "points": [
+     "Compute Nordic Mikkeli donates excess heat to Mikkeli district heating (new 165 MW AI data centre with Cerebras).",
+     "Fortum & Microsoft Espoo: excess heat to cover 40 % of district heating for 250 000 residents.",
+     "Academica: 2 MW data center in a WWII bomb shelter under Uspenski Cathedral, heats 500 homes / 1000 flats, saves about 170 000 €/year.",
+     "Telia Helsinki: carrier-neutral, max 24 MW IT, heat reuse for about 20 000 flats."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Other heat reuse ideas",
+    "points": [
+     "Biomass drying (RISE & ICE, Boden), greenhouses (WA3RM & atNorth Varde, 250 MW), aquaculture (Green Mountain lobster farm).",
+     "Power generation via Organic Rankine Cycle (Climeon), thermally driven cooling with absorption chillers (Aarhus hospital, 3 MW).",
+     "Wastewater (Helen Katri Vala, world's largest heat pump facility), snow melting (Japan).",
+     "Distributed heating: server radiators/boilers in homes (Nerdalize, Qarnot)."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 6,
+  "file": "PowerPoint-6.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Storage connections",
+    "points": [
+     "Drives always connect to a storage controller – located in the storage device, the host or a separate device.",
+     "Connection techniques: IDE/ATA, SATA, SCSI, SAS, NL-SAS, FC, iSCSI.",
+     "Tiers in the picture: SSD flash (fastest), SAS 10-15k RPM, NL-SAS 7k RPM, tape."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "SATA",
+    "points": [
+     "Replaces parallel ATA; point-to-point up to 1 m – no cable/port sharing, but needs multiple host ports.",
+     "Up to 16 Gbit/s; controllers on the motherboard with typically 2-6 ports; dedicated link over low-cost copper, small 7-pin connector.",
+     "Hot-pluggable. Meant for desktops, not recommended for servers."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "SCSI",
+    "points": [
+     "Standards for connecting peripherals since the 1980s; for years the most common server storage – better performance, expandability, compatibility than IDE/ATA.",
+     "High cost limited desktop use. Like IDE/ATA no longer used – replaced by SAS."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "SCSI client-server model",
+    "points": [
+     "Initiator (client, typically host adapter) issues commands; target (server, typically peripheral) executes them.",
+     "Each device has a logical unit number (LUN) for addressing devices that support read/write (tape drives, logical disks)."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "SAS",
+    "points": [
+     "Evolution of SCSI beyond Ultra 320; shares electrical/physical interface with SATA but works like SCSI (controller issues the commands, no IDE).",
+     "SATA drives can plug into most SAS controllers (native SATA or via expanders with SATA Tunneled Protocol, STP) – not recommended in servers.",
+     "Up to 65 536 devices through expanders; hot-swap, dual porting, full duplex, multipath I/O, device addressing, simplified protocol."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "SAS roadmap",
+    "points": [
+     "6 Gb/s SAS → 12 Gb/s SAS → 24G SAS → 24G+ SAS (timeline 2008-2029).",
+     "24G+ features: command duration limits, format with presets, logical depopulation, persistent connections, rebuild assist for SSDs, SlimSAS-HD connector; under consideration: SPDM, 64-bit CRC, fairness enhancements."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "Why not SATA in servers?",
+    "points": [
+     "1. Duty cycle: desktop SATA drives are designed for about 10-20 % use; server drives for much heavier use.",
+     "2. Don't mix drive types in a RAID array: consumer drives use different timeout values → IO problems.",
+     "3. SCSI command set is better for high performance: tagged command queuing, concurrent full-duplex data channels, multiple host support."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Rotational vibration (RV)",
+    "points": [
+     "Twisting/torquing action on a drive in a cabinet; sources: the drive's own actuation, other drives accessing data, external forces.",
+     "If not considered in the drive design, RV pushes the head off track → missed revolutions and transfer delays."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "SAS HDD vs. SATA HDD",
+    "points": [
+     "SAS: 10K/15K RPM → higher throughput; capacity up to 1.2 TB; high cost/MB; better components and testing; write cache off by default (reliable databases); RAID-optimized firmware (returns errors so partners can rebuild); richer reporting/recovery; long model/firmware availability.",
+     "SATA: 5400/5900/7200 RPM; capacity 30+ TB (more/larger platters → more vibration → higher failure rate); low cost/MB (more disks for the price); write cache on by default; retries to correct read errors (unwanted in RAID); large firmware changes after release."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Nearline SAS (NL-SAS)",
+    "points": [
+     "Hybrid: SAS interface and protocol, but SATA-like capacity and RPM (also called midline SAS).",
+     "Fits SAS storage appliances, SAS command set and queuing, large capacity, much lower price per GB than SAS or SSD, better components, less vibration, more reliable, lower RPM saves energy.",
+     "Good when you need lots of capacity at a reasonable price and performance is not key."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "SAS vs. SATA vs. NL-SAS summary",
+    "points": [
+     "SAS: higher transfer rates, better seek and I/O performance, more reliable (databases).",
+     "SATA: high capacity at low price, slower and less reliable (both addressable with RAID).",
+     "NL-SAS: mechanically like SATA but better in enterprise storage – much more common there than SATA."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "2.5\" drives becoming the norm",
+    "points": [
+     "One 3.5\" drive ≈ 10 W idle vs. two 2.5\" drives ≈ 3 W idle each; 2.5\" enclosures hold more drives."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "SSD",
+    "points": [
+     "Have mostly replaced SAS HDDs: higher capacity, similar/lower price per GB, much faster access time.",
+     "Main problem: limited flash cell lifetime (write wear) – more durable SSDs exist for servers.",
+     "Capacity grows steadily, but probably won't replace HDDs for very large data amounts."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "NVMe",
+    "points": [
+     "NVMe SSDs connect directly to the PCIe bus, bypassing SATA/SAS → much higher throughput and lower latency.",
+     "Form factors: U.2, M.2, PCIe add-in card."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "SSDs in AI infrastructure",
+    "points": [
+     "Storage becomes an active extension of the memory hierarchy, complementing DRAM and HBM.",
+     "Long reasoning chains create large key-value context data → offload cache to high-capacity flash.",
+     "Multi-agent workloads need high read/write speed for checkpoints, sub-ms latency for inference, predictable I/O."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "SSD vs. HDD shipments",
+    "points": [
+     "Enterprise SSD capacity shipments are around 25 % of HDD capacity; Gartner: 35 % of HDD/SSD exabytes by 2026."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Nearline HDD share",
+    "points": [
+     "Nearline HDDs represent the majority of all HDD capacity: share rose from 36 % (2017) to an estimated 96 % (2026)."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Tape",
+    "points": [
+     "Low-cost technology for backup, long-term storage and archiving.",
+     "Tape drives are sequential (linear) access devices; a cartridge holds magnetic tape on single or dual reels; cartridges vary in size, capacity, density, length, tracks, speed.",
+     "Tape mounting = inserting a cartridge into a drive."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "Tape library",
+    "points": [
+     "Cartridges sit in slots; robotic arms move them (mounting, moving between slots).",
+     "Mail / import-export slot adds or removes tapes without opening the access doors (opening them takes the library offline).",
+     "Each component has an element address used for moving tapes."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Example: IBM TS4500 + LTO-9",
+    "points": [
+     "TS4500: up to 1.05 EB, High Density Slot technology (slots in three dimensions), 5 W idle.",
+     "TS1160 drives: 12 Gb/s SAS, 16 Gb FC, 10/25 Gb Ethernet.",
+     "LTO-9: 400 MB/s native (900 compressed), 18 TB native / 45 TB compressed per tape, up to 23 170 tapes per library; partitioning, encryption, key management."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "Tape vs. disk cost",
+    "points": [
+     "LTO-9 18 TB tape 97 $ → 5.39 $/TB (2.16 compressed); 18 TB enterprise HDD 488 $ → 27.11 $/TB.",
+     "Media cost 100 TB: tape 539 $ vs. disk 2711 $; 10 PB: 53 900 $ vs. 271 100 $; 1 EB: 53.9 M$ vs. 271.1 M$ (redundancy not included).",
+     "Also needed: backup controller and software, tape drives (2400 each) or disk controllers (820 $/8 drives), enclosure, storage network. Disks use much more electricity and produce heat."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Tape pros and cons",
+    "points": [
+     "Pros: great cost/TB, no power when not accessed, portable for remote storage, offline and decoupled from primary data (protection against malware), very durable (about 20 000 end-to-end passes), a \"last resort\" copy.",
+     "Cons: sequential access – write speed suffers without a constant data stream, reads slow across many cartridges; mainly long-term offsite storage; transport adds management overhead; thin provisioning and deduplication can't be used effectively."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 7,
+  "file": "PowerPoint-7.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Storage as a core element",
+    "points": [
+     "Because of the amount and importance of data, storage is a core data center element (with applications, databases, OS, networks).",
+     "Evolving for higher availability, security, scalability, performance, integrity and cyber resilience, capacity, compression, deduplication, automatic tiering and migration, manageability and automation, energy efficiency."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Storage timeline",
+    "points": [
+     "1956 internal disks (IBM RAMAC, 5 MB) = DAS → 1988 RAID & arrays → 1990s SAN (Fibre Channel, block) & NAS (file) → 2000s virtualization & efficiency (iSCSI, thin provisioning, dedupe, tiering; Amazon S3 2006) → 2010s flash & software-defined (all-flash, NVMe, SDS, HCI, object storage) → 2020s hybrid, automated, AI-ready (NVMe-oF, hybrid cloud & edge, cyber resilience, IaC).",
+     "From non-intelligent internal disks → shared networked storage → software-defined, hybrid, automated data platforms."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "Evolution: DAS",
+    "points": [
+     "From non-intelligent internal storage to intelligent networked storage. RAID is used in practically all storage architectures (large deployments may distribute data across devices instead)."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "DAS (Direct Attached Storage)",
+    "points": [
+     "Storage connects directly to servers: internal HDD/SSD, internal tape, external tape libraries, external arrays; block I/O (low-level SCSI disk access) from the server's storage controller to the disks.",
+     "Still ideal for localized access with few servers; OS drives are commonly DAS. Used together with SAN and NAS."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "Internal DAS",
+    "points": [
+     "Device connected internally by a serial or parallel bus with distance/device limits: PATA 46 cm (2 devices), SATA 1 m (1, 15 with multiplier), SCSI 12 m (16), SAS 10 m (1, 65k with expanders), NVMe local (PCIe; M.2, U.2, EDSFF E1.S/E3.S).",
+     "Drives take space inside the host (limits drive count, harder maintenance) and affect cooling – HDDs produce heat and vibration, fast NVMe SSDs draw up to ~20-25 W each."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "External DAS",
+    "points": [
+     "Server connects directly to an external storage device → dedicated bandwidth per server.",
+     "Uses SCSI, SAS, Fibre Channel, iSCSI or NVMe (NVMe JBOF); overcomes distance and device count limits; centralized management and provisioning of virtual disks."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "DAS pros and cons",
+    "points": [
+     "Benefits: lower initial investment, simple and rapid deployment, easy management for SMEs, potentially high performance (no network latency).",
+     "Limitations: does not scale well, poor resource use (limited front-end port sharing), unused resources not easily re-allocated, distance limits (except iSCSI/FC).",
+     "DAS is the simplest solution with fewest management tasks and components."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "RAID levels overview",
+    "points": [
+     "Minimum disks: RAID 0 = 2, 1 = 2, 3 = 3, 4 = 3, 5 = 3, 6 = 4, 10/0+1 = 4, 50 = 6, 100 = 8.",
+     "Storage efficiency: RAID 0 n (100 %), 1 n/2 (50 %), 3/4/5 n−1, 6 n−2, 10 n/2, 50 (n−1) × arrays, 100 n/2.",
+     "Write penalty: RAID 0/1/10 none; 3, 4, 5 high; 6 very high; 50 moderate; 100 low.",
+     "There are also non-standard RAID levels."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Beyond DAS",
+    "points": [
+     "DAS limits: number of drives, bandwidth, availability, resource use, distance.",
+     "Overcome with SANs: block I/O (like a local disk) over longer distances. iSCSI cheaper (existing Ethernet); Fibre Channel faster but needs own fiber interfaces, cabling and switches."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "SAN (Storage Area Network)",
+    "points": [
+     "High-speed network of servers and shared storage; storage is not owned by one server but shared as peer resources; connects servers to storage, servers to servers, storage to storage.",
+     "Storage array = disks, controllers, cache and firmware; appears as logical disks to hosts.",
+     "Physically separate network (Fibre Channel): more expensive but dedicated. Existing LAN (iSCSI) e.g. a dedicated VLAN carrying only storage I/O: less expensive."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Simple SAN",
+    "points": [
+     "Servers connect via two redundant SAN switches to a tape library and a disk subsystem."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Multi-site SAN",
+    "points": [
+     "Servers and storage connect to core/edge directors in two redundant fabrics (A and B) per site.",
+     "Core/edge directors connect to a backbone; Fibre Channel routing simplifies management and isolates problems; backbone ISLs interconnect data centers (DWDM)."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "SAN benefits",
+    "points": [
+     "Storage shared across servers; geographically dispersed servers and storage, data centers connected over long distances.",
+     "Centralization and consolidation, better economies of scale, effective maintenance and data protection."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "SAN protocols",
+    "points": [
+     "Fibre Channel: high-speed protocol designed for SANs, low-latency reliable block access, serial transport for SCSI, needs FC HBAs.",
+     "iSCSI: SCSI commands in TCP/IP packets over regular Ethernet – cost-effective, flexible, easy.",
+     "FCoE: FC frames in Ethernet frames at Layer 2 (no IP) → cannot cross IP routers; niche/legacy today.",
+     "NVMe-oF: next-gen block protocol extending NVMe over RDMA, TCP or FC with very low latency; NVMe/TCP is becoming the successor of iSCSI."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Protocol comparison",
+    "points": [
+     "FC: dedicated FC network, 8-128 Gbps, very high performance – enterprise SANs, mission-critical.",
+     "iSCSI: TCP/IP over Ethernet, 1-100 Gbps, moderate-high – SMBs, virtualization, hybrid storage.",
+     "FCoE: converged Ethernet, 10-100 Gbps, high – unified networks (legacy/niche).",
+     "NVMe-oF: Ethernet (RDMA/TCP), FC or InfiniBand, 25-400 Gbps, very high – all-flash, AI/HPC, next-gen SANs. All are block protocols."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "DCB (Data Center Bridging)",
+    "points": [
+     "FC is a lossless dedicated fabric; Ethernet is inherently lossy (FCoE is very sensitive to frame loss).",
+     "DCB = Ethernet extensions giving a lossless link layer for storage (reliability without TCP complexity); DCB switches allow consolidating SAN and IP LAN traffic."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "Block vs. file access",
+    "points": [
+     "Servers access disks with block I/O (native SCSI). DAS: simple but limited; FC: removes limits but expensive; IP SAN: block I/O over standard IP, cheaper.",
+     "Databases need block I/O, but file sharing needs higher-level file access.",
+     "NAS gives file I/O over IP networks – excellent for file shares, handles access control and integrates with directories."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "NAS (Network Attached Storage)",
+    "points": [
+     "IP-based file I/O (vs. block access in DAS/SAN). Dedicated, single-purpose file serving system; OS optimized for file I/O.",
+     "TCP/IP for transfer, SMB/CIFS and NFS for file service; UNIX and Windows users share the same data.",
+     "Faster networks (1 → 10 → 25/100 GE) made NAS enterprise-ready; scale-out NAS clusters (PowerScale, NetApp ONTAP, Qumulo, VAST) serve petabytes from one namespace."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "SMB / CIFS",
+    "points": [
+     "Client/server file sharing, mostly Windows (built in), also Unix, Mac.",
+     "Read/write files on a server, share with locks, auto-reconnect after network failure, Unicode names.",
+     "Latest dialect still 3.1.1; SMB1 removed and signing required (Windows Server 2025); SMB over QUIC = SMB inside TLS 1.3, no VPN needed."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "NFS",
+    "points": [
+     "Client/server file sharing, mostly Unix/Unix-like, also Windows, Mac.",
+     "Search files/directories, open/read/write/close, change attributes, modify links and directories.",
+     "Latest version 4.2 (RFC 7862)."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "NAS benefits",
+    "points": [
+     "Simple, inexpensive; no separate file servers needed; efficient sharing (many-to-one and one-to-many).",
+     "Flexible (UNIX and Windows), centralized storage (less duplication, simpler management, better protection), scalable, highly available (replication, redundant networking), secure (file system authentication and protection)."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "Object storage",
+    "points": [
+     "Object = data + rich metadata + unique ID (key); flat namespace (buckets) instead of a directory tree → billions of objects.",
+     "Accessed via HTTP(S) REST API – Amazon S3 API is the de facto standard; durability via erasure coding and replication across nodes/sites.",
+     "Objects written/replaced as a whole → versioning, Object Lock (immutability).",
+     "Use: backup & archive, media, data lakes, AI training data, cloud-native apps. Cloud: AWS S3 (2006, > 500 trillion objects in 2026), Azure Blob, GCS; on-prem: Ceph, MinIO, StorageGRID, ObjectScale, Scality, Cloudian."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Block vs. file vs. object",
+    "points": [
+     "Unit: fixed-size blocks (LUN/volume) · files in a directory tree · whole objects in a flat bucket.",
+     "Protocols: FC, iSCSI, NVMe-oF, SAS · NFS, SMB · HTTP(S) REST / S3 API.",
+     "Metadata: none (OS file system adds it) · fixed (name, size, owner, time) · rich, user-defined.",
+     "Scalability: limited by array/volume · scale-out NAS to PBs · practically unlimited. Performance: lowest latency · good, shared · high throughput, higher latency.",
+     "Use: databases, VMs, boot disks (AWS EBS) · home dirs, shares, AI datasets (EFS/FSx, Azure Files) · backup, archive, media, data lakes (S3, Blob, GCS)."
+    ]
+   },
+   {
+    "slide": 27,
+    "title": "The storage efficiency challenge",
+    "points": [
+     "Global data grows ~20-25 %/year: ~149 ZB (2024) → est. 230-240 ZB (2026); AI accelerates it – ~80 % of data is unstructured and used for AI training and RAG.",
+     "Storage budgets grow much slower, media prices rose 2025-26, skilled staff grows slowly → storage efficiency must fill the gap.",
+     "Value of information rising, cost of losing it skyrocketed, cost of searching growing → more spending on protection and retention."
+    ]
+   },
+   {
+    "slide": 28,
+    "title": "Efficiency strategies",
+    "points": [
+     "Store more with what's on the floor: storage virtualization, thin provisioning.",
+     "Stop storing so much: compression, deduplication.",
+     "Move data to the right place: automated tiering, automated data migration."
+    ]
+   },
+   {
+    "slide": 29,
+    "title": "Storage virtualization",
+    "points": [
+     "Logical view of physical storage that enables advanced technologies (hardware virtualizers, Windows Storage Spaces, Linux LVM).",
+     "Increases effective capacity and data density."
+    ]
+   },
+   {
+    "slide": 30,
+    "title": "Virtualization benefits",
+    "points": [
+     "Flexibility and easier management; better use of existing systems → lower cost; add/modify/replace hardware without affecting application availability.",
+     "High security and integrity, fewer performance issues and unplanned downtime, higher availability, thin/dynamic provisioning (oversubscription), advanced technologies like deduplication.",
+     "Still vulnerable to disasters and outages → backups and disaster recovery needed."
+    ]
+   },
+   {
+    "slide": 31,
+    "title": "Thin provisioning",
+    "points": [
+     "Presents a virtual pool of shared capacity larger than the physical storage; capacity delivered on demand from a common pool.",
+     "Can provision from internal and external storage → advanced features also on older or lower-tier arrays."
+    ]
+   },
+   {
+    "slide": 32,
+    "title": "Compression",
+    "points": [
+     "Replaces small patterns with shorter representations (e.g. 1000 × \"0\" → \"0-1000\": 1000 bytes → 6).",
+     "Hardware (most tape drives; all-flash arrays inline with offload) or software (NTFS built-in).",
+     "Text ≈ 4:1; already compressed files (JPG, ZIP, MPEG) can't be compressed further; assume 2:1 (50 %) for general content.",
+     "Can also speed up disk/tape operations (less data)."
+    ]
+   },
+   {
+    "slide": 33,
+    "title": "Deduplication",
+    "points": [
+     "\"Intelligent\" compression: finds duplicate data in chunks (4-128 KB), stores each unique pattern once, uses reference pointers to rebuild data."
+    ]
+   },
+   {
+    "slide": 34,
+    "title": "Deduplication example",
+    "points": [
+     "1000 copies of a 10 MB e-mail attachment = 10 000 MB = 10 GB; with deduplication only one copy is stored → ~10 MB."
+    ]
+   },
+   {
+    "slide": 35,
+    "title": "Practical dedup savings",
+    "points": [
+     "Charts: savings depend on the data set – e.g. VHD libraries and software deployment shares save the most, user home folders the least; most respondents (ESG survey) saw 10× to 20× capacity reduction."
+    ]
+   },
+   {
+    "slide": 36,
+    "title": "Block vs. file level dedup",
+    "points": [
+     "Block level is more effective but uses more resources.",
+     "Two files differing only slightly: file-level dedup saves nothing; block-level does \"sub-file chunking\" into variable-sized (32-128 kB) chunks."
+    ]
+   },
+   {
+    "slide": 37,
+    "title": "Storage tiering",
+    "points": [
+     "80 % of data hasn't been accessed in 90 days or more; storing everything on the fastest storage is very expensive.",
+     "Tiering = \"placing data on different storage technology (tiers) based on the characteristics of that data\" (flash, disk, tape, cloud).",
+     "Fastest tier (flash) for most frequently used data; remaining tiers (QLC flash, NL-SAS, cloud, tape) by performance needs and data value; slowest for least used."
+    ]
+   },
+   {
+    "slide": 38,
+    "title": "Data categories",
+    "points": [
+     "Hot data is a small percentage, warm larger, cool (archive) the largest; classification changes over the lifecycle.",
+     "Hybrid-array era: adding ~2-10 % SSDs gave ~3× speed; today primary storage is mostly all-flash (TLC = hot, QLC = warm).",
+     "I/O intensive 3-5 % (indexes, logs, databases) – NVMe TLC, 0.15-0.25 $/GB. Mission critical 10-20 % (web shop, ERP, VMs) – NVMe TLC/QLC, 0.10-0.25 $/GB.",
+     "Support 20-25 % (test systems, reference data) – QLC / nearline HDD, 0.02-0.15 $/GB. Archive 45-60 % (e-mail archives, legal records) – tape / cloud archive, ~0.005 $/GB."
+    ]
+   },
+   {
+    "slide": 39,
+    "title": "Information Lifecycle Management",
+    "points": [
+     "Managing data and metadata from creation to deletion.",
+     "New/frequently accessed data on fast expensive media, less critical data on cheap slow media → storage tiering."
+    ]
+   },
+   {
+    "slide": 40,
+    "title": "Access latencies",
+    "points": [
+     "CPU register ~0.1 ns, CPU cache 1-10 ns, DRAM ~10-100 ns (volatile, load/store, cache-line granularity).",
+     "Persistent memory < 1 µs (non-volatile, load/store).",
+     "NAND flash ~10-100 µs, HDD ~10-100 ms, tape ~100 ms-10 s (block granularity, non-volatile, I/O commands). Capacity grows down the hierarchy."
+    ]
+   },
+   {
+    "slide": 41,
+    "title": "Software-defined storage (SDS)",
+    "points": [
+     "Storage managed and automated by intelligent software instead of the hardware; large pools appear as one virtual entity and are allocated automatically to application needs.",
+     "Built from virtualization, replication/erasure coding, thin provisioning, snapshots, deduplication, APIs.",
+     "Mainstream on standard x86 servers: Ceph, vSAN, Storage Spaces Direct, Nutanix, MinIO."
+    ]
+   },
+   {
+    "slide": 42,
+    "title": "Scale-up vs. scale-out",
+    "points": [
+     "Scale-up (vertical): add disks/shelves behind the same controller pair – simple, mature, predictable latency, typical for block arrays; but controllers become the bottleneck, upper limit → forklift upgrade.",
+     "Scale-out (horizontal): add nodes with capacity, CPU and network – grow together, no single-box limit, rolling upgrades; but needs a fast cluster network, more complex, small configs less efficient.",
+     "Trend: scale-out dominates file, object, HCI and AI storage; scale-up remains common for block arrays; disaggregated designs scale performance and capacity independently."
+    ]
+   },
+   {
+    "slide": 43,
+    "title": "HCI (Hyperconverged Infrastructure)",
+    "points": [
+     "Software-centric architecture integrating storage, compute and networking into a single server/node (traditionally managed separately)."
+    ]
+   },
+   {
+    "slide": 44,
+    "title": "HCI pros and cons",
+    "points": [
+     "Pros: single management interface, cost efficient (no separate SAN), scale by adding nodes, software-driven flexibility, built-in redundancy and protection.",
+     "Cons: higher initial cost, may scale less efficiently than SAN/NAS when storage and compute needs differ a lot, SDS overhead reduces usable capacity/performance, vendor lock-in."
+    ]
+   },
+   {
+    "slide": 45,
+    "title": "Cloud storage",
+    "points": [
+     "Block (VM disks: AWS EBS, Azure Managed Disks), file (managed NFS/SMB: EFS, FSx, Azure Files), object (S3, Azure Blob, GCS).",
+     "Pay-as-you-go (OPEX), elastic, no hardware; very high durability (S3 designed for 11 nines); storage classes = cloud tiering hot → cool → archive (S3 Glacier, Azure Archive).",
+     "Storage-as-a-Service on-prem: HPE GreenLake, Pure Evergreen//One, Dell APEX.",
+     "Watch out: egress and API fees, latency/bandwidth, data sovereignty (GDPR, NIS2), cost control (FinOps)."
+    ]
+   },
+   {
+    "slide": 46,
+    "title": "Hybrid and multicloud",
+    "points": [
+     "Hybrid = on-prem + public cloud managed as one; multicloud = several providers. On-prem: primary, latency-sensitive, regulated data; cloud: elastic capacity, archive, burst & AI compute.",
+     "Patterns: cloud tiering of cold data, backup & DR to cloud, cloud burst; same data services everywhere (ONTAP, Pure Cloud Block Store, APEX).",
+     "\"Cloud smart\", not \"cloud first\": predictable workloads partly repatriated; EU regulation and geopolitics drive sovereign cloud interest."
+    ]
+   },
+   {
+    "slide": 47,
+    "title": "Edge storage",
+    "points": [
+     "Devices & sensors → edge site (small 2-3 node cluster/HCI) → core DC/cloud (long-term storage, analytics, AI training).",
+     "Why: low latency, bandwidth (filter locally), autonomy if WAN fails, regulation.",
+     "Challenges: hundreds of sites without IT staff, physical security and harsh environments, central zero-touch management, data sync and protection."
+    ]
+   },
+   {
+    "slide": 48,
+    "title": "Storage automation",
+    "points": [
+     "Requests (portal, CI/CD, Kubernetes PVC) → automation (Ansible, Terraform, Python/PowerShell, CSI) → REST APIs → storage.",
+     "Provisioned by code and policies, not GUIs – repeatable, version-controlled, fewer errors; Kubernetes CSI + StorageClasses for containers.",
+     "Policy-based QoS, protection, tiering; AIOps predicts capacity and failures (InfoSight, Pure1, CloudIQ); next: AI agents operating storage."
+    ]
+   },
+   {
+    "slide": 49,
+    "title": "Technology trends",
+    "points": [
+     "AI pipelines: parallel file systems, S3 over RDMA, GPUDirect Storage, KV-cache offload.",
+     "Flash everywhere: QLC SSDs up to 245 TB (2026), EDSFF; HDDs leaving primary storage. NVMe end-to-end: NVMe/TCP replacing iSCSI, 128G FC, 400-800 GbE.",
+     "CXL memory pooling blurs memory/storage. HAMR HDDs 40 TB, LTO-10 tape 40 TB – cheapest bulk. Research: DNA and glass (Project Silica)."
+    ]
+   },
+   {
+    "slide": 50,
+    "title": "Market pressures",
+    "points": [
+     "> 2× NAND price increase 2025-26; ~2 years lead time for high-capacity HDDs (late 2025); 70 % of VMware customers expected to move half their workloads by 2028.",
+     "Energy is the limiting factor (TB per watt); EU EED: data centers ≥ 500 kW report energy and storage KPIs.",
+     "Storage-as-a-service, VMware alternatives (Proxmox, Nutanix, Hyper-V, OpenShift), regulation (GDPR, NIS2, DORA)."
+    ]
+   },
+   {
+    "slide": 51,
+    "title": "Skills for storage professionals",
+    "points": [
+     "Fundamentals (block/file/object, RAID, LUNs, snapshots, replication, tiering), networking (FC zoning, multipathing, iSCSI, NVMe/TCP), virtualization & HCI, cloud & FinOps.",
+     "Data protection (immutability, 3-2-1-1-0, DR and restore tests), automation, monitoring & planning, troubleshooting."
+    ]
+   },
+   {
+    "slide": 52,
+    "title": "Summary",
+    "points": [
+     "Internal DAS → SAN & NAS → virtualized → software-defined & scale-out → hybrid cloud & edge → automated, cyber-resilient, AI-ready; each step solved the previous limitation.",
+     "Basics remain: block vs. file vs. object, RAID/redundancy, tiering, data reduction. AI is the main growth driver."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 8,
+  "file": "PowerPoint-8.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "What is RAID",
+    "points": [
+     "Storage virtualization technology combining multiple physical disks into one unit (array) to improve performance, increase capacity and enhance fault tolerance.",
+     "Protects against HDD failures; used in consumer and enterprise systems needing availability, reliability or performance."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "RAID levels",
+    "points": [
+     "RAID 0: striped, no fault tolerance. RAID 1: disk mirroring. RAID 3: parallel access with dedicated parity disk. RAID 4: striped, independent disks, dedicated parity disk.",
+     "RAID 5: striped, independent disks, distributed parity. RAID 6: dual distributed parity. Nested: combinations, e.g. RAID 10 (1 + 0)."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "RAID 0",
+    "points": [
+     "Striping: strips of data distributed over all disks; controller reassembles them; stripe size set by host (software RAID) or vendor (hardware RAID).",
+     "More drives → better performance, but no protection: one disk failure destroys the whole array; more disks = more bandwidth but higher risk.",
+     "For high I/O without reliability (temp files, video scratch disks). Min 2 disks, efficiency n."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "RAID 1",
+    "points": [
+     "Mirroring: typically two drives with identical copies; every write goes to both; array only as big as the smallest disk.",
+     "Least impact on recovery of all RAID levels – controller uses the mirror for recovery and continuous operation.",
+     "For high availability without large capacity (OS disks). Min 2 disks, efficiency n/2 (50 % lost)."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "RAID 3 and RAID 4",
+    "points": [
+     "Both: striping + dedicated parity disk – every write updates the parity disk → often a bottleneck.",
+     "RAID 3: parallel access, always full stripes across synchronized disks – good for large sequential transfers (video streaming).",
+     "RAID 4: independently accessible disks – good read throughput, writes limited by parity disk.",
+     "Both tolerate one failure, min 3 disks, efficiency n−1; largely replaced by RAID 5 and 6."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "RAID 5",
+    "points": [
+     "Striping + parity like RAID 4, but parity distributed across all disks → removes the write bottleneck (write penalty remains, especially on modifications). Very good reads.",
+     "Survives one drive failure; while degraded the remaining drives work harder and another fault can't be sustained → problematic with large drives and long rebuilds.",
+     "Common in small arrays, not for databases (parity, write penalty). Min 3 disks, efficiency n−1."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "RAID 6",
+    "points": [
+     "Like RAID 5 with a second parity element → survives two drive failures; makes larger arrays practical.",
+     "Large drives lengthen rebuilds; dual parity keeps data safe if another drive fails during rebuild – but rebuild can take longer than RAID 5.",
+     "Higher write penalty than RAID 5. Min 4 disks, efficiency n−2."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Nested RAID",
+    "points": [
+     "Combines RAID levels – usually a redundant level with RAID 0 for performance; common in large arrays.",
+     "RAID 10 (1+0): stripe of mirrors. RAID 50 (5+0): stripe of RAID 5 sets.",
+     "RAID 0+1: mirror of stripes – rare, one drive failure turns the array into RAID 0 → RAID 10 preferred.",
+     "RAID 100 (10+0): stripe of RAID 10s, usually software RAID 0 over hardware RAID 10 sets; spreads load over controllers in very large databases."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "RAID 10",
+    "points": [
+     "Stripe of mirrors – for sites that would use RAID 1 but need more performance (high-load databases).",
+     "Better throughput and latency than all levels except RAID 0 (which wins in throughput); widely supported.",
+     "Pros: very high performance, same fault tolerance and overhead as RAID 1, survives multiple failures (all but one drive per RAID 1 set). Con: expensive. Min 4 disks, efficiency n/2."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "RAID 50",
+    "points": [
+     "Stripe of RAID 5 sets – for sites that would use RAID 5 but need more performance.",
+     "Pros: more fault tolerant than RAID 5 (twice the parity overhead), high transfer rates (RAID 5), high I/O rates for small requests (RAID 0).",
+     "Cons: expensive, identical drives needed, two failures in one RAID 5 segment kill the whole array, long rebuild → hot spares needed. Min 6 disks, efficiency (n−1) × number of arrays."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "RAID comparison table",
+    "points": [
+     "Min disks: 0/1 = 2, 3/4/5 = 3, 6 = 4, 10 = 4, 50 = 6, 100 = 8.",
+     "Efficiency: 0 n, 1 n/2, 3/4/5 n−1, 6 n−2, 10 n/2, 50 (n−1) × arrays, 100 n/2.",
+     "Write penalty: 0, 1, 10 none; 3, 4, 5 high; 6 very high; 50 moderate; 100 low.",
+     "Writes: RAID 0 very good; RAID 1 same as a single disk; RAID 5 fair for random writes (parity), good sequential; RAID 6 fair for small random writes; RAID 10/50/100 very good."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Hardware vs. software RAID",
+    "points": [
+     "Hardware RAID: a specialized controller on the host server or on the array.",
+     "Software RAID: implemented at OS/application level, no dedicated controller."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "HW vs. SW RAID pros and cons",
+    "points": [
+     "Hardware pros: guaranteed performance without CPU load, same array for many OSes, better reliability (hot swap, auto rebuild, battery-backed cache), better security (separate from OS, hardware encryption).",
+     "Hardware cons: higher upfront cost, limited by controller capabilities, complex proprietary management.",
+     "Software pros: low cost (uses existing CPU), flexible (many RAID levels), simple, no special hardware.",
+     "Software cons: CPU load (especially heavy I/O with SSDs), tied to the OS, migration hard with OS problems, booting from software RAID complex and risky."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Enterprise software RAID",
+    "points": [
+     "Linux MD RAID (mdadm): kernel-level, RAID 0/1/5/6/10.",
+     "ZFS RAID-Z: RAID + volume management + filesystem; self-healing, integrity checks, snapshots (NAS, virtualization).",
+     "Windows Storage Spaces / ReFS: pooling, mirroring, parity, integrity streams. Btrfs: native RAID 0/1/10 (partial 5/6), checksums, compression.",
+     "Ceph: distributed SDS, redundancy across nodes instead of local disks – often replaces RAID in large clouds."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "JBOD",
+    "points": [
+     "Just a bunch of disks: drives without RAID, each independent or a simple concatenated volume.",
+     "Used with SDS (ZFS, Ceph, Storage Spaces) where software handles redundancy – flexible, scalable, full disk control."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Hot spare",
+    "points": [
+     "Spare disk that automatically replaces a failed one: parity RAID rebuilds from parity and surviving disks; mirroring copies from the surviving mirror (much faster).",
+     "Must be large enough – preferably the same model and firmware.",
+     "The failed disk should still be physically replaced as soon as possible."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Limits of traditional RAID",
+    "points": [
+     "Designed decades ago for spinning disks in a single server.",
+     "Long rebuilds: 20-30 TB drives can take a day or more; array runs degraded with lower performance and risk of a second failure (total loss in RAID 5).",
+     "Limited scope: tied to one controller/chassis, protects only against disk failures (not controller, node, site), can't grow by adding nodes.",
+     "Not built for SSDs: parity and write amplification limit performance and wear drives unevenly; controller becomes an I/O bottleneck → move to SDS."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Modern alternatives",
+    "points": [
+     "Distributed SDS: data and parity across many servers, no controller bottleneck, automatic scaling, tolerates node/site failures (vSAN, Storage Spaces Direct, Ceph, Nutanix, GlusterFS).",
+     "Erasure coding: RAID-like redundancy with lower overhead than mirroring, tolerates failures across disks/nodes/racks, rebuilds only missing fragments. E.g. (10,4) = 10 data + 4 parity chunks, any 4 may fail.",
+     "Replication across nodes/data centers: protects against disk, controller, node and site failures; fast rebuild from a replica (HDFS, vSAN, Nutanix)."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "RAID is not backup",
+    "points": [
+     "RAID only protects against disk failures.",
+     "RAID is online and constantly captures changes; a backup is a point-in-time copy kept offline → deleted, overwritten or corrupted files need a backup."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Impact of downtime",
+    "points": [
+     "Lost productivity (employees × hours × hourly rate), lost revenue (direct loss, compensation, future revenue, billing and investment losses), damaged reputation (customers, suppliers, markets, banks, partners).",
+     "Financial performance (revenue recognition, cash flow, lost discounts, payment guarantees, credit rating, stock price), other expenses (temporary staff, equipment rental, overtime, shipping, travel)."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "RPO (Recovery Point Objective)",
+    "points": [
+     "Maximum acceptable amount of data loss, measured in time → how often must data be backed up?",
+     "Example: losing at most the last 8 hours of data is acceptable."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "RTO (Recovery Time Objective)",
+    "points": [
+     "Maximum acceptable time after a disaster that a business process can be out of commission → how quickly must applications and data be recovered?",
+     "Example: the application can be unavailable for at most 1 hour."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "SLAs, RTO and RPO",
+    "points": [
+     "SLAs are commonly linked to RTO and RPO. \"High availability\" = downtime < 0.1 %.",
+     "99.999 %: RTO 30 min, RPO 0, 5 min downtime/year. 99.99 %: 2 h, 15 min, 1 h. 99.9 %: 24 h, 2-6 h, 9 h. 99 %: 2 days, 12-24 h, 4 days.",
+     "\"24×7\" = no maintenance window after 18:00 or at weekends; \"24×365\" = none on public holidays either."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "Setting RTO/RPO",
+    "points": [
+     "Metrics guide which technologies, products and processes are needed; set them from the business impact of unavailability and data loss.",
+     "The tighter RTO and RPO, the more money spent on infrastructure."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Backup",
+    "points": [
+     "\"A copy of production data, created and retained for the sole purpose of recovering deleted or corrupted data.\"",
+     "Hard because data grows exponentially, strict regulations, demand for consistent backup and quick restore across sites.",
+     "Decide media (disk/tape), location and time, restore location, where to encrypt/compress/dedup (source vs. target); low cost, minimal resources.",
+     "Three purposes: disaster recovery (alternative site), operational backup (\"undoing\"), archival (long term)."
+    ]
+   },
+   {
+    "slide": 27,
+    "title": "Redundancy vs. replication vs. snapshot vs. backup",
+    "points": [
+     "Redundancy (RAID, clusters): HW failure yes; site disaster no; deleted/corrupted no (errors kept); ransomware no; RPO 0.",
+     "Replication: HW yes; site yes; deleted no (errors replicated); ransomware no (encryption replicated); RPO 0-minutes.",
+     "Snapshot: HW no (same array); site no; deleted yes short-term; ransomware only if immutable; RPO minutes-hours.",
+     "Backup: HW yes; site yes if off-site; deleted yes, long history; ransomware yes if immutable or offline; RPO = backup interval (e.g. 24 h).",
+     "Redundancy/replication = availability; only backups let you go back in time (recoverability) – you need both."
+    ]
+   },
+   {
+    "slide": 28,
+    "title": "System vs. data backup",
+    "points": [
+     "System backup (image, bare-metal recovery): OS, configuration, apps, boot/system volumes; rebuild a server quickly even on new hardware; taken less often (weekly, before updates); for VMs the image-based VM backup.",
+     "Data backup (files, mailboxes, databases): data that can't be recreated; backed up often with many versions; granular restores.",
+     "Many rebuild systems automatically (images, scripts, IaC) and focus on data – but configurations must be backed up too.",
+     "Lab: Windows Server Backup does both; File History only user files."
+    ]
+   },
+   {
+    "slide": 29,
+    "title": "Backup granularity",
+    "points": [
+     "Depends on business needs and RTO/RPO. Types: full, incremental, cumulative (differential) – most organizations combine them.",
+     "Restore operations vary with the granularity."
+    ]
+   },
+   {
+    "slide": 30,
+    "title": "Full backup",
+    "points": [
+     "Complete copy of production volumes at a point in time.",
+     "Pros: all data in one set, easy restore.",
+     "Cons: most time consuming, most space, lots of network transfer to remote storage."
+    ]
+   },
+   {
+    "slide": 31,
+    "title": "Incremental backup",
+    "points": [
+     "Copies data changed since the last full or incremental backup (whichever is more recent).",
+     "Pros: fastest backup, less space, several versions of files.",
+     "Cons: restore needs the full backup and all incrementals; slower restore."
+    ]
+   },
+   {
+    "slide": 32,
+    "title": "Differential (cumulative) backup",
+    "points": [
+     "Copies data changed since the last full backup; takes longer than incremental but restores faster.",
+     "Restore needs the last full + the most recent cumulative backup – faster than incremental, slower than full."
+    ]
+   },
+   {
+    "slide": 33,
+    "title": "Synthetic full backup",
+    "points": [
+     "Created from the most recent full plus following incrementals/differentials; identical to a normal full.",
+     "Built offline without disrupting production I/O; frees network resources.",
+     "Enables \"forever incremental\" (only one initial full backup)."
+    ]
+   },
+   {
+    "slide": 34,
+    "title": "Backup architecture",
+    "points": [
+     "Backup client gathers data and sends it to the storage node; backup server manages operations and the backup catalog; storage node writes to and manages the backup device.",
+     "Backup: server starts the job → clients send data to storage node → written to device → catalog updated.",
+     "Restore: client requests → server finds it in the catalog → storage node reads media → data sent to client."
+    ]
+   },
+   {
+    "slide": 35,
+    "title": "VM backup",
+    "points": [
+     "Agent-based (agent in each VM): like a physical server, still used for application-aware DB backups; many agents, whole-VM restore difficult.",
+     "Agentless image-based (today's norm): hypervisor API (VMware VADP, Hyper-V); snapshot → copy disks + config → remove snapshot; changed block tracking (CBT, Hyper-V RCT) for fast incrementals; proxy offload; restore VM, disk or file; \"instant recovery\" runs the VM from backup storage.",
+     "Consistency: crash-consistent vs. application-consistent (VSS or guest tools quiesce apps before the snapshot)."
+    ]
+   },
+   {
+    "slide": 36,
+    "title": "Windows backup tools",
+    "points": [
+     "VSS (Volume Shadow Copy Service): point-in-time snapshot of a volume in use; VSS writers (SQL Server, Exchange, AD) flush data first → application-consistent.",
+     "Windows Server Backup / wbadmin: full server, volumes, files, system state, bare-metal; block-level to VHDX; local disk keeps versions (incremental after first full); remote shared folder keeps only the latest (overwritten).",
+     "File History (Win 10/11): user file versions every hour by default. Backup and Restore (Win 7): legacy. Previous Versions tab. Enterprises: Veeam, Commvault, Azure Backup."
+    ]
+   },
+   {
+    "slide": 37,
+    "title": "CDP (Continuous Data Protection)",
+    "points": [
+     "Captures every change in real time → recovery to virtually any point in time.",
+     "Minimizes data loss from failures, deletions, ransomware compared to scheduled backups.",
+     "Real-time replication and journaling: monitors changes, replicates them as they happen, keeps a continuous journal of every update."
+    ]
+   },
+   {
+    "slide": 38,
+    "title": "Backup requirements",
+    "points": [
+     "Business needs determine: RPO & RTO, which data, how often, how long backup takes, how many copies, retention time, location/size/number of files."
+    ]
+   },
+   {
+    "slide": 39,
+    "title": "3-2-1-1-0 rule and ransomware",
+    "points": [
+     "Attackers target backups and snapshots first. CISA 3-2-1 extended to 3-2-1-1-0: 3 copies, 2 media types, 1 off-site, 1 immutable or offline (air gap), 0 errors in verified restore tests.",
+     "Immutable = cannot be modified or deleted before retention expires, not even by an admin (WORM, S3 Object Lock, immutable snapshots). Air gap: offline tape or isolated cyber vault. Immutability doesn't protect against media failure.",
+     "Secure the backup system: encryption in transit and at rest with keys outside the system, MFA, separate admin accounts, multi-person approval for deletes, anomaly detection, retention policies (GDPR, legal holds), regular restore tests."
+    ]
+   },
+   {
+    "slide": 40,
+    "title": "Backup media",
+    "points": [
+     "Tape (LTO): low cost/TB, fast streaming, long shelf life, naturally offline; LTO-9 18 TB native, LTO-10 30 or 40 TB, 400 MB/s; slow random access.",
+     "Disk (arrays, dedup appliances): fast backups and especially fast restores; dedup and compression save capacity.",
+     "Object storage (on-prem S3 or cloud): scales, supports immutability – now a common target.",
+     "Typical tiering: disk for recent backups → tape or cloud long term. Virtual tape libraries (VTL) emulate tape on disk for legacy software."
+    ]
+   },
+   {
+    "slide": 41,
+    "title": "Cloud backup",
+    "points": [
+     "Agent sends data on schedule – compressed, encrypted, incremental after the initial full; priced per GB per month, no initial investment – watch minimums, transaction and egress fees (large restores expensive).",
+     "SaaS data needs backup too: e.g. Microsoft 365 – shared responsibility, customer is responsible for its data.",
+     "Limits: security and legislation (data sovereignty); initial full and large restores limited by bandwidth → longer RTO than local backup."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 9,
+  "file": "PowerPoint-9.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Fire basics",
+    "points": [
+     "Fire is a chemical reaction (combustion) requiring three elements: heat, fuel and oxygen.",
+     "Sufficient heat raises fuel to its ignition point → reacts with oxygen → releases light and heat.",
+     "Removing any one element prevents or extinguishes the fire."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Requirements for an extinguishant",
+    "points": [
+     "Reaches the fire inside racks and devices, electrically non-conducting, doesn't damage devices, leaves no residue on evaporation, doesn't harm humans, not (too) harmful to the environment."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "Unsuitable extinguishants",
+    "points": [
+     "Water: generally not used (conducts electricity, damages equipment) – but water mist systems are sometimes used.",
+     "Foam and dry powder: hard to deliver inside servers/racks, damage equipment, leave conductive residues.",
+     "CO₂: cheap and safe for equipment but lethal to humans – unmanned spaces only.",
+     "Wet chemicals: designed for grease/cooking oil fires, damage electronics."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Clean agents",
+    "points": [
+     "Displace oxygen below the combustion threshold (21 % → ~12-15 %) while safe for humans for short durations: inert gases nitrogen, argon, Inergen.",
+     "Remove heat from the combustion zone: FM-200, FE-36, FK-5-1-12 (= Novec 1230, \"dry water\").",
+     "Inhibit the chemical chain reaction: Halons, Halotron BrX. Halons banned since 1994 (ozone depletion; Halon 1301 lifetime ~65 years).",
+     "Tightening rules: new HFC systems (e.g. FM-200) banned in the EU from 2025; 3M no longer makes Novec 1230 (a PFAS)."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "Fire detection",
+    "points": [
+     "Early detection is critical.",
+     "Smoke detectors: sense tiny smoke particles early; installed above the ceiling, below the raised floor and in the room; spot type or aspirating (air sampling, e.g. VESDA); quick detection if placed correctly.",
+     "Flame detectors: visible/infrared light from flames – data center fires often start smoldering without flames → too slow.",
+     "Heat detectors: respond only at a significant temperature rise (commonly 70-80 °C) → too slow."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "Extinguishers vs. suppression systems",
+    "points": [
+     "Fire extinguishers: portable, manual, for small fires; quick and cheap; usable in occupied areas; no residue (e.g. CO₂ or clean agent).",
+     "Fire suppression systems: fixed, automatic, flood whole rooms/buildings; work best in a closed, well-sealed room; size for room volume and equipment.",
+     "Agent non-conductive and non-corrosive: nitrogen, argon, CO₂ or fluorine-based (e.g. Sapphire with FK-5-1-12 / Novec 1230). Storage tanks up to 100 m away, shared between rooms."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "Gas suppression schematic",
+    "points": [
+     "Components: two detection zones with smoke/photoelectric detectors, control panel with standby batteries, main and reserve cylinders, main/reserve switch, abort switch, manual release, pre-discharge alarm bell, discharge horn and strobe light, nozzles, solenoid valve."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Water mist",
+    "points": [
+     "Gas challenges: very expensive (about 15 000 €/bottle), needs high room integrity, synthetic gases face stricter environmental rules.",
+     "Water is possible if discharge is local and the amount carefully controlled – high-pressure water mist; cheap, environmentally harmless, one system for all facilities (offices, technical rooms).",
+     "Pre-action sprinklers (dry pipes until a fire is detected) are common building-level protection in large data centers."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "Concrete walls in fire",
+    "points": [
+     "Heated concrete releases water that vaporizes into the room.",
+     "Test (Braunschweig, F90 concrete wall, 10 cm, max 960 °C): after 15, 20, 90 min – water on the floor!"
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Temperature in a concrete room",
+    "points": [
+     "Without suppression the temperature rises steadily (up to 200 °C).",
+     "IT devices and media should stay below ~70 °C and 85 % RH. Cable runs to the outside are vulnerable."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Fire protection rooms",
+    "points": [
+     "Modular security room (room-in-room) with steel support, wall/ceiling elements, heavy security door, over-pressure slides, cable ducts, pipe ducts for extinguishing/AC, air ventilation slide.",
+     "Different protection classes (e.g. LSR 18.6E high-availability main data centre; LER extend for infrastructure rooms; LER basic for backup/storage)."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Room specifications",
+    "points": [
+     "Fire protection rooms come in different specifications/standards – higher spec = better protection but higher cost."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Real incidents",
+    "points": [
+     "2016 ING Bank Bucharest: inert gas test louder than expected (> 130 dB) – vibration damaged dozens of HDDs, banking down ~10 h. Lesson: silenced nozzles; noise can destroy HDDs.",
+     "2021 OVHcloud Strasbourg: fire near UPS/power equipment, no automatic extinguishing, open airflow-driven building → SBG2 destroyed. Lesson: automatic suppression, fire compartments, backups at another site.",
+     "2025 NIRS Daejeon: Li-ion UPS batteries caught fire while moved during maintenance, 384 modules burned, 647 government systems disrupted. Lesson: separate battery rooms; Li-ion thermal runaway is hard to stop.",
+     "Common thread: fires start in power equipment and batteries, often during maintenance; fire protection is also business continuity."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Concentric security boundaries",
+    "points": [
+     "Whole site (perimeter fence and guards) → building (single access point with receptionist/guard) → internal sensitive areas (separate card-access zones for tape/print operators, network and systems managers)."
+    ]
+   },
+   {
+    "slide": 16,
+    "title": "Site security",
+    "points": [
+     "Discreet or no location signs; landscaping (trees, boulders, bollards) hides the site and blocks vehicles.",
+     "Professionally designed CCTV: day/night cameras on all entry points (incl. delivery yard, fire escapes), recording, proactive review; fixed cameras for continuous coverage, PTZ cameras moving unpredictably.",
+     "24×7 guard inspections of all entry/exit points and secure areas, guard tour monitoring, all incidents logged; guard selection and training matter.",
+     "Access controls follow local practice and laws; protect building machinery (generators, environmental systems, power connectors)."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Access control",
+    "points": [
+     "Control who (authentication, MFA: card + PIN or biometrics), when (visitor passes for specific days, out-of-hours procedures), where (zones).",
+     "Log/monitor everyone entering and leaving; mantraps (airlocks) prevent tailgating; only authorized personnel alone.",
+     "Visitors pre-booked and authenticated, accompanied, possibly searched (camera phones, bugs, sniffers).",
+     "Carefully control issue and recall of keys and passes, especially master keys."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Walls and doors",
+    "points": [
+     "Exterior walls, doors, windows resist deliberate/accidental damage (weather, vehicles, explosions); sensitive rooms have no exterior walls, doors, windows or skylights (\"panic rooms\").",
+     "Internal partitions create access zones and limit fire spread; > 30 cm thick and slab-to-slab (no access under raised floors or above false ceilings).",
+     "Strong solid doors, metal-cored, fire-resistant, concealed hinges, anti-burst pins, strong locks."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Computer room",
+    "points": [
+     "Auto-locking doors, never propped open; no windows, viewports or false ceiling; failsafe climate control; lines into the room sealed with fireproof compound.",
+     "Raised floor at least 30 cm, usually 60-100 cm; cabling underfloor (newer DCs overhead); isolates vibration, helps against floods; static-resistant, unwaxed floors.",
+     "Locked cages and racks with controlled keys; motion detectors, micro switches, pressure pads signal opened doors/racks."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "Ventilation and cleanliness",
+    "points": [
+     "Circulate air within the facility rather than taking it from outside – keeps out smoke, chemicals, harmful gases (corrosion, health, attacks). Free cooling: filter air, close dampers on smoke alarm.",
+     "Fireproof the facility and keep it free of flammable items (paper, trash) – no packaging inside!"
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 10,
+  "file": "PowerPoint-10.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "Traditional network hierarchy",
+    "points": [
+     "Three-tier model: core (backbone) → aggregation/distribution (LAN distribution switches) → access (LAN switches, servers), plus SAN switches and storage.",
+     "TIA-942 style layout: entrance room (carrier equipment, demarcation) → main distribution area (routers, backbone LAN/SAN switches, PBX) → horizontal distribution areas (LAN/SAN/KVM switches) → optional zone distribution area → equipment distribution areas (racks/cabinets); telecom room and offices/operations center outside the computer room."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Data center fabrics",
+    "points": [
+     "Dynamic load distribution in virtualized/cloud environments spreads VMs over many hosts; VM-to-VM traffic crosses multiple nodes and layers → can overtax conventional networks.",
+     "Solution: replace vertical communication with horizontal communication.",
+     "Fabric = one logical, very large switch; capacity grows by adding fabric switches that configure themselves. Known as leaf-spine topology or CLOS network."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "Leaf-spine vs. 1-tier spline",
+    "points": [
+     "2-tier leaf-spine: optimized for scale and growth (cloud model), one network for all apps/tenants, all nodes equidistant (3 hops), 48 servers per rack, scales to over 100 000 servers.",
+     "1-tier spline: for smaller clusters, one network per application, all nodes directly connected (1 hop), lower density racks, scales to 2000 servers (e.g. a Cisco Nexus 7718 with 1536 × 10 GbE ports)."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Leaf-spine evolution",
+    "points": [
+     "Server speeds grow 10G → 25G → 50G → 100G, with leaf-spine uplinks growing 40G → 100G → 400G."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "AI data center networks",
+    "points": [
+     "Two separate networks: front-end (classic leaf-spine Ethernet for users, storage, management) and back-end (separate GPU-to-GPU fabric for AI training).",
+     "Back-end must be non-blocking, lossless and very low latency – GPUs read each other's memory directly (RDMA); one slow link slows the whole training job.",
+     "NVIDIA InfiniBand has dominated; Ethernet with RoCEv2 is catching up; Ultra Ethernet 1.0 (June 2025) adds AI-oriented transport and congestion control.",
+     "800G optics mainstream, 1.6T ramping up in 2026; a GPU server has 8+ high-speed ports → much more fiber per rack."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "Media and cabling concepts",
+    "points": [
+     "LAN: Ethernet over twisted pair (typically 10 Gbps; DAC up to 800 Gbps in-rack) or fiber (typically 100-800 Gbps). SAN: Fibre Channel over fiber, or Ethernet-based (iSCSI, FCoE). KVM / out-of-band management (iLO, iDRAC) over copper.",
+     "Each server: at least two LAN and two SAN cables (redundancy) + one management/KVM cable → at least five cables (with blades the chassis handles these).",
+     "Key cabling concepts: top of rack, end of row, middle of row, two row switching."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "Top of Rack (ToR)",
+    "points": [
+     "Switch/panel on top of (or in the middle of) each rack; mainly for virtualized high-density environments; servers patched to the rack switch.",
+     "Pros: smaller cable volumes, less space for horizontal cabling, lower installation cost, high server densities, servers easily added.",
+     "Cons: LAN ports not optimally used, sometimes too many switches (material and energy), fixed access-aggregation relation, limited scalability."
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "End of Row (EoR)",
+    "points": [
+     "Star pattern: switches/panels in one rack, servers in neighboring racks → lots of cabling between racks (servers may also connect directly to aggregation switches).",
+     "Pros: flexible, scalable, efficient LAN port use, concentrated access switches simplify moves/adds/changes, optimal rack use.",
+     "Cons: high horizontal cable volume, many patches for EoR switches."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "Dual End of Row",
+    "points": [
+     "EoR variant with access switches at both ends of the row and divided cable runs → supports redundancy.",
+     "Otherwise like EoR; one less rack available for servers."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Middle of Row (MoR)",
+    "points": [
+     "Like EoR, but the distributors sit centrally in the row.",
+     "Shorter cabling distances; still more horizontal cables and many patches."
+    ]
+   },
+   {
+    "slide": 12,
+    "title": "Two row switching",
+    "points": [
+     "Similar to dual EoR; network components and servers in separate cabinet rows; common in smaller data centers.",
+     "Pros: flexible, scalable, fairly efficient port use, access switches at 2 locations, optimal rack use, shorter backbone distances.",
+     "Cons: greater horizontal cable volume, many patches."
+    ]
+   },
+   {
+    "slide": 13,
+    "title": "Patch cabling",
+    "points": [
+     "Keeps cabling tidy and modular; most backbone cabling is behind walls or under/above floor/ceiling."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Messy cabling",
+    "points": [
+     "Makes network management harder (more human error and downtime) and interferes with proper cooling."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Cabling examples",
+    "points": [
+     "Pictures: a data center engineer's nightmare (\"Never change a running system… NEVER!\") vs. how it should be done (neat, color-coded cable bundles)."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Cabling requirements",
+    "points": [
+     "Must not impair network performance, must not affect cooling, electromagnetic compatibility ensured, upgrades/changes/maintenance possible."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "Underfloor cabling",
+    "points": [
+     "Cables not visible, but needs a raised floor that fills up quickly (must not interfere with cooling).",
+     "Best for fixed cabling (electricity, water pipes for coolers)."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "Overhead cabling",
+    "points": [
+     "More visible and easier to adjust → common for network cabling.",
+     "Keeps power (underfloor) and network (overhead) separated; use cable trays (especially for optical cables)."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Cabling best practices",
+    "points": [
+     "Plan carefully, use patch cables, lay cabling clearly.",
+     "Different colors per purpose (data, SAN, management …).",
+     "Avoid interference on UTP/STP (power lines, motors, lighting); don't mix copper network and electric cables.",
+     "Document and label cables and panels!"
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "WAN redundancy",
+    "points": [
+     "Multiple ISPs or private connections for failover and load balancing: active-active = load sharing + failover; active-passive = failover only.",
+     "Physically diverse WAN cables against regional outages or fiber cuts – e.g. the C-Lion1 Finland-Germany submarine cable was cut twice in late 2024."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Copper cabling",
+    "points": [
+     "Twisted pair: max 100 m; 25/40 Gbps only up to 30 m (Cat8); 10GBASE-T is the norm.",
+     "DAC twinax: up to 800 Gbps but only a few meters (in-rack).",
+     "Not enough for everything, especially virtualized environments and inter-switch links (ISL)."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "Optical fiber",
+    "points": [
+     "Needed for higher bandwidth and longer distance; transceivers use laser (or LED) light pulses; optical amplifiers regenerate the signal for distance.",
+     "Transceivers for different wavelengths (colors): send on a specified wavelength, (usually) receive any.",
+     "Up to 1.6 Tbps per transceiver (800 Gbps mainstream) over one fiber."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "Transceiver modules",
+    "points": [
+     "Built into the device or as SFP+ modules in SFP+ slots.",
+     "Laser transmits at a given frequency but usually receives any → two frequencies allow full duplex over a single fiber."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Transceiver form factors",
+    "points": [
+     "SFP 1 Gbps (up to 160 km), SFP+ 10 Gbps (80 km), SFP28 25 Gbps (40 km), QSFP+ 40 Gbps (40 km), QSFP28 100 Gbps (40 km), QSFP56 200 Gbps (10 km).",
+     "QSFP-DD (Double Density) up to 800 Gbps in this slide table (the quiz answer was 400 G), OSFP (Octal) up to 1.6 Tbps – hyperscale and AI data centers; CFP/CFP2/CFP4 100-400 Gbps for long-haul/metro telecom backbones."
+    ]
+   },
+   {
+    "slide": 27,
+    "title": "Optical connectors",
+    "points": [
+     "LC: duplex, UPC or APC, most common – SFP/SFP+/SFP28, QSFP28 LR4/FR4.",
+     "MPO/MTP: 8/12/16/24 fibers, parallel optics – QSFP+/QSFP28 SR4, QSFP-DD SR8, OSFP SR8; dominate 40G-800G short-reach links.",
+     "SN and CS: smaller than LC, emerging for 400G/800G breakouts (e.g. 4 × 100G). E2000: APC with built-in dust shutter, telecom, less common in DCs.",
+     "LC duplex is still the most common overall."
+    ]
+   },
+   {
+    "slide": 28,
+    "title": "UPC vs. APC",
+    "points": [
+     "UPC (Ultra Physical Contact): flat/convex face, reflection goes straight back; blue connector, shorter links.",
+     "APC (Angled Physical Contact): 8° angled face, reflection bounces into the cladding; green connector, longer distances – lower optical return loss (ORL), better signal and laser life.",
+     "APC and UPC are not physically compatible."
+    ]
+   },
+   {
+    "slide": 29,
+    "title": "Increasing optical capacity",
+    "points": [
+     "Space Division Multiplexing (SDM): more fibers and equipment – easy, but expensive, needs many fibers, slow to deploy.",
+     "Time Division Multiplexing (TDM): PDH/SDH, STM-16 (2.5G) → STM-64 (10G) → STM-256 (40G) – more capacity per fiber, quick to deploy; complex, expensive electronics.",
+     "Wavelength Division Multiplexing (WDM): CWDM and DWDM, hundreds of Gbps per wavelength – economical, scalable, mature, very widely used, quick to deploy; complex, expensive electronics."
+    ]
+   },
+   {
+    "slide": 30,
+    "title": "WDM",
+    "points": [
+     "Combines optical signals of different wavelengths (colors) into one \"multi-color\" path, using properties of refracted light.",
+     "Components: transponder (wavelength converter), optical mux/demux, optical add/drop multiplexer (OADM), optical amplifier and regenerators."
+    ]
+   },
+   {
+    "slide": 31,
+    "title": "WDM multiplexer",
+    "points": [
+     "Combines several wavelengths into one (or more) fiber links."
+    ]
+   },
+   {
+    "slide": 32,
+    "title": "Optical add/drop multiplexer",
+    "points": [
+     "Adds/removes signals by channel (wavelength) without converting optical to electrical (which would add complexity and latency)."
+    ]
+   },
+   {
+    "slide": 33,
+    "title": "WDM system structure",
+    "points": [
+     "Optical transponder units (OTU) convert client services to ITU-standard wavelengths → optical multiplexer unit (OMU) → optical amplifier (OA) → optical line amplifier (OLA) → OA → optical demultiplexer unit (ODU) → OTUs.",
+     "Optical supervisory channel (OSC): terminate & regenerate – not amplification. Active vs. passive components marked."
+    ]
+   },
+   {
+    "slide": 34,
+    "title": "CWDM vs. DWDM",
+    "points": [
+     "CWDM (Coarse): 20 nm channel spacing, up to 18 (commonly 8) channels, typically 1-25 Gbps per channel, cheap uncooled lasers; active or passive devices.",
+     "DWDM (Dense): same principle, denser spacing; typically 40-96 channels (more with L-band); coherent optics 400 Gbps-1.6 Tbps per channel, tens of Tbps (up to ~100 Tbps) per fiber."
+    ]
+   },
+   {
+    "slide": 35,
+    "title": "Two active data centers",
+    "points": [
+     "Continuous protection: service keeps running even if a whole data center is lost; same software and servers in both, storage must be synchronized.",
+     "Synchronous replication: every write acknowledged by all DCs in real time – adds latency, real-time protection, max ~100 km.",
+     "Asynchronous for longer distances: writes mirrored \"behind\" using spare capacity; in a crash some transactions are lost (typically > 5 s, < 5 min)."
+    ]
+   },
+   {
+    "slide": 36,
+    "title": "Connecting data centers via an ISP",
+    "points": [
+     "Easiest (but expensive): buy the connection from an ISP with the capacity you need. Big Finnish ISPs: Elisa, Telia, TDC, DNA; local ISPs per city (e.g. MPY in Mikkeli); regional groups (FNE-Finland).",
+     "1 Gbps ≈ a couple of hundred €/month, 10 Gbps ≈ 1000 €/month.",
+     "Latency Mikkeli-Helsinki about 1-2 ms (fiber ≈ 70 % of the speed of light)."
+    ]
+   },
+   {
+    "slide": 37,
+    "title": "Dark fiber",
+    "points": [
+     "In Finland the dominant ISP must lease its fiber to others by law.",
+     "Lease a dark fiber (light path between two locations) and use it as you wish.",
+     "CWDM for shorter distances (no amplifiers): up to 18 channels, 1-25 Gbps, passive mux/demux a couple of hundred €. DWDM for longer distances/more capacity: 40-96 channels, hundreds of Gbps each, thousands to tens of thousands €.",
+     "Add/drop modules drop a connection to one site and continue the rest. SFP lasers: 1 GbE ≈ 30 €, 10 GbE a couple of hundred €, 40 GbE ≈ 1000 €, 100 GbE a couple of thousand €."
+    ]
+   },
+   {
+    "slide": 38,
+    "title": "Internet connectivity and IX",
+    "points": [
+     "Buy Internet transit from ISPs; ISPs and organizations with an AS number exchange traffic at Internet Exchange points (IX).",
+     "With lots of bandwidth (several Gbps+) consider connecting directly to an IX → peering benefits: cost, latency, bandwidth, security; usually settlement-free (pay only the IX port and your link)."
+    ]
+   },
+   {
+    "slide": 39,
+    "title": "IX points",
+    "points": [
+     "FICIX (Finland): Espoo, Helsinki, Oulu – 5 sites, 3 separate IXPs, 64 customers, 492 Gbps record (2025); mostly Finnish members plus e.g. Microsoft; big players don't peer with small ones for free; hosts I, J and K root DNS copies.",
+     "TREX Tampere: regional, suited for research and development.",
+     "Netnod Stockholm: closest foreign IX, bigger and more liberal; all Finnish operators and Google, Microsoft are members."
+    ]
+   }
+  ]
+ },
+ {
+  "lecture": 11,
+  "file": "PowerPoint-11.pdf",
+  "slides": [
+   {
+    "slide": 2,
+    "title": "What is DCIM",
+    "points": [
+     "Holistic approach combining software, hardware monitoring, facility systems and IT operations for a complete, real-time view of the physical infrastructure.",
+     "Bridges IT equipment (servers, storage, networking) and facility components (power, cooling, racks, space)."
+    ]
+   },
+   {
+    "slide": 3,
+    "title": "Why DCIM",
+    "points": [
+     "Traditionally split: facilities teams used building management systems (BMS) for power, HVAC; IT teams used monitoring software for servers and network.",
+     "These did not communicate effectively – DCIM unifies both into one integrated system."
+    ]
+   },
+   {
+    "slide": 4,
+    "title": "What DCIM manages",
+    "points": [
+     "Monitor, manage and optimize: power usage and distribution, cooling and environment, rack space and capacity, cabling and physical assets, IT equipment health and placement, security (access, alarms, cameras), workflow and lifecycle.",
+     "\"Data center telematics\": a control panel showing everything in the physical environment."
+    ]
+   },
+   {
+    "slide": 5,
+    "title": "Core DCIM functions",
+    "points": [
+     "1. Power: real-time UPS, PDU and breaker loads, overload risk detection, PUE calculation.",
+     "2. Thermal/environmental: temperature, humidity, airflow, hotspot detection, cooling optimization and capacity planning.",
+     "3. Asset and capacity: exact rack contents, U-space, weight, cabling; plan new equipment; visual rack diagrams (\"digital twin\").",
+     "4. Alarms: door open, water leak, fire system integration, camera and badge events.",
+     "5. Workflow & lifecycle: installation, moves, decommissioning, work orders, auditable change tracking.",
+     "6. IT monitoring integration: utilization data from servers, switches, storage; predictive analytics (\"if this rack adds 2 servers, cooling will be insufficient\")."
+    ]
+   },
+   {
+    "slide": 6,
+    "title": "DCIM monitors assets",
+    "points": [
+     "Picture of everything DCIM monitors: power modules (MV/LV switchgear, 3-phase UPS, energy storage, static transfer switch), MV busduct, DC power, microgrid (battery storage, fuel cells), chillers and heat rejection, transformers, room cooling, liquid manifolds, coolant distribution, busways, rack power distribution, energy power management system, IT management software."
+    ]
+   },
+   {
+    "slide": 7,
+    "title": "DCIM capabilities",
+    "points": [
+     "Discover, visualize, model, control, report, predict and manage all physical assets; deploy new assets and plan growth; control energy costs, reduce risks, increase efficiency.",
+     "Features: automatic asset discovery, visualization of physical and virtual infrastructure, modeling of move/add/change (MAC), workflow control, analytic reporting, predictive capacity intelligence, links to other management software or direct asset control."
+    ]
+   },
+   {
+    "slide": 8,
+    "title": "Questions DCIM answers",
+    "points": [
+     "Managing with spreadsheets and diagrams? Which servers, where, what function, utilization, applications, owners?",
+     "How are they powered and how much do they use? Which networks? Any near power or heat thresholds?",
+     "Current map of power chain, network and server dependencies – what is impacted if something fails? Where is space, power and cooling for new racks?"
+    ]
+   },
+   {
+    "slide": 9,
+    "title": "Automatic discovery",
+    "points": [
+     "Scans assets with monitoring protocols: SNMP, Modbus, BACnet, IPMI / Redfish.",
+     "Connects to servers, network devices (switches, routers, firewalls), power devices (UPS, switches), cooling (CRACs, fans, pumps), infrastructure (alarms, door/window status, lighting, temperature sensors).",
+     "Some devices (HVAC, power delivery) are only reachable from their own closed network for security – DCIM must be allowed there too."
+    ]
+   },
+   {
+    "slide": 10,
+    "title": "3D visualization",
+    "points": [
+     "Interactive, navigable 3D environment hides complexity and helps see problems and make decisions.",
+     "2D spreadsheets or static 3D images cannot represent the interrelationships of a power chain."
+    ]
+   },
+   {
+    "slide": 11,
+    "title": "Visualizing assets",
+    "points": [
+     "Screenshots: cabinet views colored by business criticality, business/support group, real-time power, MPAF power, published power, thresholds, asset weight; a switch with port connections and config file; a floor plan with rack loads and PDUs (75 / 50 / 25 % load colors)."
+    ]
+   },
+   {
+    "slide": 14,
+    "title": "Energy management",
+    "points": [
+     "DCIM helps manage energy at enterprise level.",
+     "Device-level monitoring gives just data (single dimension, no context).",
+     "Managing across the power chain needs context-rich information about interrelationships – track power from the street transformer down to every device in every rack."
+    ]
+   },
+   {
+    "slide": 15,
+    "title": "Reports",
+    "points": [
+     "Examples: cooling reports with fan speeds and charts, panel phase currents and total kW gauges, temperature compliance report with rack inlet temperature distribution, high/low threshold exceedances and hot/cold spot locations."
+    ]
+   },
+   {
+    "slide": 17,
+    "title": "Additional sensors",
+    "points": [
+     "Extra sensors improve monitoring (power, temperature, airflow, current); e.g. 32 IP-connected sensors (wired or wireless) cost around 500 €, or build them yourself."
+    ]
+   },
+   {
+    "slide": 18,
+    "title": "Integration with other systems",
+    "points": [
+     "Works with cooling, thermostats, fans, power supply, UPS, lighting …",
+     "Examples: tell the VM manager to migrate VMs based on temperatures (balance heat, prevent hot spots); turn off cooling devices at low load; link running programs to financial data; warn about wrongly connected power feeds (both feeds from the same distribution network)."
+    ]
+   },
+   {
+    "slide": 19,
+    "title": "AI in DCIM (1)",
+    "points": [
+     "AI turns DCIM from monitoring into predictive, autonomous management.",
+     "Predict failures from telemetry: UPS battery degradation, abnormal PDU behavior, cooling failures → less downtime, proactive replacement.",
+     "Optimize cooling (output, fan speeds, airflow, setpoints) → often 10-20 % energy savings.",
+     "Forecast when space, power or cooling run out and whether a rack can take more servers."
+    ]
+   },
+   {
+    "slide": 20,
+    "title": "AI in DCIM (2): anomalies and automation",
+    "points": [
+     "Learns \"normal\" patterns and detects deviations: power spikes, developing cooling inefficiencies, slowly rising rack temperatures → less alert fatigue, root causes instead of symptoms.",
+     "Suggests rack placement and cooling changes, automates tickets and lifecycle tracking."
+    ]
+   },
+   {
+    "slide": 21,
+    "title": "Digital twins and sustainability",
+    "points": [
+     "Digital twin = virtual model of the data center; AI simulates \"what if this UPS fails?\", \"what if we add 130 kW AI racks?\", energy use over 3 months.",
+     "ESG goals: optimize PUE, find underutilized or stranded capacity, reduce cooling energy, recommend consolidation."
+    ]
+   },
+   {
+    "slide": 22,
+    "title": "Linking facilities and IT",
+    "points": [
+     "AI-enhanced DCIM integrates with virtualization (vSphere, Hyper-V), cloud orchestration and workload placement.",
+     "Recommends where workloads run based on thermal limits, power availability and cost → blurs facility operations and IT automation."
+    ]
+   },
+   {
+    "slide": 23,
+    "title": "Challenges DCIM helps with",
+    "points": [
+     "Growing energy costs, higher density racks (20-50 kW; AI racks 120-230 kW), sustainability pressure, hybrid cloud complexity, downtime prevention.",
+     "EU rules: data centers ≥ 500 kW report energy and PUE yearly."
+    ]
+   },
+   {
+    "slide": 24,
+    "title": "DCIM market",
+    "points": [
+     "Market concentration between consolidated (1-5 major players) and fragmented (no dominant players) (Mordor Intelligence).",
+     "Top DCIM providers: Vertiv, Schneider Electric, ABB, Eaton, Johnson Controls."
+    ]
+   },
+   {
+    "slide": 25,
+    "title": "DCIM prices",
+    "points": [
+     "Basic DCIM sets from 4000-5000 € (server/virtual server, management for 10 IPs); more licenses for features or size.",
+     "15 racks (~400 servers, ~6000-8000 VMs): around 10 000 €. 1.5 MW, ~100 blade racks (~7000 servers, > 100 000 VMs): around 1 000 000 €."
+    ]
+   },
+   {
+    "slide": 26,
+    "title": "Resources and demos",
+    "points": [
+     "Videos: Nlyte, Sunbird, Device42, inteliPhy, AI in DCIM.",
+     "Web demos: Racktables, OpenDCIM, NetBox (open source DCIM + IPAM, widely used for network automation)."
+    ]
+   },
+   {
+    "slide": 27,
+    "title": "Trends (Data Centre World London 2026)",
+    "points": [
+     "Racks toward 1 MW (legacy ~10 kW; NVIDIA plans ~600 kW racks for 2027). Direct-to-chip liquid cooling is the AI standard.",
+     "800 V DC power: fewer conversions, lower losses, wide adoption ~2030. BMS, power management and SCADA merge into unified DCIM.",
+     "Fiber densification (cables up to 13 000 fibers). Busbars replace cables (~70 % of new projects). Grid connection bottleneck (6-8 years in Frankfurt) → on-site power.",
+     "For DCIM: more sensors, liquid cooling and DC power telemetry, capacity planning against grid limits."
+    ]
+   }
+  ]
+ }
+]

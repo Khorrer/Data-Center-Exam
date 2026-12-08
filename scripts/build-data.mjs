@@ -6,7 +6,7 @@ import { dirname, join } from "node:path";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const read = f => JSON.parse(readFileSync(join(root, "data", f), "utf8"));
-const data = { questions: read("questions.json"), topics: read("topics.json"), flashcards: read("flashcards.json"), config: read("config.json") };
+const data = { questions: read("questions.json"), topics: read("topics.json"), flashcards: read("flashcards.json"), config: read("config.json"), slides: read("slides.json"), abbreviations: read("abbreviations.json") };
 
 const errors = [];
 const ids = new Set();
@@ -35,6 +35,24 @@ for (const q of data.questions) {
   }
   if (q.type === "calc" && typeof q.correct !== "number") errors.push(`${where}: calc answer must be a number`);
 }
+for (const l of data.slides) {
+  if (!(l.lecture >= 1 && l.lecture <= 11)) errors.push(`slides: lecture must be 1-11 (${l.lecture})`);
+  let prev = 0;
+  for (const s of l.slides || []) {
+    const where = `slides L${l.lecture} S${s.slide}`;
+    if (!(s.slide > prev)) errors.push(`${where}: slide numbers must be ascending`);
+    prev = s.slide;
+    if (!s.title || !Array.isArray(s.points) || !s.points.length) errors.push(`${where}: needs title and points`);
+  }
+}
+const abbrSeen = new Set();
+for (const a of data.abbreviations) {
+  const where = `abbreviation ${a.abbr || JSON.stringify(a).slice(0, 40)}`;
+  for (const k of ["abbr", "full", "def", "cat"]) if (!a[k]) errors.push(`${where}: missing "${k}"`);
+  if (!Array.isArray(a.lectures) || a.lectures.some(l => !(l >= 1 && l <= 11))) errors.push(`${where}: lectures must be numbers 1-11`);
+  if (abbrSeen.has(a.abbr)) errors.push(`${where}: duplicate`);
+  abbrSeen.add(a.abbr);
+}
 for (const q of data.questions) if ((q.type === "mc" || q.type === "scenario") && q.choose == null) q.choose = q.correct.length;
 
 if (errors.length) { console.error("Data errors:\n - " + errors.join("\n - ")); process.exit(1); }
@@ -44,7 +62,7 @@ writeFileSync(join(root, "data", "bundle.js"),
 
 const types = TYPES;
 const pad = (s, n) => String(s).padStart(n);
-console.log(`OK: ${data.questions.length} questions, ${data.flashcards.length} flashcards, ${data.topics.length} topics -> data/bundle.js`);
+console.log(`OK: ${data.questions.length} questions, ${data.flashcards.length} flashcards, ${data.topics.length} topics, ${data.slides.reduce((n, l) => n + l.slides.length, 0)} slide notes, ${data.abbreviations.length} abbreviations -> data/bundle.js`);
 if (process.argv.includes("--stats")) {
   console.log("\nLecture " + types.map(t => pad(t, 9)).join("") + pad("quiz", 7) + pad("total", 7));
   for (let L = 1; L <= 11; L++) {

@@ -100,29 +100,79 @@
 
   /* ======================= TOPICS ======================= */
   V.topics = function (root) {
-    root.append(h("div", { class: "page-head" }, h("div", null, h("h1", null, "Lectures"), h("p", { class: "muted" }, "Condensed summaries of the 11 lectures, with comparison tables, memory aids and typical traps."))),
+    root.append(h("div", { class: "page-head" }, h("div", null, h("h1", null, "Lectures"), h("p", { class: "muted" }, "Condensed summaries of the 11 lectures, with comparison tables, memory aids and typical traps - plus short notes for every slide."))),
       h("div", { class: "topic-list" }, D.data.topics.map(t => {
         const s = D.lectureStats(t.lecture);
         return h("a", { class: "card topic-card", href: "#/topic/" + t.lecture },
           h("span", { class: "num mono" }, String(t.lecture).padStart(2, "0")),
           h("span", { class: "tt" }, t.title),
-          h("span", { class: "muted small mono" }, s.total + " questions · " + accTxt(s.acc)),
+          h("span", { class: "muted small mono" }, s.total + " questions · " + accTxt(s.acc) + " · slides " + slidesRead(t.lecture) + "/" + slideNotes(t.lecture).length),
           bar(s.seen / s.total));
       })));
+  };
+  /* slide notes: data/slides.json, read marks in progress.slides["<lecture>-<slide>"] */
+  const slideNotes = n => ((D.data.slides || []).find(x => x.lecture === n) || { slides: [] }).slides;
+  const slideKey = (n, s) => n + "-" + s;
+  const slidesRead = n => slideNotes(n).filter(s => (D.progress.slides || {})[slideKey(n, s.slide)]).length;
+  function topicHead(n, t, tab) {
+    const cards = D.data.flashcards.filter(c => c.lecture === n);
+    const qCount = {}; D.data.questions.filter(q => q.lecture === n).forEach(q => (qCount[q.type] = (qCount[q.type] || 0) + 1));
+    const notes = slideNotes(n);
+    const sub = tab === "slides" ? "/slides" : "";
+    return [
+      h("div", { class: "page-head" }, h("div", null, h("p", { class: "eyebrow mono" }, "Lecture " + n + " · " + t.file), h("h1", null, t.title),
+        h("p", { class: "muted small mono" }, Object.keys(qCount).map(k => qCount[k] + " " + D.TYPE_LABEL[k].toLowerCase()).join(" · "))),
+        h("div", { class: "actions" }, link("Practice this lecture", "#/practice?l=" + n, "btn-primary"), link("Flashcards (" + cards.length + ")", "#/cards?l=" + n))),
+      h("nav", { class: "seg", "aria-label": "Lecture view" },
+        [["overview", "#/topic/" + n, "Overview"], ["slides", "#/topic/" + n + "/slides", "Slide notes · " + slidesRead(n) + "/" + notes.length]].map(([k, href, label]) =>
+          h("a", { class: "seg-btn" + (k === tab ? " on" : ""), href, "aria-current": k === tab ? "page" : null }, label))),
+      h("div", { class: "topic-nav" },
+        n > 1 ? h("a", { href: "#/topic/" + (n - 1) + sub }, "← " + D.lectureTitle(n - 1)) : h("span"),
+        n < 11 ? h("a", { href: "#/topic/" + (n + 1) + sub }, D.lectureTitle(n + 1) + " →") : h("span"))];
+  }
+  V.slides = function (root, n) {
+    n = +n; const t = D.data.topics.find(x => x.lecture === n);
+    if (!t) { root.append(h("p", null, "Unknown lecture.")); return; }
+    const notes = slideNotes(n);
+    D.progress.slides = D.progress.slides || {};
+    const count = h("span", { class: "mono small" });
+    const meter = h("div", { class: "slides-meter" }, count, h("div", { class: "bar" }, h("span")));
+    const paintMeter = () => {
+      const r = slidesRead(n);
+      count.textContent = r + "/" + notes.length + " slides marked as read";
+      meter.querySelector(".bar span").style.width = (notes.length ? Math.round(r / notes.length * 100) : 0) + "%";
+      const tabLink = root.querySelector('.seg a[href$="/slides"]'); if (tabLink) tabLink.textContent = "Slide notes · " + r + "/" + notes.length;
+    };
+    const list = h("ol", { class: "slide-notes" }, notes.map(s => {
+      const key = slideKey(n, s.slide);
+      const cb = h("input", { type: "checkbox", checked: !!D.progress.slides[key], "aria-label": "Slide " + s.slide + " read" });
+      const li = h("li", { class: "slide-note" + (cb.checked ? " read" : ""), id: "s" + s.slide },
+        h("div", { class: "slide-head" },
+          h("span", { class: "slide-no mono" }, "S" + String(s.slide).padStart(2, "0")),
+          h("h3", null, s.title),
+          h("label", { class: "slide-read small" }, cb, h("span", null, "read"))),
+        h("ul", { class: "bullets" }, s.points.map(p => h("li", null, p))));
+      cb.addEventListener("change", () => {
+        if (cb.checked) D.progress.slides[key] = 1; else delete D.progress.slides[key];
+        li.classList.toggle("read", cb.checked); D.save(); paintMeter();
+      });
+      return li;
+    }));
+    root.append(topicHead(n, t, "slides"),
+      h("p", { class: "muted small" }, "Short notes for every content slide of " + t.file + ", in slide order (S = slide number in the PDF). Title slides and pure photo slides are skipped. Tick a slide once you know it."),
+      meter, list,
+      h("div", { class: "topic-nav slides-end" },
+        n > 1 ? h("a", { href: "#/topic/" + (n - 1) + "/slides" }, "← " + D.lectureTitle(n - 1)) : h("span"),
+        n < 11 ? h("a", { href: "#/topic/" + (n + 1) + "/slides" }, D.lectureTitle(n + 1) + " →") : h("span")));
+    paintMeter();
   };
   V.topic = function (root, n) {
     n = +n; const t = D.data.topics.find(x => x.lecture === n);
     if (!t) { root.append(h("p", null, "Unknown lecture.")); return; }
     const cards = D.data.flashcards.filter(c => c.lecture === n);
     const s = D.lectureStats(n);
-    const qCount = {}; D.data.questions.filter(q => q.lecture === n).forEach(q => (qCount[q.type] = (qCount[q.type] || 0) + 1));
     root.append(
-      h("div", { class: "page-head" }, h("div", null, h("p", { class: "eyebrow mono" }, "Lecture " + n + " · " + t.file), h("h1", null, t.title),
-        h("p", { class: "muted small mono" }, Object.keys(qCount).map(k => qCount[k] + " " + D.TYPE_LABEL[k].toLowerCase()).join(" · "))),
-        h("div", { class: "actions" }, link("Practice this lecture", "#/practice?l=" + n, "btn-primary"), link("Flashcards (" + cards.length + ")", "#/cards?l=" + n))),
-      h("div", { class: "topic-nav" },
-        n > 1 ? h("a", { href: "#/topic/" + (n - 1) }, "← " + D.lectureTitle(n - 1)) : h("span"),
-        n < 11 ? h("a", { href: "#/topic/" + (n + 1) }, D.lectureTitle(n + 1) + " →") : h("span")),
+      topicHead(n, t, "overview"),
       section("Key points", h("ul", { class: "bullets" }, t.summary.map(x => h("li", null, x)))),
       t.tables.map(tb => section(tb.title, h("div", { class: "table-wrap" }, h("table", { class: "table compare" },
         h("thead", null, h("tr", null, tb.headers.map(x => h("th", null, x)))),
@@ -531,6 +581,47 @@
   };
 
   /* ======================= SETTINGS ======================= */
+  /* ======================= ABBREVIATIONS ======================= */
+  V.abbr = function (root) {
+    const all = (D.data.abbreviations || []).slice();
+    const cats = [...new Set(all.map(a => a.cat))];
+    const st = { q: "", l: D.prefs.abbrLecture || "" };
+    const search = h("input", { type: "text", placeholder: "Search abbreviation or term …", "aria-label": "Search abbreviations", autocomplete: "off", spellcheck: "false" });
+    const lecSel = h("select", { "aria-label": "Filter by lecture" }, h("option", { value: "" }, "All lectures"),
+      D.lectures().map(l => h("option", { value: String(l.n), selected: String(l.n) === st.l }, l.n + ". " + l.title)));
+    const count = h("p", { class: "muted small mono", "aria-live": "polite" });
+    const out = h("div");
+    const norm = s => s.toLowerCase().replace(/[^a-z0-9+]+/g, " ").trim();
+    function paint() {
+      const q = norm(st.q), L = +st.l || 0;
+      const hit = a => (!L || a.lectures.includes(L)) && (!q || norm(a.abbr + " " + a.full + " " + a.def).includes(q));
+      const rows = all.filter(hit);
+      count.textContent = rows.length + " of " + all.length + " abbreviations";
+      out.innerHTML = "";
+      if (!rows.length) { out.append(h("p", { class: "muted" }, "No match.")); return; }
+      for (const c of cats) {
+        const list = rows.filter(a => a.cat === c).sort((a, b) => a.abbr.localeCompare(b.abbr, "en", { sensitivity: "base" }));
+        if (!list.length) continue;
+        out.append(h("section", { class: "block" }, h("h2", null, c, h("span", { class: "muted mono small" }, " " + list.length)),
+          h("dl", { class: "abbr-list" }, list.map(a => h("div", { class: "abbr-row" },
+            h("dt", { class: "mono" }, a.abbr),
+            h("dd", null,
+              h("span", { class: "abbr-full" }, a.full),
+              h("span", { class: "abbr-def" }, a.def),
+              h("span", { class: "abbr-lec small mono" }, a.lectures.map(n => h("a", { href: "#/topic/" + n + "/slides", title: D.lectureTitle(n) }, "L" + n)))))))));
+      }
+    }
+    search.addEventListener("input", () => { st.q = search.value; paint(); });
+    lecSel.addEventListener("change", () => { st.l = lecSel.value; D.prefs.abbrLecture = st.l; D.savePrefs(); paint(); });
+    root.append(
+      h("div", { class: "page-head" }, h("div", null, h("h1", null, "Abbreviations"),
+        h("p", { class: "muted" }, "All abbreviations from the 11 lectures: full form, what the slides say about it, and the lectures where it appears (links open the slide notes)."))),
+      h("div", { class: "abbr-tools" }, search, lecSel), count, out,
+      h("p", { class: "muted small" }, "Definitions summarize the slides. Full forms are the standard expansions; some slides use an abbreviation without writing it out."));
+    paint();
+    D.setKeys(e => { if (e.key === "/" && document.activeElement !== search) { e.preventDefault(); search.focus(); } });
+  };
+
   V.settings = function (root) {
     const P = D.profiles();
     const nameIn = h("input", { type: "text", placeholder: "Name of new profile", maxlength: "40", "aria-label": "Name of new profile" });
@@ -571,6 +662,7 @@
     [/^#?\/?$/, V.dashboard, "dash"],
     [/^#\/topics$/, V.topics, "topics"],
     [/^#\/topic\/(\d+)$/, V.topic, "topics"],
+    [/^#\/topic\/(\d+)\/slides$/, V.slides, "topics"],
     [/^#\/practice/, V.practice, "practice"],
     [/^#\/run$/, V.run, "practice"],
     [/^#\/calc/, V.calc, "calc"],
@@ -580,6 +672,7 @@
     [/^#\/review$/, V.review, "review"],
     [/^#\/cards/, V.cards, "cards"],
     [/^#\/settings$/, V.settings, "settings"],
+    [/^#\/abbr$/, V.abbr, "abbr"],
   ];
   D.render = function () {
     const root = document.getElementById("main");

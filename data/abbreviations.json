@@ -1,0 +1,1638 @@
+[
+ {
+  "abbr": "N",
+  "full": "Required capacity (no redundancy)",
+  "def": "The capacity needed to run the load, with no redundancy.",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "N+1",
+  "full": "Required capacity plus one spare component",
+  "def": "One extra capacity component beyond what the load needs (Tier II and Tier III capacity components).",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   1,
+   2,
+   4
+  ]
+ },
+ {
+  "abbr": "2N",
+  "full": "Two complete, independent systems or paths",
+  "def": "Fully duplicated system or distribution path (A and B side). Tier III has 2N distribution networks with one active; Tier IV has 2N active paths simultaneously.",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   1,
+   2
+  ]
+ },
+ {
+  "abbr": "SLA",
+  "full": "Service Level Agreement",
+  "def": "Agreement on the service level; commonly linked to RTO and RPO (e.g. 99.99 % → RTO 2 h, RPO 15 min).",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "RPO",
+  "full": "Recovery Point Objective",
+  "def": "Maximum acceptable amount of data loss, measured in time → how often data must be backed up.",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "RTO",
+  "full": "Recovery Time Objective",
+  "def": "Maximum acceptable time after a disaster that a business process can be out of commission → how quickly applications and data must be recovered.",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "DR",
+  "full": "Disaster Recovery",
+  "def": "Recovering services at an alternative site after a disaster; one of the three purposes of backup (with operational backup and archival).",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "MTBF",
+  "full": "Mean Time Between Failures",
+  "def": "Reliability figure; UPS power modules in suspend state have lower stress → longer lifetime and higher MTBF.",
+  "cat": "Redundancy & availability",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "UPS",
+  "full": "Uninterruptible Power Supply",
+  "def": "Converters, switches and energy storage (batteries) that keep load power running during input power failure. Switches within 10 ms (usually ~2-5 ms); typical back-up time 3-8 minutes. Topologies: off-line (standby), line-interactive, on-line.",
+  "cat": "Power",
+  "lectures": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   9,
+   11
+  ]
+ },
+ {
+  "abbr": "PDU",
+  "full": "Power Distribution Unit",
+  "def": "Distributes power to the equipment and integrates circuit breakers; rack PDUs feed the servers from the A and B side.",
+  "cat": "Power",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "SRG",
+  "full": "Signal Reference Grid",
+  "def": "Part of the power distribution backbone that reduces high-frequency impedance.",
+  "cat": "Power",
+  "lectures": [
+   1
+  ]
+ },
+ {
+  "abbr": "AC / DC",
+  "full": "Alternating Current / Direct Current",
+  "def": "A double-conversion UPS converts AC → DC (battery) → AC; server PSUs convert AC to DC. Trend: 800 V DC power with fewer AC/DC conversions and lower losses.",
+  "cat": "Power",
+  "lectures": [
+   2,
+   11
+  ]
+ },
+ {
+  "abbr": "VMMS",
+  "full": "Variable Module Management System",
+  "def": "UPS feature that concentrates the load on the required power modules and suspends the others (rotated monthly) → better efficiency, longer lifetime, higher MTBF.",
+  "cat": "Power",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "ESS",
+  "full": "Energy Saver System",
+  "def": "UPS Eco mode: all power modules suspended, load supplied via static bypass; reacts in < 2 ms on interruption; efficiency > 99 %.",
+  "cat": "Power",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "NiCd",
+  "full": "Nickel Cadmium",
+  "def": "Battery type: high power rating, wide temperature range, long lifetime – but expensive and high self-discharge.",
+  "cat": "Power",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "SoNick",
+  "full": "Sodium nickel battery",
+  "def": "Sodium battery type: wide temperature range, many cycles, 100 % recyclable – but expensive, internal temperature 250-300 °C (long warm-up, uses energy).",
+  "cat": "Power",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "PSU",
+  "full": "Power Supply Unit",
+  "def": "Converts wall voltage (110/220 V) to DC (12 V, 5 V, 3.3 V). Servers usually have redundant, hot-swappable PSUs connected via PCB connectors.",
+  "cat": "Power",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "HVAC",
+  "full": "Heating, Ventilation and Air Conditioning",
+  "def": "Critical support infrastructure; keeps temperature, humidity and static pressure. Use multiple HVAC systems for redundancy.",
+  "cat": "Cooling & environment",
+  "lectures": [
+   1,
+   11
+  ]
+ },
+ {
+  "abbr": "CRAC",
+  "full": "Computer Room Air Conditioner",
+  "def": "Cools the hot return air and blows it back to the servers, typically below the raised floor. Room cooling is suitable up to 4-6 kW per rack.",
+  "cat": "Cooling & environment",
+  "lectures": [
+   4
+  ]
+ },
+ {
+  "abbr": "CRAH",
+  "full": "Computer Room Air Handler",
+  "def": "Cools the hot return air from the servers and blows it back (typically below the raised floor); named together with the CRAC in room cooling.",
+  "cat": "Cooling & environment",
+  "lectures": [
+   4
+  ]
+ },
+ {
+  "abbr": "DX",
+  "full": "Direct Expansion",
+  "def": "Refrigerant vapour expansion/compression cycle that cools the supply air directly (like a fridge). Cheap, simple, easy to extend – but uses lots of electricity.",
+  "cat": "Cooling & environment",
+  "lectures": [
+   4
+  ]
+ },
+ {
+  "abbr": "RVEC",
+  "full": "Refrigerant Vapour Expansion/Compression",
+  "def": "The cycle used in DX cooling: evaporator, compressor, condenser, thermal expansion control device.",
+  "cat": "Cooling & environment",
+  "lectures": [
+   4
+  ]
+ },
+ {
+  "abbr": "EC",
+  "full": "Evaporative Cooler",
+  "def": "Adiabatic cooling: a fan draws warm air through water-moistened pads; evaporation chills the air. Needs clean water (WUE).",
+  "cat": "Cooling & environment",
+  "lectures": [
+   4
+  ]
+ },
+ {
+  "abbr": "RH",
+  "full": "Relative Humidity",
+  "def": "Recommended about 40-55 % (20-60 % acceptable; quiz: 40-60 %). > 60 % → condensation, corrosion; < 40 % → static discharges.",
+  "cat": "Cooling & environment",
+  "lectures": [
+   4,
+   9
+  ]
+ },
+ {
+  "abbr": "EMI / RFI",
+  "full": "Electromagnetic Interference / Radio-Frequency Interference",
+  "def": "Site-related risks to consider when choosing a data center location (with vibration, e.g. from railroads).",
+  "cat": "Cooling & environment",
+  "lectures": [
+   1
+  ]
+ },
+ {
+  "abbr": "PUE",
+  "full": "Power Usage Effectiveness",
+  "def": "Total facility power / IT equipment power (ISO/IEC 30134-2). Ideal = 1; average ~1.6; state of the art < 1.2; Google 1.12. Does not measure IT efficiency.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5,
+   11
+  ]
+ },
+ {
+  "abbr": "DCiE",
+  "full": "Data Centre infrastructure Efficiency",
+  "def": "Same as PUE expressed as a percentage: DCiE = 1 / PUE (e.g. PUE 2.0 → 50 %).",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "ERF",
+  "full": "Energy Reuse Factor",
+  "def": "Reused waste (heat) energy relative to the total energy consumed; usually an annual value. Higher is better.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "ERE",
+  "full": "Energy Reuse Effectiveness",
+  "def": "Combines infrastructure energy efficiency and reused waste heat into one metric; usually annual.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "REF",
+  "full": "Renewable Energy Factor",
+  "def": "Share of renewable energy sources in the energy consumption.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   1
+  ]
+ },
+ {
+  "abbr": "WUE",
+  "full": "Water Usage Effectiveness",
+  "def": "Water consumption relative to the computing power – like PUE but for water (important for adiabatic cooling). Smaller is better. (Lecture 5 calls it Water Usage Efficiency.)",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   4,
+   5
+  ]
+ },
+ {
+  "abbr": "CUE",
+  "full": "Carbon Usage Efficiency",
+  "def": "Measures the carbon emissions caused by a data center; renewable energy → lower CUE.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "LEED",
+  "full": "Leadership in Energy and Environmental Design",
+  "def": "Rating systems for the design, construction, operation and maintenance of green buildings.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "ECA",
+  "full": "Enhanced Capital Allowance",
+  "def": "Carbon Trust ECA: UK government tax benefit favouring energy-efficient products.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "JRC",
+  "full": "Joint Research Centre",
+  "def": "Publishes the EU Codes of Conduct for UPS and for Data Centres (under the European Commission).",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   5
+  ]
+ },
+ {
+  "abbr": "ESG",
+  "full": "Environmental, Social and Governance",
+  "def": "Sustainability goals; AI-enhanced DCIM helps by optimizing PUE, finding stranded capacity and reducing cooling energy.",
+  "cat": "Efficiency metrics",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "CPU",
+  "full": "Central Processing Unit",
+  "def": "Executes the software; x86 (Intel, AMD), 64-bit, multi-core. Server CPUs (Xeon, EPYC) support multiple sockets, up to 144 cores.",
+  "cat": "Server hardware",
+  "lectures": [
+   3,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "RAM",
+  "full": "Random Access Memory",
+  "def": "Volatile working memory directly accessible by the CPU (typically DDR5). Server features: ECC, mirroring, hot spare, hot swap.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "SRAM / SDRAM",
+  "full": "Static RAM / Synchronous Dynamic RAM",
+  "def": "SRAM is used for the CPU cache; SDRAM (e.g. DDR5) is the working memory in the motherboard slots.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "DIMM",
+  "full": "Dual In-line Memory Module",
+  "def": "Memory module; installed in pairs into banks. Unbalanced DIMM population across NUMA nodes hurts performance.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "ECC",
+  "full": "Error Checking and Correction",
+  "def": "Memory feature (one extra chip per 8): detects and repairs single-bit (soft) errors without stopping the system. Should always be used in servers.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "SMP",
+  "full": "Symmetric Multi-Processing",
+  "def": "All CPUs share memory and bus; a memory location can be accessed by only one CPU at a time → bottleneck with many cores.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "NUMA",
+  "full": "Non-Uniform Memory Access",
+  "def": "Cores and memory partitioned into NUMA nodes (usually one per CPU) to surpass SMP limits; local memory access is faster.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "ATX / EATX",
+  "full": "Advanced Technology eXtended / Extended ATX",
+  "def": "ATX is the most common desktop board form factor; EATX is common in rack servers (two or more CPUs, upper mounting holes match ATX).",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "BTX",
+  "full": "Balanced Technology eXtended",
+  "def": "Successor of ATX with better ventilation, common in pre-made systems.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "SSI",
+  "full": "Server System Infrastructure",
+  "def": "Server board form factors CEB, EEB, MEB, TEB: two or more CPUs, same mounting holes and I/O area as ATX.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "PCIe",
+  "full": "PCI Express",
+  "def": "Expansion bus for cards (GPU, NIC, NVMe). Riser cards allow PCI cards horizontally in 1U/2U servers.",
+  "cat": "Server hardware",
+  "lectures": [
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "ASIC",
+  "full": "Application-Specific Integrated Circuit",
+  "def": "Server storage controllers have dedicated ASICs (plus large cache) instead of CPU-based firmware RAID.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "GPU",
+  "full": "Graphics Processing Unit",
+  "def": "Needed for AI, machine learning, simulation, rendering; GPU racks for AI reach up to 200 kW.",
+  "cat": "Server hardware",
+  "lectures": [
+   4,
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "NIC",
+  "full": "Network Interface Card",
+  "def": "Server NICs: typically 10 Gbps+, 4 or more ports that can be teamed, VLAN trunking, TCP offload engine, large buffers.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "WNIC",
+  "full": "Wireless Network Interface Card",
+  "def": "Wireless adapter for WLAN in laptops/mobile devices; rarely used with servers.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "TOE",
+  "full": "TCP Offload Engine",
+  "def": "Server NIC feature: TCP processing (~1 GHz of CPU at Gigabit speed) is taken off the CPU.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "KVM",
+  "full": "Keyboard, Video, Mouse",
+  "def": "Console access to servers; remote management provides full remote KVM without messy hardware KVM cabling. One KVM/management cable per server.",
+  "cat": "Server hardware",
+  "lectures": [
+   3,
+   10
+  ]
+ },
+ {
+  "abbr": "IPMI",
+  "full": "Intelligent Platform Management Interface",
+  "def": "Management controller on the motherboard, active whenever the server has power (even when switched off); HP calls it iLO. Also used to power servers off remotely.",
+  "cat": "Server hardware",
+  "lectures": [
+   3,
+   5,
+   11
+  ]
+ },
+ {
+  "abbr": "iLO / iDRAC",
+  "full": "Integrated Lights-Out (HP) / integrated Dell Remote Access Controller",
+  "def": "Vendor names for out-of-band server management (IPMI implementations), connected to a management network.",
+  "cat": "Server hardware",
+  "lectures": [
+   3,
+   10
+  ]
+ },
+ {
+  "abbr": "U",
+  "full": "Rack Unit",
+  "def": "Vertical mounting space in a rack: 1U = 1.75\" = 44.5 mm. Most servers are 1U or 2U. 19\" racks follow EIA-310 (450 mm between rails).",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "EIA-310",
+  "full": "Electronic Industries Alliance standard 310",
+  "def": "Worldwide standard for 19\" rack-mounted equipment.",
+  "cat": "Server hardware",
+  "lectures": [
+   3
+  ]
+ },
+ {
+  "abbr": "HDD",
+  "full": "Hard Disk Drive",
+  "def": "Magnetic storage. SAS HDDs 10-15k RPM; SATA/NL-SAS 7.2k RPM with high capacity (30+ TB, HAMR 40 TB).",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "SSD",
+  "full": "Solid-State Drive",
+  "def": "Flash storage; has mostly replaced SAS HDDs (capacity, price/GB, much faster access). Main issue: limited write endurance.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "NVMe",
+  "full": "Non-Volatile Memory Express",
+  "def": "SSDs connected directly to the PCIe bus, bypassing SATA/SAS → much higher throughput, lower latency. Form factors U.2, M.2, PCIe card, EDSFF.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "NAND",
+  "full": "NAND flash",
+  "def": "The flash memory type used in SSDs (~10-100 µs access latency); prices more than doubled 2025-26 due to AI demand.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "TLC / QLC",
+  "full": "Triple-Level Cell / Quad-Level Cell flash",
+  "def": "Flash cell types: TLC for hot data, QLC for warm data (QLC SSDs up to 245 TB in 2026).",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "EDSFF",
+  "full": "Enterprise and Data Center Standard Form Factor",
+  "def": "New SSD form factors (E1.S, E3.S) for NVMe drives.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "DRAM / HBM",
+  "full": "Dynamic RAM / High Bandwidth Memory",
+  "def": "Fast memory layers; in AI servers SSDs become an active memory layer complementing DRAM and HBM.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "CXL",
+  "full": "Compute Express Link",
+  "def": "Memory expansion and pooling that blurs the line between memory and storage.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "HAMR",
+  "full": "Heat-Assisted Magnetic Recording",
+  "def": "HDD technology reaching 40 TB per drive.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "ATA / IDE / PATA",
+  "full": "Advanced Technology Attachment / Integrated Drive Electronics / Parallel ATA",
+  "def": "Old parallel desktop drive interface (46 cm, 2 devices per channel); replaced by SATA. SAS has no IDE – the controller issues the commands.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "SATA",
+  "full": "Serial ATA",
+  "def": "Point-to-point desktop interface, up to 1 m, up to 16 Gbit/s, hot-pluggable, 7-pin connector. Not recommended in servers (duty cycle 10-20 %, timeouts, ATA command set).",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "SCSI",
+  "full": "Small Computer System Interface",
+  "def": "Client-server command set: initiator (host adapter) sends commands, target (device) executes them; devices addressed by LUN. Old parallel SCSI replaced by SAS.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "SAS",
+  "full": "Serial-Attached SCSI",
+  "def": "Successor of SCSI: 10 m cables, 128 devices per controller (16 384 with expanders in L3; 65 536 via expanders in L6), dual porting, multipath I/O, full duplex, hot swap.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "NL-SAS",
+  "full": "Near-Line SAS",
+  "def": "Hybrid: SAS interface and protocol with SATA-like capacity and RPM; cheap per GB, more reliable than SATA. Good for lots of capacity when performance is not key.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "STP (SAS)",
+  "full": "SATA Tunneled Protocol",
+  "def": "Lets SATA drives be used behind SAS expanders.",
+  "cat": "Storage",
+  "lectures": [
+   6
+  ]
+ },
+ {
+  "abbr": "RPM",
+  "full": "Revolutions Per Minute",
+  "def": "HDD spindle speed: SAS 10K/15K, SATA 5400/5900/7200, NL-SAS ~7K.",
+  "cat": "Storage",
+  "lectures": [
+   6
+  ]
+ },
+ {
+  "abbr": "RV",
+  "full": "Rotational Vibration",
+  "def": "Twisting action on a drive in a cabinet (own actuation, other drives, external forces); can push the head off track → delays.",
+  "cat": "Storage",
+  "lectures": [
+   6
+  ]
+ },
+ {
+  "abbr": "LTO",
+  "full": "Linear Tape-Open",
+  "def": "Tape standard: LTO-9 18 TB native / 45 TB compressed, 400 MB/s; LTO-10 30 or 40 TB.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "DAS",
+  "full": "Direct Attached Storage",
+  "def": "Storage connected directly to one server (internal or external), block I/O. Simple and cheap but limited scalability and distance.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "SAN",
+  "full": "Storage Area Network",
+  "def": "High-speed network of servers and shared storage arrays with block I/O over longer distances; Fibre Channel (dedicated) or iSCSI (Ethernet).",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "NAS",
+  "full": "Network Attached Storage",
+  "def": "Dedicated file server appliance: file-level I/O over IP with SMB/CIFS and NFS; UNIX and Windows clients share the same data.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "LUN",
+  "full": "Logical Unit Number",
+  "def": "Address of a SCSI device / logical disk that supports read/write; block storage is presented as LUNs/volumes.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "FC",
+  "full": "Fibre Channel",
+  "def": "High-speed lossless protocol designed for SANs; serial transport for SCSI; needs FC HBAs, own cabling and switches; 8-128 Gbps.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "HBA",
+  "full": "Host Bus Adapter",
+  "def": "Adapter card in the host server needed for Fibre Channel.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "iSCSI",
+  "full": "Internet Small Computer System Interface",
+  "def": "SCSI commands encapsulated in TCP/IP → SAN over regular Ethernet; cheaper, uses existing network. Being replaced by NVMe/TCP.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   6,
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "FCoE",
+  "full": "Fibre Channel over Ethernet",
+  "def": "FC frames inside Ethernet frames at Layer 2 (no IP) → cannot cross IP routers; needs lossless Ethernet (DCB); niche/legacy today.",
+  "cat": "Storage",
+  "lectures": [
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "NVMe-oF",
+  "full": "NVMe over Fabrics",
+  "def": "Extends NVMe over RDMA, TCP or FC with very low latency; NVMe/TCP is becoming the successor of iSCSI.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "DCB",
+  "full": "Data Center Bridging",
+  "def": "Ethernet extensions giving a lossless link layer for storage traffic → SAN and IP LAN traffic can be consolidated.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "RDMA",
+  "full": "Remote Direct Memory Access",
+  "def": "Direct memory access over the network: used by NVMe-oF and by AI back-end fabrics (GPUs read each other's memory).",
+  "cat": "Storage",
+  "lectures": [
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "JBOF",
+  "full": "Just a Bunch Of Flash",
+  "def": "NVMe enclosure attached as external DAS.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "SMB / CIFS",
+  "full": "Server Message Block / Common Internet File System",
+  "def": "Windows file sharing protocol (also Unix, Mac); latest dialect 3.1.1; SMB1 removed; SMB over QUIC runs inside TLS 1.3 without VPN.",
+  "cat": "Storage",
+  "lectures": [
+   3,
+   7
+  ]
+ },
+ {
+  "abbr": "NFS",
+  "full": "Network File System",
+  "def": "Unix file sharing protocol (also Windows, Mac); latest version 4.2 (RFC 7862).",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "S3",
+  "full": "Simple Storage Service (Amazon)",
+  "def": "Amazon's object storage (2006); the S3 API (HTTPS REST: PUT/GET/DELETE) is the de facto object storage standard. Designed for 11 nines durability.",
+  "cat": "Storage",
+  "lectures": [
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "REST / API",
+  "full": "Representational State Transfer / Application Programming Interface",
+  "def": "Object storage is accessed over HTTP(S) with a REST API; storage automation uses the REST APIs of arrays, SDS and cloud.",
+  "cat": "Storage",
+  "lectures": [
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "SDS",
+  "full": "Software-Defined Storage",
+  "def": "Storage managed by software instead of hardware; pools appear as one entity; runs on standard x86 servers (Ceph, vSAN, Storage Spaces Direct). Spreads data across nodes, tolerates node/site failures.",
+  "cat": "Storage",
+  "lectures": [
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "HCI",
+  "full": "Hyperconverged Infrastructure",
+  "def": "Storage, compute and networking integrated into single nodes managed by software; scale by adding nodes; risk of vendor lock-in.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "LVM",
+  "full": "Logical Volume Manager",
+  "def": "Linux storage virtualization (logical view of physical storage).",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "CSI",
+  "full": "Container Storage Interface",
+  "def": "Kubernetes CSI drivers and StorageClasses provision volumes automatically for containers.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "IaC",
+  "full": "Infrastructure as Code",
+  "def": "Infrastructure (incl. storage) provisioned by code and policies – repeatable, version-controlled, fewer human errors.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "AIOps",
+  "full": "AI for IT Operations",
+  "def": "Cloud-based analytics that predict capacity needs and failures (e.g. HPE InfoSight, Pure1, Dell CloudIQ).",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "QoS",
+  "full": "Quality of Service",
+  "def": "Policy-based storage management sets QoS, protection and tiering per application.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "RAG",
+  "full": "Retrieval-Augmented Generation",
+  "def": "AI technique; ~80 % of data is unstructured and now used for AI training and RAG → data growth.",
+  "cat": "Storage",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "KV",
+  "full": "Key-Value (cache)",
+  "def": "Long AI reasoning chains create large key-value context data that is offloaded from memory to flash.",
+  "cat": "Storage",
+  "lectures": [
+   6,
+   7
+  ]
+ },
+ {
+  "abbr": "RAID",
+  "full": "Redundant Array of Independent Disks",
+  "def": "Combines physical disks into one array for performance, capacity and fault tolerance. Protects only against disk failures – not a backup.",
+  "cat": "Data protection",
+  "lectures": [
+   3,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "JBOD",
+  "full": "Just a Bunch Of Disks",
+  "def": "Drives connected without RAID (independent or concatenated); used with SDS (ZFS, Ceph, Storage Spaces) where software handles redundancy.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "CDP",
+  "full": "Continuous Data Protection",
+  "def": "Captures every change in real time (replication + journaling) → restore to virtually any point in time.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "VSS",
+  "full": "Volume Shadow Copy Service",
+  "def": "Windows point-in-time snapshots of volumes in use; VSS writers (SQL Server, Exchange, AD) flush data first → application-consistent backup.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "CBT / RCT",
+  "full": "Changed Block Tracking / Resilient Change Tracking",
+  "def": "Hypervisor features (VMware CBT, Hyper-V RCT) that track changed blocks → fast incremental VM backups.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "VADP",
+  "full": "vSphere Storage APIs – Data Protection",
+  "def": "VMware API used by agentless, image-based VM backup.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "VHDX",
+  "full": "Hyper-V virtual hard disk format",
+  "def": "Windows Server Backup writes block-level backups to VHDX files.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "VTL",
+  "full": "Virtual Tape Library",
+  "def": "Emulates tapes on disk for legacy backup software.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "WORM",
+  "full": "Write Once, Read Many",
+  "def": "Immutable storage; backups cannot be modified or deleted before retention expires (like S3 Object Lock).",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "MFA",
+  "full": "Multi-Factor Authentication",
+  "def": "Required for backup systems and data center access (e.g. card + PIN or biometrics).",
+  "cat": "Data protection",
+  "lectures": [
+   8,
+   9
+  ]
+ },
+ {
+  "abbr": "SaaS",
+  "full": "Software as a Service",
+  "def": "SaaS data needs backup too: e.g. Microsoft 365 – shared responsibility, the customer is responsible for its data.",
+  "cat": "Data protection",
+  "lectures": [
+   8
+  ]
+ },
+ {
+  "abbr": "LAN / WAN / WLAN",
+  "full": "Local / Wide / Wireless Local Area Network",
+  "def": "LAN connects servers and clients (Ethernet over copper or fiber); WAN links connect sites – use multiple ISPs and physically diverse routes.",
+  "cat": "Networking",
+  "lectures": [
+   3,
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "VLAN",
+  "full": "Virtual LAN",
+  "def": "Server NICs support VLAN trunking (virtual switches); iSCSI often uses a dedicated VLAN carrying only storage I/O.",
+  "cat": "Networking",
+  "lectures": [
+   3,
+   7
+  ]
+ },
+ {
+  "abbr": "ToR",
+  "full": "Top of Rack",
+  "def": "Switch/panel in each rack; less cabling, high densities – but inefficient port use, many switches, limited scalability.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "EoR",
+  "full": "End of Row",
+  "def": "Switches in one rack serve the whole row (star); flexible, efficient port use – but high horizontal cable volume. Dual EoR adds redundancy.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "MoR",
+  "full": "Middle of Row",
+  "def": "Like EoR, but the switches sit in the middle of the row → shorter cable runs.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "CLOS",
+  "full": "Clos network",
+  "def": "Other name for the leaf-spine fabric topology: the network acts as one large logical switch; capacity grows by adding switches.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "ISL",
+  "full": "Inter-Switch Link",
+  "def": "Link between switches (copper is often not enough); backbone ISLs interconnect data centers (DWDM).",
+  "cat": "Networking",
+  "lectures": [
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "DAC",
+  "full": "Direct Attach Copper",
+  "def": "Twinax cables up to 800 Gbps, but only a few meters (in-rack).",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "UTP / STP",
+  "full": "Unshielded / Shielded Twisted Pair",
+  "def": "Copper network cables (max 100 m; 25/40 Gbps only up to 30 m with Cat8). Avoid interference from power lines, motors, lighting.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "SFP",
+  "full": "Small Form-factor Pluggable",
+  "def": "Transceiver family: SFP 1 G, SFP+ 10 G, SFP28 25 G.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "QSFP / QSFP-DD",
+  "full": "Quad SFP / QSFP Double Density",
+  "def": "QSFP+ 40 G, QSFP28 100 G, QSFP56 200 G; QSFP-DD 800 G in the slide table (the quiz answer was 400 G).",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "OSFP",
+  "full": "Octal SFP",
+  "def": "Transceiver up to 1.6 Tbps for hyperscale and AI data centers.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "CFP",
+  "full": "C Form-factor Pluggable",
+  "def": "CFP/CFP2/CFP4, 100-400 Gbps, long-haul/metro telecom backbones.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "LC",
+  "full": "Lucent Connector",
+  "def": "Duplex fiber connector, most common overall (SFP/SFP+/SFP28, QSFP28 LR4/FR4).",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "MPO / MTP",
+  "full": "Multi-fiber Push-On",
+  "def": "Multi-fiber connector (8-24 fibers) for parallel optics; dominates 40G-800G short-reach links.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "UPC",
+  "full": "Ultra Physical Contact",
+  "def": "Flat/convex connector polish; reflection returns straight back; blue; shorter links.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "APC",
+  "full": "Angled Physical Contact",
+  "def": "8° angled polish; reflection goes into the cladding → lower ORL; green; longer distances; not compatible with UPC.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "ORL",
+  "full": "Optical Return Loss",
+  "def": "Light reflected back toward the laser; APC connectors reduce it.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "SMF / MMF",
+  "full": "Single-Mode Fiber / Multi-Mode Fiber",
+  "def": "Fiber types; LC is the most common connector for SMF and MMF duplex links.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "SDM",
+  "full": "Space Division Multiplexing",
+  "def": "More capacity by adding fibers and equipment – easy, but expensive and slow to deploy.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "TDM",
+  "full": "Time Division Multiplexing",
+  "def": "More capacity per fiber in time slots (PDH/SDH: STM-16 2.5G, STM-64 10G, STM-256 40G); complex, expensive electronics.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "PDH / SDH",
+  "full": "Plesiochronous / Synchronous Digital Hierarchy",
+  "def": "TDM technologies with STM levels (STM-16, STM-64, STM-256).",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "WDM",
+  "full": "Wavelength Division Multiplexing",
+  "def": "Combines signals of different wavelengths (colors) into one fiber; economical, scalable, widely used. Components: transponder, mux/demux, add/drop multiplexer, amplifier.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "CWDM",
+  "full": "Coarse WDM",
+  "def": "20 nm channel spacing, up to 18 (commonly 8) channels, 1-25 Gbps each, cheap uncooled lasers, no amplifiers → shorter distances.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "DWDM",
+  "full": "Dense WDM",
+  "def": "Denser spacing, 40-96 channels, 400 Gbps-1.6 Tbps per channel, up to ~100 Tbps per fiber; longer distances, more expensive.",
+  "cat": "Networking",
+  "lectures": [
+   7,
+   10
+  ]
+ },
+ {
+  "abbr": "OTU / OMU / ODU",
+  "full": "Optical Transponder Unit / Optical Multiplexer Unit / Optical De-multiplexer Unit",
+  "def": "WDM system parts: OTU converts client signals to ITU wavelengths; OMU combines them into one path; ODU splits them again.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "OA / OLA / OSC",
+  "full": "Optical Amplifier / Optical Line Amplifier / Optical Supervisory Channel",
+  "def": "OA and OLA amplify the optical signal; OSC terminates and regenerates (not amplification).",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "RoCEv2",
+  "full": "RDMA over Converged Ethernet v2",
+  "def": "Ethernet technology catching up with InfiniBand for AI back-end networks.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "ISP",
+  "full": "Internet Service Provider",
+  "def": "Sells connections between data centers and Internet transit (Elisa, Telia, DNA …); the dominant ISP must lease fiber to others in Finland.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "IX / IXP",
+  "full": "Internet Exchange (Point)",
+  "def": "Where operators exchange traffic directly (peering, usually settlement-free). Finland: FICIX; Tampere: TREX; Stockholm: Netnod.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "AS",
+  "full": "Autonomous System",
+  "def": "Operator status (AS number) needed to exchange traffic at an IX.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "BGP",
+  "full": "Border Gateway Protocol",
+  "def": "Hurricane Electric's BGP toolkit shows AS numbers and connections.",
+  "cat": "Networking",
+  "lectures": [
+   10
+  ]
+ },
+ {
+  "abbr": "TCP/IP",
+  "full": "Transmission Control Protocol / Internet Protocol",
+  "def": "Transport for NAS and iSCSI traffic over Ethernet.",
+  "cat": "Networking",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "VESDA",
+  "full": "Very Early Smoke Detection Apparatus",
+  "def": "Aspirating (air sampling) smoke detector for early fire detection.",
+  "cat": "Fire & security",
+  "lectures": [
+   9
+  ]
+ },
+ {
+  "abbr": "CO₂",
+  "full": "Carbon dioxide",
+  "def": "Cheap extinguishant, safe for equipment but lethal to humans → unmanned spaces only.",
+  "cat": "Fire & security",
+  "lectures": [
+   5,
+   9
+  ]
+ },
+ {
+  "abbr": "HFC",
+  "full": "Hydrofluorocarbon",
+  "def": "Synthetic clean agents like FM-200; new HFC systems banned in the EU from 2025.",
+  "cat": "Fire & security",
+  "lectures": [
+   9
+  ]
+ },
+ {
+  "abbr": "PFAS",
+  "full": "Per- and polyfluoroalkyl substances",
+  "def": "Novec 1230 (FK-5-1-12) is a PFAS; 3M no longer makes it.",
+  "cat": "Fire & security",
+  "lectures": [
+   9
+  ]
+ },
+ {
+  "abbr": "CCTV",
+  "full": "Closed Circuit Television",
+  "def": "Professionally designed day/night cameras on all entry points, recorded and proactively reviewed.",
+  "cat": "Fire & security",
+  "lectures": [
+   9
+  ]
+ },
+ {
+  "abbr": "PTZ",
+  "full": "Pan-Tilt-Zoom",
+  "def": "Moving cameras – should move unpredictably so intruders cannot time the gaps.",
+  "cat": "Fire & security",
+  "lectures": [
+   9
+  ]
+ },
+ {
+  "abbr": "PIN",
+  "full": "Personal Identification Number",
+  "def": "Second factor with an access card (multi-factor authentication).",
+  "cat": "Fire & security",
+  "lectures": [
+   9
+  ]
+ },
+ {
+  "abbr": "DCIM",
+  "full": "Data Center Infrastructure Management",
+  "def": "Software + monitoring that unifies IT and facility management: power, cooling, space, assets, alarms, workflows; real-time view, digital twin, AI predictions.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "BMS",
+  "full": "Building Management System",
+  "def": "Facilities teams' traditional tool for power, HVAC etc.; DCIM unifies BMS and IT monitoring.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "SNMP",
+  "full": "Simple Network Management Protocol",
+  "def": "Monitoring protocol DCIM uses to discover and poll devices (with Modbus, BACnet, IPMI/Redfish).",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "BACnet",
+  "full": "Building Automation and Control networks",
+  "def": "Building automation protocol used by DCIM for discovery and monitoring.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "SCADA",
+  "full": "Supervisory Control And Data Acquisition",
+  "def": "Industrial control systems; trend: BMS, power management and SCADA merge into unified DCIM.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "IPAM",
+  "full": "IP Address Management",
+  "def": "NetBox is open-source DCIM + IPAM.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "MAC",
+  "full": "Move, Add, Change",
+  "def": "DCIM models move/add/change initiatives for equipment.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "VM",
+  "full": "Virtual Machine",
+  "def": "DCIM can tell the VM manager to migrate VMs based on temperatures; UPS back-up of 60 s can be enough if VMs are concentrated.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   2,
+   7,
+   8,
+   11
+  ]
+ },
+ {
+  "abbr": "IoT",
+  "full": "Internet of Things",
+  "def": "Source of the data center trend list (IoT Analytics); edge sites collect device and sensor data.",
+  "cat": "Management (DCIM)",
+  "lectures": [
+   11
+  ]
+ },
+ {
+  "abbr": "OPEX",
+  "full": "Operational Expenditure",
+  "def": "Cloud storage is pay-as-you-go (OPEX), no hardware investment; AI in DCIM reduces OpEx.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7,
+   11
+  ]
+ },
+ {
+  "abbr": "FinOps",
+  "full": "Financial Operations",
+  "def": "Cloud cost control: unused volumes and snapshots keep costing.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "CI/CD",
+  "full": "Continuous Integration / Continuous Delivery",
+  "def": "Pipelines that request storage automatically.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "GDPR",
+  "full": "General Data Protection Regulation",
+  "def": "EU data protection law: data sovereignty, retention policies.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "NIS2",
+  "full": "Network and Information Security Directive 2",
+  "def": "EU cybersecurity directive affecting where data lives and how it is protected.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "DORA",
+  "full": "Digital Operational Resilience Act",
+  "def": "EU regulation for financial sector resilience – where data lives and how fast it recovers.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "KPI",
+  "full": "Key Performance Indicator",
+  "def": "EU Energy Efficiency Directive: data centers ≥ 500 kW report energy and storage KPIs.",
+  "cat": "Cloud & regulation",
+  "lectures": [
+   7
+  ]
+ },
+ {
+  "abbr": "kVA / VA",
+  "full": "(kilo)volt-ampere",
+  "def": "Apparent power (total power in use). UPS sizes: 500 VA-1 100 000 VA.",
+  "cat": "Units",
+  "lectures": [
+   2
+  ]
+ },
+ {
+  "abbr": "kW / MW",
+  "full": "kilowatt / megawatt",
+  "def": "Actual (working) power: kW = kVA × power factor (0.9 for UPS). Typical rack 3-6 kW; AI racks up to 200 kW+.",
+  "cat": "Units",
+  "lectures": [
+   1,
+   2,
+   3,
+   4,
+   5,
+   7,
+   11
+  ]
+ },
+ {
+  "abbr": "kWh / MWh / TWh",
+  "full": "kilowatt-hour / megawatt-hour / terawatt-hour",
+  "def": "Energy = power × time (e.g. 0.4 kW × 8760 h = 3504 kWh per year). Google uses ~43.6 TWh/year.",
+  "cat": "Units",
+  "lectures": [
+   1,
+   5
+  ]
+ },
+ {
+  "abbr": "TB / PB / EB / ZB",
+  "full": "terabyte / petabyte / exabyte / zettabyte",
+  "def": "Storage capacity units (×1000 each step). Global data ~149 ZB (2024).",
+  "cat": "Units",
+  "lectures": [
+   3,
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "abbr": "Gbps",
+  "full": "Gigabits per second",
+  "def": "Network/interface speed, e.g. SATA 16 Gbit/s, FC 8-128 Gbps, Ethernet 10-800 Gbps.",
+  "cat": "Units",
+  "lectures": [
+   3,
+   6,
+   7,
+   10
+  ]
+ }
+]

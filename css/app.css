@@ -299,3 +299,40 @@ main:focus, main:focus-visible { outline: none; }
 .formula-box .when-open, .formula-box[open] .when-closed { display: none; }
 .formula-box[open] .when-open { display: inline; }
 .formula-box .formulas { margin-top: 14px; }
+
+/* ===== Slide notes (lecture page, tab "Slide notes") ===== */
+a.seg-btn { display: inline-flex; align-items: center; text-decoration: none; }
+.slides-meter { display: grid; grid-template-columns: auto minmax(80px, 240px); align-items: center; gap: 12px; margin: 8px 0 18px; }
+.slide-notes { list-style: none; padding: 0; margin: 0; counter-reset: none; }
+.slide-note { border-top: 1px solid var(--line); padding: 14px 0 8px; scroll-margin-top: 80px; }
+.slide-note:last-child { border-bottom: 1px solid var(--line); }
+.slide-head { display: grid; grid-template-columns: 3.2em 1fr auto; gap: 10px; align-items: baseline; margin-bottom: 6px; }
+.slide-head h3 { margin: 0; font-size: 1rem; }
+.slide-no { color: var(--muted); font-size: 0.8rem; }
+.slide-note .bullets { margin-left: calc(3.2em + 10px); }
+.slide-read { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); cursor: pointer; user-select: none; }
+.slide-read input { width: 18px; height: 18px; margin: 0; accent-color: var(--text); cursor: pointer; }
+.slide-note.read .slide-no::after { content: " ✓"; }
+.slide-note.read h3, .slide-note.read .bullets { color: var(--muted); }
+.slides-end { margin-top: 22px; }
+@media (max-width: 600px) {
+  .slide-note .bullets { margin-left: 0; }
+  .slide-head { grid-template-columns: auto 1fr auto; }
+}
+
+/* ===== Abbreviations page ===== */
+.abbr-tools { display: grid; grid-template-columns: 1fr minmax(180px, 300px); gap: 10px; margin: 6px 0 4px; }
+.abbr-tools input, .abbr-tools select { width: 100%; min-width: 0; box-sizing: border-box; }
+.abbr-list { margin: 0; }
+.abbr-row { display: grid; grid-template-columns: 9.5em 1fr; gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.abbr-row:first-child { border-top: 1px solid var(--line); }
+.abbr-row dt { font-weight: 600; font-size: 0.98rem; overflow-wrap: anywhere; }
+.abbr-row dd { margin: 0; display: grid; gap: 2px; max-width: 80ch; }
+.abbr-full { font-weight: 600; }
+.abbr-lec { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.abbr-lec a { color: var(--muted); text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
+.abbr-lec a:hover { color: var(--text); border-color: var(--line-strong); }
+@media (max-width: 600px) {
+  .abbr-tools { grid-template-columns: minmax(0, 1fr); }
+  .abbr-row { grid-template-columns: 1fr; gap: 2px; }
+}
