@@ -1,0 +1,19 @@
+# Only the learning website belongs in the repo (whitelist).
+# Everything else (material/ with slides and quiz PDFs, prompt, local files) stays local.
+/*
+!/.gitignore
+!/.vercelignore
+!/index.html
+!/css/
+!/js/
+!/data/
+!/scripts/
+!/package.json
+!/vercel.json
+!/README.md
+
+# never commit, even inside allowed folders
+node_modules/
+.vercel/
+.DS_Store
+Thumbs.db

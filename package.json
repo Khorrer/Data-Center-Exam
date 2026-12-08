@@ -1,0 +1,13 @@
+{
+  "name": "dc-exam-trainer",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Exam trainer for IT00FD57 Data Center Environments (Xamk)",
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/build-data.mjs && node scripts/serve.mjs",
+    "build": "node scripts/build-data.mjs",
+    "stats": "node scripts/build-data.mjs --stats"
+  },
+  "engines": { "node": ">=18" }
+}

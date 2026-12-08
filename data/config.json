@@ -1,0 +1,19 @@
+{
+ "course": "IT00FD57 Data Center Environments",
+ "examStart": "2026-12-10T09:30:00+02:00",
+ "examPlace": "Xamk, classroom D207-D208",
+ "exam": { "questions": 55, "minutes": 75, "passPercent": 30 },
+ "mockMix": { "perLecture": 5, "slots": ["mc", "mc", "scenario", "matching|fill", "calc|mc"] },
+ "gradeScale": {
+  "assumed": true,
+  "note": "Only the pass mark (30/100) is in the course material. These bands are an assumption - edit them here if you know the official scale.",
+  "bands": [
+   { "min": 90, "grade": "5" },
+   { "min": 75, "grade": "4" },
+   { "min": 60, "grade": "3" },
+   { "min": 45, "grade": "2" },
+   { "min": 30, "grade": "1" },
+   { "min": 0, "grade": "0 (fail)" }
+  ]
+ }
+}

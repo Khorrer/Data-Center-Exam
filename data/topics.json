@@ -1,0 +1,627 @@
+[
+ {
+  "lecture": 1,
+  "title": "Data Center Design and Location",
+  "file": "PowerPoint-1.pdf",
+  "summary": [
+   "First design question: save money at the start (higher running costs) or invest more (higher energy efficiency, cheaper in the long run).",
+   "Planning mistakes magnify and propagate into later phases. Reference designs (e.g. Schneider Electric) and modeling software (CoolSim, 6SigmaDC, SketchUp) help.",
+   "Basic design requirements: support infrastructure, plan and design, location, architecture.",
+   "Critical support infrastructure: power source, HVAC, raised floor, security, fire protection.",
+   "Power distribution backbone: maintenance and emergency shutdown switches at entry points, standard grounding, signal reference grid (SRG) against high-frequency impedance, higher-gauge wire, PDUs with circuit breakers.",
+   "UPS: sized for peak load, at least 3-10 minutes, continuously filters and conditions the power. Generators cover outages beyond UPS runtime (maintenance, fuel contracts, scheduled tests).",
+   "Air conditioning: keep temperature, humidity and static pressure, no air leakage in the raised floor, spot cooling, multiple HVAC systems for redundancy, avoid centralized systems.",
+   "Availability = probability that a system is functioning as planned at any given point in time. The supporting services must reach at least the same level as IT.",
+   "Tier III to Tier IV costs about 37 % more. A typical outage costs about 8000 $/minute (> 600 000 $ in total).",
+   "Most common in practice: 'Tier III+' (UPS duplicated; generators and cooling not fully redundant). Tier IV is overkill in Finland (very reliable grid, cool climate).",
+   "Location factors: natural disasters, site-related and man-made risks, space planning, proximity to emergency services, urban vs. rural costs, legal requirements, latency to customers.",
+   "Inside the building: 2-3 m2 per rack (1200 mm front, 800 mm back), room height at least 3000 mm (racks 2000-2200 mm), underfloor cooling needs at least 500 mm raised floor (Tier III+ > 1000 mm).",
+   "Server room: not next to the outer wall, no windows. Think twice about the basement (floods in Helsinki and Mikkeli, fire upstairs).",
+   "Raised floor: typically 50-100 cm, carries power cabling, cool air and water, protects from vibration, costs about 100-150 EUR/m2.",
+   "Finland: Europe's lowest electricity prices (2025) and a fast grid connection (2.5-3 years vs. 7 in Germany, 8+ in UK/Ireland/Netherlands).",
+   "Construction cost benchmark 2026: $8-12M per MW."
+  ],
+  "tables": [
+   {"title": "Uptime Institute tiers", "headers": ["Tier", "Redundancy", "Distribution", "Availability", "Downtime / year", "Cost / kW"], "rows": [
+     ["I", "Non-redundant components, no UPS/double floor", "Single, non-redundant", "99.67 %", "28.8 h", "~3000 EUR"],
+     ["II", "N+1 components, UPS and double floor required", "Single, non-redundant", "99.75 %", "22 h", "-"],
+     ["III", "N+1 components", "Multiple (2N), one active (standby)", "99.98 %", "1.6 h (~96 min)", "~6300 EUR"],
+     ["IV", "Fault tolerant, physically isolated systems, all IT dual powered", "Multiple active paths (2N)", "99.99 %", "0.8 h (~48 min)", "~10 000 EUR"]]},
+   {"title": "Space planning numbers", "headers": ["Item", "Value"], "rows": [
+     ["Floor space per rack", "2-3 m2 (1200 mm front, 800 mm behind)"],
+     ["Room height", "at least 3000 mm"],
+     ["Rack height", "2000-2200 mm"],
+     ["Raised floor for underfloor cooling", ">= 500 mm (Tier III+ > 1000 mm); typical 50-100 cm"],
+     ["Battery floor load", "1500-2000 kg/m2"],
+     ["Raised floor cost", "100-150 EUR/m2"]]},
+   {"title": "Placement options (slide 'Placement options')", "headers": ["Option", "Protects against"], "rows": [
+     ["Normal room", "Unauthorised access"],
+     ["Container", "Fire, extinguishing water, vandalism, falling debris, theft/burglary"],
+     ["Safety room", "All nine: fire, extinguishing water, corrosive gases, vandalism, unauthorised access, electromagnetic interference, dust, falling debris, theft/burglary"]]}
+  ],
+  "remember": [
+   "Tier numbers: 67 - 75 - 98 - 99 (99.67 / 99.75 / 99.98 / 99.99 %).",
+   "Downtime halves from Tier III to IV: 1.6 h -> 0.8 h (96 -> 48 min).",
+   "Tier III = standby (one path active). Tier IV = active (all paths active, dual powered IT).",
+   "Rack space: '12-8' = 1200 mm front, 800 mm back."
+  ],
+  "traps": [
+   "Tier II already needs a UPS and double floors - only its distribution network is not redundant.",
+   "Tier III has multiple distribution networks, but only ONE serves the servers at a time.",
+   "No tier guarantees 100 % uptime.",
+   "Tier IV in Finland is overkill - the expected answer is 'Tier III+'."
+  ]
+ },
+ {
+  "lecture": 2,
+  "title": "Power Supply and Redundancy",
+  "file": "PowerPoint-2.pdf",
+  "summary": [
+   "Redundant power supply aims at high availability. One hour of downtime can cost tens of millions (credit card company).",
+   "Redundancy at distribution level (cooling with Power A/B and Cooling A/B, UPS) and at device level (redundant PSU, cooling, I/O).",
+   "UPS modularity: vertical = modules inside one UPS; horizontal = N, N+1, 2N, ... (several systems).",
+   "Backup power: UPS types, battery banks, diesel generators. Critical servers connect to A-side and B-side (sometimes C-side) feeds.",
+   "Servers tolerate about 15-27 ms of outage; all UPSs switch within 10 ms (usually ~2-5 ms).",
+   "A UPS is not a self-contained box - it works as part of the whole power delivery system.",
+   "kVA = apparent power, kW = actual (working) power. UPS power factor commonly 0.9: 1 kVA powers 900 W.",
+   "UPS efficiency drops below 40 % load. VMMS concentrates the load on the needed modules and suspends the rest (rotated monthly). Eco/ESS mode: static bypass, reacts in < 2 ms, efficiency > 99 %.",
+   "Data centers can support the grid (e.g. Eaton UPS-as-a-Reserve).",
+   "Batteries: typical backup 3-8 min; sometimes 60 s is enough; Facebook Lulea 4 min 30 s. Lead acid is still the most common.",
+   "Lead acid: life halves with every +10 C; battery room 20-22 C; 5-year battery lasts ~3 years, 10-year ~7 years, wet batteries 15-20 years; end of life at 80 % capacity.",
+   "Other storage: NiCd, sodium, Li-ion polymer, ultracapacitors (seconds), flywheels, pressurised air, fuel cells (high power, short duration).",
+   "UPS sizing: design for scalability (adding modules beats replacing the UPS) and let the UPS provider optimize from your requirements.",
+   "Server-level 12 V battery (Google server): cheaper, costs match the number of servers; needs a special motherboard/PSU.",
+   "Flywheel UPS: kinetic storage, 'unlimited' cycles, -20 to +40 C, lifetime up to 20 years; but backup < 1 minute and expensive.",
+   "Generators: open (indoor, 11-3300 kVA), protected (outdoor, 11-500 kVA), container-based (outdoor, 600-2250 kVA). Mostly diesel; tank size determines supply length; no biodiesel; test regularly.",
+   "DRUPS = rotary UPS + diesel: the flywheel bridges and jump-starts the diesel engine."
+  ],
+  "tables": [
+   {"title": "UPS topologies", "headers": ["Type", "Quote", "Eaton class / protects against"], "rows": [
+     ["Off-line (standby)", "System or data loss is an inconvenience", "VFD: outages, sags/brownouts, dynamic overvoltage"],
+     ["Line-interactive", "System or data loss is a serious problem", "VI: + continuous under- and overvoltage"],
+     ["On-line (double conversion)", "System or data loss is unacceptable", "VFI: + transients/surges, frequency variations, voltage distortions, harmonics"]]},
+   {"title": "UPS power ranges", "headers": ["Segment", "Range", "Customers"], "rows": [
+     ["Home and work computers", "500-2000 VA, single phase", "Small businesses, consumers"],
+     ["Network & server UPS", "500-60 000 VA, single and 3-phase", "IT in small/medium companies"],
+     ["Data center & facility UPS", "8000-1 100 000 VA, single and 3-phase", "Data centers, hospitals, process industry"]]},
+   {"title": "Redundancy models (horizontal modularity)", "headers": ["Model", "Meaning", "Example: 60 kW load, 20 kW modules"], "rows": [
+     ["N", "Exactly the capacity needed, no spare", "3 modules"],
+     ["N+1", "One spare module - survives one failure, allows maintenance", "4 modules"],
+     ["2N", "Two fully independent sets (A and B side)", "6 modules"],
+     ["2N+1", "Two independent sets plus one spare (quiz: Tier IV)", "7 modules"]]},
+   {"title": "Backup energy storage", "headers": ["Technology", "+", "-"], "rows": [
+     ["Lead acid", "Most common, cheap", "Life halves per +10 C, needs 20-22 C room"],
+     ["NiCd", "High power, wide temp range, long life", "Expensive, high self-discharge"],
+     ["Sodium", "Wide temp range, many cycles, 100 % recyclable", "Internal temp 250-300 C (long warm-up, uses energy)"],
+     ["Li-ion polymer", "Wide temp range, many cycles, fast recharge", "Expensive, safety concerns"],
+     ["Ultracapacitor", "Excellent for cyclic, fast discharge/recharge", "Backup only some seconds, expensive"],
+     ["Flywheel", "Unlimited cycles, up to 20 years, -20..+40 C", "Backup < 1 min, expensive"]]}
+  ],
+  "remember": [
+   "kW = kVA x 0.9; kVA = kW / 0.9.",
+   "Ride-through chain: UPS (ms to minutes) -> generator (hours, limited by fuel).",
+   "'Off - Line - On': inconvenience - serious problem - unacceptable.",
+   "+10 C = half battery life."
+  ],
+  "traps": [
+   "kVA is larger than (or equal to) kW, never smaller.",
+   "Eco/ESS mode does not replace batteries or generators.",
+   "Flywheels have a very long life, but very short backup time.",
+   "Generator runtime depends on fuel/tank, not on UPS capacity."
+  ]
+ },
+ {
+  "lecture": 3,
+  "title": "Server Hardware and Form Factors",
+  "file": "PowerPoint-3.pdf",
+  "summary": [
+   "A server is a physical computer dedicated to running services; most differences to a desktop are software-related.",
+   "Server hardware: higher build quality, duplicated critical components, several CPUs, much more RAM, different storage, power efficiency, rack form factors.",
+   "Server motherboards: EATX (rack servers, 2+ CPUs), SSI CEB/EEB/MEB/TEB (ATX mounting holes), (S)WTX (large, not ATX compatible). Riser cards fit PCI cards horizontally into 1U/2U cases.",
+   "Main difference to workstations: multiple CPU sockets. Intel Xeon / AMD EPYC: up to 144 cores, interconnect, larger cache.",
+   "32-bit addresses 2^32 bytes (4 GB); 64-bit 2^64 bytes (16 EB).",
+   "Server memory: ECC, more RAM, mirroring, hot spare, hot swap, multiple CPUs accessing memory.",
+   "ECC: one extra chip per 8, repairs single-bit errors. Hard errors (fabrication) need replacement; soft errors (cosmic rays ~5x/km, speed, density, interference) are corrected.",
+   "NUMA overcomes SMP limits: cores and memory partitioned into nodes, usually one per CPU; populate memory in every node.",
+   "Server drives: SCSI replaced by SAS (128 devices per controller / 16 384 with expanders, 8 m cables, multipath I/O). NL-SAS is the compromise; SSDs for high I/O.",
+   "Server storage controllers: ASICs, large cache, RAID 5/6/10, external interfaces. iSCSI is cheaper, Fibre Channel faster.",
+   "GPU: integrated graphics are enough for normal servers; AI/ML uses data center GPUs (e.g. NVIDIA).",
+   "Server NICs: 10 Gbps or faster, 4+ ports (teaming), VLAN trunking, TCP Offload Engine (~1 GHz per Gbit of TCP), large buffers.",
+   "Remote management (IPMI, HP iLO): KVM, media redirection, power actions, health monitoring - works whenever the server has power.",
+   "PSU converts 110/220 V AC to 12 V, 5 V, 3.3 V DC. Servers use backplanes/PCB connectors (hot swap, less clutter) and redundant PSUs.",
+   "Racks: EIA-310 19-inch, rail opening 450 mm, 1U = 1.75 in = 44.5 mm. Server racks 600 x 1200 mm, network racks 750 mm wide. Blanking panels in 1/2/4/8U.",
+   "Most servers are 1U or 2U; 4U/8U for more CPUs, GPUs or storage.",
+   "Blade servers: chassis provides power, cooling, networking, storage; up to 128 servers per 42U; vendor lock-in."
+  ],
+  "tables": [
+   {"title": "Server form factors", "headers": ["Form factor", "+", "-"], "rows": [
+     ["Tower", "Cheap, standard PC hardware, fine for small installations", "Space, noise, messy cabling, reliability with standard parts"],
+     ["Rack (1U-8U)", "Fully self-contained, many vendors, mix components", "Large floor space, harder deployment, each has own PSU/fans/cables"],
+     ["Blade", "Density (128 per 42U), hot-swap, shared power/cooling/network, easy management", "Expensive per server, vendor lock-in, heavy chassis, shared cooling issues"]]},
+   {"title": "Server memory features", "headers": ["Feature", "What it does"], "rows": [
+     ["ECC", "Parity check, repairs single-bit errors"],
+     ["Mirroring", "'RAID-1 for RAM' - two identical banks; rare because ECC is enough"],
+     ["Hot spare", "Extra idle module replaces a faulty bank (after crash/reboot at worst); cheap"],
+     ["Hot swap", "Replace modules without shutting down"],
+     ["NUMA", "Memory/cores per node (per CPU) - avoids memory contention"]]},
+   {"title": "Rack open frame vs. enclosure", "headers": ["Type", "Characteristics"], "rows": [
+     ["Open frame (2-post / 4-post)", "Easy access, easy to assemble, low cost; no security, no airflow optimization"],
+     ["Enclosure", "Doors, side panels, roof; security, forced airflow, cable management, PDUs, cooling"]]}
+  ],
+  "remember": [
+   "1U = 1.75 in = 44.5 mm; 42U rack = 21 x 2U servers.",
+   "ECC = fixes 1 bit, detects more. Hard = hardware defect, soft = disturbance.",
+   "Blades: dense but locked to one vendor - 'only a couple of servers? forget the blades'."
+  ],
+  "traps": [
+   "Server GPUs are usually weaker than desktop GPUs (integrated is enough) - except AI/ML servers.",
+   "A riser card blocks the remaining motherboard slots.",
+   "Remote management works even when the server is switched off (as long as it has power)."
+  ]
+ },
+ {
+  "lecture": 4,
+  "title": "Cooling Strategies",
+  "file": "PowerPoint-4.pdf",
+  "summary": [
+   "All consumed electrical power becomes heat, at chip, server, rack and room level. Without removal the room heats up until IT fails.",
+   "Heat: typical rack 3-6 kW, high-performance 8-12 kW, blade > 20 kW, highest density > 30 kW, AI GPU racks up to 200 kW (sauna heater 6-9 kW).",
+   "Sources of cool: direct expansion (DX), adiabatic (evaporative), free air, free water.",
+   "DX: RVEC cycle (evaporator, compressor, condenser, thermal expansion control device). Cheap, simple, easy to extend, but uses lots of electricity.",
+   "Adiabatic: fan pulls warm air through water-moistened pads. Cuts electricity costs, needs clean water (WUE).",
+   "Free air cooling: outside air about 2 C lower than needed; filtering/humidifying; not entirely free (pumps, fans), used as supplement.",
+   "Free water cooling: river, lake or sea water instead of a chiller (Google Hamina uses seawater); consider environmental effects.",
+   "Air cooling: servers take 24-27 C air in front, blow 35-40 C out the back; CRAC/CRAH cools and blows it back, usually under a raised floor.",
+   "Room cooling: up to 4-6 kW per rack; limits: low pressure far from CRAC, air mixing, top-of-rack servers get less cooling.",
+   "Containment prevents mixing: up to 15-20 kW per rack, prevents hot spots; too fast airflow may cause underpressure.",
+   "Row cooling: a CRAC per row. In-row: units between racks (~30 cm, close-coupled, no raised floor needed, ~30 % more expensive than CRAC). In-rack: most precise, thermally neutral to the room.",
+   "Liquid cooling: water is ~3000x more effective than air; direct-to-chip for AI/supercomputers; immersion in non-conductive mineral oil (access and leaks are drawbacks).",
+   "Humidity: > 60 % RH = condensation, corrosion, tape deterioration, metal migration; < 40 % RH = static discharge.",
+   "Cooling outage: the room is a thermal storage; trouble starts at 40-50 C intake (components ~70 C); chiller restart takes minutes.",
+   "Best practice: cool only what you need, separate hot and cold, supply air as high as possible (24-27 C, < 1 C variation), hot air > 40 C (max delta-T), water 12 C, RH 40-55 % (20-60 % acceptable).",
+   "The cheapest solution is usually the least efficient; the most expensive is rarely the most efficient - decide from a requirement analysis."
+  ],
+  "tables": [
+   {"title": "Sources of cool", "headers": ["Method", "How", "+", "-"], "rows": [
+     ["DX", "Refrigerant cycle (RVEC)", "Cheap, simple, easy to extend", "High electricity use"],
+     ["Adiabatic", "Air through wet pads", "Lower electricity costs", "Needs clean water (WUE)"],
+     ["Free air", "Filtered outside air", "Very low energy", "Only if outside ~2 C cooler; supplement"],
+     ["Free water", "River/lake/sea water", "Replaces chillers", "Environmental impact, pumps"]]},
+   {"title": "Hot aisle vs. cold aisle containment", "headers": ["", "Hot aisle", "Cold aisle"], "rows": [
+     ["Hot spots", "Minimized", "Minimized"],
+     ["Room temperature", "Room stays cool (tapes/UPS ok)", "Room too hot for tapes/UPS, uncomfortable"],
+     ["Density", "Higher density, predictable capacity", "Needs high enough air flow"],
+     ["Cooling outage", "Lengthens free cooling time", "Room already hot"],
+     ["Cost", "Extra aisle, lowered ceiling, air channel", "No lowered ceiling needed"]]},
+   {"title": "CRAC/CRAH vs. in-row cooler", "headers": ["CRAC / CRAH", "In-row cooler"], "rows": [
+     ["Low, middle and high densities", "Close to the heat source"],
+     ["Can be located apart from IT devices", "Open or contained environments, new and existing buildings"],
+     ["Broad selection, dual cooling circuits", "No raised floor required (but works with it)"],
+     ["Needs air guiding to avoid hot spots; needs a high room", "~30 % more expensive, more units for N+1, hard to fit into existing DCs"]]},
+   {"title": "Air cooling methods", "headers": ["Method", "Density", "Notes"], "rows": [
+     ["Room", "up to 4-6 kW/rack (15-20 with containment)", "Raised floor, perforated tiles"],
+     ["Row", "different per row", "Dedicated CRAC per row"],
+     ["In-row", "high", "Between racks, close-coupled, less fan energy"],
+     ["In-rack", "highest (air)", "Thermally neutral, shortest airflow, most piping"]]}
+  ],
+  "remember": [
+   "Heat levels: chip - server - rack - room.",
+   "RVEC: Evaporator -> Compressor -> Condenser -> Expansion valve.",
+   "Free air = 2 C below target.",
+   "Humidity window 40-55 % (alarm: < 40 static, > 60 condensation).",
+   "Water ~3000x air."
+  ],
+  "traps": [
+   "Free cooling is not entirely free (pumps, fans, maintenance).",
+   "Containment does NOT remove the need for CRAC units.",
+   "'Doesn't require lowered ceiling' is a COLD aisle advantage.",
+   "Quizzes use 18-27 C for inlet and 40-60 % RH; slides say 24-27 C (as high as possible) and 40-55 % RH."
+  ]
+ },
+ {
+  "lecture": 5,
+  "title": "Energy Efficiency and Optimization",
+  "file": "PowerPoint-5.pdf",
+  "summary": [
+   "Power draw ranges from a few kW to hundreds of MW; some facilities have > 100x the power density of offices.",
+   "IBM: over 20 years operating costs are 3-6x the investment; energy is ~75-80 % of operating costs.",
+   "Best practices: measure accurately at all levels, every element at optimal efficiency, cool without chillers (free cool air/water), keep the DC as warm as possible, optimize power delivery (efficient UPS, avoid unnecessary voltage conversions).",
+   "PUE (ISO/IEC 30134-2:2021) = total facility energy / IT equipment energy. Ideal 1.0.",
+   "PUE 2.0 = 50 % overhead. Average traditional DC ~1.6, state of the art < 1.2. Google average 1.12 (world average 1.8).",
+   "PUE weakness: it does not measure IT efficiency - more efficient IT can make PUE worse.",
+   "Other metrics: Peak PUE, ERF, ERE, DCiE (= 1/PUE in %), WUE, CUE, Code of Conduct for UPS / Data Centre (JRC), EnergyStar, LEED, Carbon Trust ECA.",
+   "EU Energy Efficiency Directive (2023/1791, in force 10 Oct 2023): DCs > 1 MW must use waste heat unless not feasible (cost-benefit analysis).",
+   "Example: a 400 W server = 3504 kWh/yr = 525.60 EUR at 0.15 EUR/kWh; with PUE 2.0: 1051.20 EUR/yr; with PUE 1.1 over 5 years: 2890.80 EUR.",
+   "Performance and energy efficiency have doubled every ~1.5 years; ARM CPUs are favored for efficiency (not for computational workloads); raw power is no longer the bottleneck.",
+   "Software efficiency: Facebook autoscaling predicts traffic, adds/removes servers, powers off unneeded ones via IPMI.",
+   "Google: 50 % less energy than typical; search ~0.3 Wh (~0.2 g CO2). AI prompt 0.24-3 Wh (10-30x a search), reasoning 4-40 Wh, image 2-3 Wh.",
+   "Waste heat reuse: offices, homes, greenhouses, pools, district heating; allows PUE < 1.0 (with free cold).",
+   "Mantsala (Nebius/Yandex): heats 5000 homes; 37 C exhaust + heat pump -> 85 C water; 6 MW IT, ~3.6 MW heat sold, CO2 -40 %.",
+   "Other Finnish examples: Compute Nordic Mikkeli; Fortum & Microsoft Espoo (40 % of heating for 250 000 residents); Academica Helsinki (500 homes, 170 000 EUR/yr); Telia Helsinki (24 MW, 20 000 flats)."
+  ],
+  "tables": [
+   {"title": "Energy efficiency metrics", "headers": ["Metric", "Meaning"], "rows": [
+     ["PUE", "Total facility energy / IT energy (ideal 1.0)"],
+     ["Peak PUE", "Total power on the hottest summer day at max capacity, without redundant systems"],
+     ["DCiE", "1/PUE as a percentage"],
+     ["ERF", "Reused (heat) energy / total energy (annual)"],
+     ["ERE", "Infrastructure efficiency + reused heat in one metric (annual)"],
+     ["WUE", "Water usage, 'PUE for water' in cooling"],
+     ["CUE", "Carbon emissions; renewables give lower CUE"],
+     ["Code of Conduct (UPS / DC)", "EU JRC guidelines for efficient UPS / data centres"],
+     ["EnergyStar", "US label for efficient products"],
+     ["LEED", "Rating system for green buildings"],
+     ["Carbon Trust ECA", "UK tax benefit for efficient products"]]},
+   {"title": "PUE quick reference", "headers": ["PUE", "IT share (DCiE)", "Overhead share"], "rows": [
+     ["1.0", "100 %", "0 %"],
+     ["1.1", "~91 %", "~9 %"],
+     ["1.2", "~83 %", "~17 %"],
+     ["1.25", "80 %", "20 %"],
+     ["1.5", "~67 %", "~33 %"],
+     ["1.6", "62.5 %", "37.5 %"],
+     ["2.0", "50 %", "50 %"],
+     ["2.5", "40 %", "60 %"]]},
+   {"title": "PUE formulas", "headers": ["Wanted", "Formula"], "rows": [
+     ["PUE", "Total / IT"],
+     ["Total", "PUE x IT"],
+     ["IT", "Total / PUE"],
+     ["DCiE", "1 / PUE (x 100 for %)"],
+     ["Overhead", "Total - IT = IT x (PUE - 1)"],
+     ["Yearly kWh", "kW x 8760 h"]]}
+  ],
+  "remember": [
+   "PUE = Total over IT - 'T over IT' - always >= 1 (unless heat is reused).",
+   "DCiE = 1/PUE: 2.0 -> 50 %, 1.25 -> 80 %, 1.6 -> 62.5 %.",
+   "Avg 1.6 / SOTA < 1.2 / Google 1.12 / world 1.8.",
+   "EED: > 1 MW -> waste heat. DCIM lecture: >= 500 kW report energy and PUE."
+  ],
+  "traps": [
+   "Lower PUE = better. Higher PUE = more overhead.",
+   "Better IT efficiency can raise PUE.",
+   "Keep the DC as WARM as possible (within limits), not as cold as possible.",
+   "PUE < 1.0 only via heat reuse (effective PUE)."
+  ]
+ },
+ {
+  "lecture": 6,
+  "title": "Enterprise Hard Drive and Tape Technologies",
+  "file": "PowerPoint-6.pdf",
+  "summary": [
+   "Media hierarchy (fast to cheap): SSD/flash, SAS 10-15K RPM, NL-SAS 7K RPM, tape.",
+   "Every drive connects to a storage controller (in the storage device, host or separate device).",
+   "SATA: replaces parallel ATA, point-to-point up to 1 m, up to 16 Gbit/s, 7-pin connector, hot-pluggable, 2-6 ports on the motherboard - meant for desktops.",
+   "SCSI: client-server (initiator issues commands, target executes), LUNs address devices; replaced by SAS.",
+   "SAS: SCSI over serial, same connectors as SATA, SATA drives work on SAS controllers (native or STP), up to 65 536 devices via expanders, hot swap, dual port, full duplex, multipath.",
+   "Why not SATA in servers: 1) duty cycle (desktop 10-20 % of the time), 2) different timeouts cause RAID problems, 3) SCSI command set (tagged queuing, concurrent channels, multiple hosts).",
+   "Rotational vibration (self-actuation, other drives, external forces) can push heads off track.",
+   "SAS HDD: 10K/15K RPM, max ~1.2 TB, high cost/MB, write cache off, firmware for RAID, long support. SATA: 5400-7200 RPM, 30+ TB, low cost/MB, write cache on.",
+   "NL-SAS: SAS interface/protocol + SATA-like capacity/RPM; cheaper per GB, better quality than SATA, less vibration, saves energy.",
+   "SSDs have mostly replaced SAS HDDs (capacity, price/GB, access time); problem: limited write endurance.",
+   "NVMe SSDs on PCIe (U.2, M.2, add-in card): higher throughput, lower latency.",
+   "AI agents: SSDs become an active memory layer (KV-cache offload), need sub-ms latency.",
+   "Enterprise SSD capacity shipments ~25 % of HDD capacity; nearline HDDs are the majority of HDD capacity.",
+   "Tape: sequential access, cartridges with 1 or 2 reels, tape mounting; libraries with slots, robotic arms, mail/import-export slots, element addresses.",
+   "IBM TS4500: up to 1.05 EB; LTO-9: 18 TB native / 45 TB compressed, 400 MBps native.",
+   "Cost: LTO-9 5.39 $/TB (2.16 compressed) vs. HDD 27.11 $/TB."
+  ],
+  "tables": [
+   {"title": "HDD vs. SSD vs. tape", "headers": ["", "HDD (SAS/NL-SAS/SATA)", "SSD / NVMe", "Tape (LTO)"], "rows": [
+     ["Access", "Random, mechanical", "Random, very fast (NVMe on PCIe)", "Sequential"],
+     ["Cost/TB", "~27 $/TB (18 TB enterprise HDD)", "Similar/lower than SAS HDD", "~5.39 $/TB (2.16 compressed)"],
+     ["Weak spot", "Vibration, moving parts", "Limited write cycles", "Slow restore, no dedupe/thin provisioning"],
+     ["Power", "Always spinning", "Low", "None when not accessed"],
+     ["Typical use", "Capacity tier (NL-SAS)", "Hot data, databases, AI", "Backup, archive, offline copy"]]},
+   {"title": "SAS vs. SATA vs. NL-SAS", "headers": ["", "SAS", "NL-SAS", "SATA"], "rows": [
+     ["RPM", "10K / 15K", "~7.2K", "5400-7200"],
+     ["Capacity", "Lower (up to ~1.2 TB)", "High (SATA-like)", "High (30+ TB)"],
+     ["Protocol", "SCSI command set", "SCSI command set", "ATA command set"],
+     ["Write cache default", "Off", "-", "On"],
+     ["Use", "Performance, databases", "Capacity at reasonable price", "Desktop"]]},
+   {"title": "Tape advantages and limitations", "headers": ["Advantages", "Limitations"], "rows": [
+     ["Great cost/TB", "Sequential access, slow reads across cartridges"],
+     ["No power when not accessed", "Write speed suffers without constant data stream"],
+     ["Portable, easy to store remotely", "Transport to offsite adds overhead"],
+     ["Offline: safety against malware", "Thin provisioning and dedupe not effective"],
+     ["~20 000 end-to-end passes", "Mostly used for long-term offsite storage"]]}
+  ],
+  "remember": [
+   "SATA 1 m, SAS 65 536 devices (via expanders).",
+   "3 reasons against SATA in servers: duty cycle, timeouts, command set.",
+   "LTO-9: 18 / 45 TB, 400 MBps."
+  ],
+  "traps": [
+   "NL-SAS = SAS interface, not SATA interface.",
+   "SAS drives default write cache OFF (safe for databases); SATA ON.",
+   "Lecture 3 says SAS 128 devices per controller (16 384 with expanders); lecture 6 says 65 536 through expanders - name the lecture."
+  ]
+ },
+ {
+  "lecture": 7,
+  "title": "Enterprise Storage Evolution",
+  "file": "PowerPoint-7.pdf",
+  "summary": [
+   "Storage evolved from non-intelligent internal disks (DAS) to shared networked storage (SAN/NAS) to software-defined, hybrid and automated platforms.",
+   "DAS: storage directly connected to a server, block I/O; simple and cheap, but scales poorly. Internal bus limits: PATA 46 cm, SATA 1 m, SCSI 12 m, SAS 10 m, NVMe local.",
+   "SAN: high-speed network of servers and shared storage, block I/O, storage arrays appear as logical disks. FC = separate network (expensive), iSCSI = existing LAN (e.g. dedicated VLAN).",
+   "SAN protocols: FC (dedicated, low latency, HBAs), iSCSI (SCSI in TCP/IP), FCoE (Layer 2 only, niche/legacy), NVMe-oF (RDMA/TCP/FC; NVMe/TCP succeeds iSCSI).",
+   "DCB = Ethernet extensions for a lossless link layer, allowing storage and LAN on one network.",
+   "NAS: dedicated file server, file I/O over IP, SMB/CIFS and NFS, Unix and Windows share data; scale-out NAS serves PBs.",
+   "SMB: mostly Windows, latest dialect 3.1.1, SMB1 removed, SMB over QUIC. NFS: mostly Unix, latest 4.2 (RFC 7862).",
+   "Object storage: data + rich metadata + ID in flat buckets, S3 API over HTTP(S), erasure coding, versioning/Object Lock.",
+   "Storage efficiency challenge: data grows ~20-25 %/yr (~149 ZB in 2024), budgets flat, ~80 % of data unstructured.",
+   "Efficiency strategies: virtualization + thin provisioning; compression + deduplication; automated tiering + migration.",
+   "Compression: ~2:1 general, ~4:1 text, nothing on JPG/ZIP/MPEG. Dedup: stores unique chunks once (block level more effective).",
+   "Tiering: 80 % of data not accessed in 90 days; hot on flash, cold on cheap media; ILM manages data until deletion.",
+   "SDS: storage managed by software (Ceph, vSAN, Storage Spaces Direct, Nutanix, MinIO).",
+   "Scale-up vs. scale-out; HCI = compute + storage + network in one node, single interface, scale by adding nodes; vendor lock-in.",
+   "Cloud storage (OPEX, 11 nines S3, storage classes; watch egress fees, sovereignty), hybrid/multicloud, edge storage, IaC/automation, AIOps."
+  ],
+  "tables": [
+   {"title": "DAS vs. SAN vs. NAS", "headers": ["", "DAS", "SAN", "NAS"], "rows": [
+     ["Access", "Block", "Block", "File"],
+     ["Connection", "Directly to one server", "Dedicated network (FC) or LAN (iSCSI)", "IP network"],
+     ["Protocols", "SATA, SAS, SCSI, NVMe", "FC, iSCSI, FCoE, NVMe-oF", "SMB/CIFS, NFS"],
+     ["+", "Cheap, simple, fast", "Shared, long distances, consolidation", "Easy file sharing Unix+Windows, centralized"],
+     ["-", "Poor scaling and sharing", "Cost/complexity (FC)", "Not for block workloads like databases"]]},
+   {"title": "Fibre Channel vs. iSCSI (+ FCoE, NVMe-oF)", "headers": ["Protocol", "Transport", "Speeds", "Typical use"], "rows": [
+     ["Fibre Channel", "Dedicated FC network, HBAs", "8-128 Gbps", "Enterprise SANs, mission-critical"],
+     ["iSCSI", "TCP/IP over Ethernet", "1-100 Gbps", "SMBs, virtualization, hybrid"],
+     ["FCoE", "Converged Ethernet, Layer 2 only", "10-100 Gbps", "Legacy/niche unified networks"],
+     ["NVMe-oF", "RDMA/TCP Ethernet, FC, InfiniBand", "25-400 Gbps", "All-flash, AI/HPC; NVMe/TCP replaces iSCSI"]]},
+   {"title": "Block vs. file vs. object", "headers": ["", "Block", "File", "Object"], "rows": [
+     ["Unit", "Fixed-size blocks (LUN)", "Files in a directory tree", "Objects in a flat bucket"],
+     ["Protocols", "FC, iSCSI, NVMe-oF, SAS", "NFS, SMB", "HTTP(S) REST, S3 API"],
+     ["Metadata", "None", "Fixed", "Rich, user-defined"],
+     ["Performance", "Lowest latency", "Good, shared", "High throughput, higher latency"],
+     ["Use", "Databases, VMs, boot disks", "Home dirs, shares", "Backup, archive, media, data lakes"]]},
+   {"title": "Tiering classes (2026)", "headers": ["Category", "% of data", "Medium"], "rows": [
+     ["I/O intensive", "3-5 %", "NVMe TLC flash"],
+     ["Mission critical", "10-20 %", "NVMe flash (TLC/QLC)"],
+     ["Support", "20-25 %", "QLC flash / nearline HDD"],
+     ["Archive", "45-60 %", "Tape / cloud archive"]]}
+  ],
+  "remember": [
+   "SAN = block, NAS = file, S3 = object.",
+   "Efficiency triple: 'store more' (virtualization, thin), 'store less' (compression, dedupe), 'store right' (tiering).",
+   "FC fast and dedicated - iSCSI cheap on Ethernet."
+  ],
+  "traps": [
+   "FCoE cannot be routed over IP.",
+   "NAS is not 'faster than local disks' - it is about sharing and centralization.",
+   "Replication and checksums are not data reduction techniques."
+  ]
+ },
+ {
+  "lecture": 8,
+  "title": "Data Protection and Backup (RAID)",
+  "file": "PowerPoint-8.pdf",
+  "summary": [
+   "RAID combines disks into one array for performance, capacity and fault tolerance against disk failures.",
+   "RAID 0 striping (no protection), RAID 1 mirroring, RAID 3/4 dedicated parity (rare), RAID 5 distributed parity, RAID 6 dual distributed parity, nested 10/50/0+1/100.",
+   "RAID 5 is vulnerable during rebuild (large drives take long); RAID 6 survives two failures but has a higher write penalty.",
+   "RAID 10 = stripe of mirrors: very high performance, for high-load databases; survives multiple failures (all but one per mirror set).",
+   "RAID 50 = stripe of RAID 5 sets: capacity (n-1) per array. RAID 0+1 is rare (one failure leaves RAID 0). RAID 100 = software RAID 0 over hardware RAID 10.",
+   "Hardware RAID (dedicated controller, battery cache, own encryption) vs. software RAID (mdadm, ZFS RAID-Z, Storage Spaces, Btrfs, Ceph).",
+   "JBOD: disks without RAID, used with SDS. Hot spares rebuild automatically; replace the failed disk soon.",
+   "RAID challenges: rebuilds of 20-30 TB drives take a day or more, only disk failures covered, not built for SSDs. Answers: SDS, erasure coding (e.g. 10+4), replication across nodes.",
+   "RAID is not a backup: it captures every change online; backups are point-in-time copies kept offline.",
+   "RPO = max acceptable data loss in time; RTO = max acceptable downtime. Tighter RPO/RTO = more expensive. High availability = downtime < 0.1 %.",
+   "Backup purposes: disaster recovery, operational backup, archival.",
+   "Redundancy/replication keep services running; only backups let you go back in time.",
+   "System backup (image, bare metal) vs. user/application data backup.",
+   "Full, incremental, differential (cumulative), synthetic full (built offline, enables 'forever incremental').",
+   "Architecture: backup client, backup server (catalog), storage node, backup device.",
+   "VM backup: agent-based vs. agentless image-based (hypervisor API, snapshot, CBT), crash- vs. application-consistent (VSS).",
+   "CDP: real-time replication and journaling, restore to nearly any point in time.",
+   "Cyber resilience: 3-2-1-1-0, immutable backups (WORM, S3 Object Lock), air gap, encryption, MFA, restore tests.",
+   "Media: tape (LTO-9 18 TB, LTO-10 30/40 TB), disk (fast restore, dedupe), object storage; VTL emulates tape. BaaS: priced per GB/month, bandwidth limits RTO."
+  ],
+  "tables": [
+   {"title": "RAID levels (lecture summary)", "headers": ["RAID", "Min. disks", "Capacity", "Survives", "Write penalty", "Typical use"], "rows": [
+     ["0", "2", "n (100 %)", "0 failures", "No", "Temp files, video scratch"],
+     ["1", "2", "n/2 (50 %)", "1 (of 2)", "No", "OS disks"],
+     ["3 / 4", "3", "n-1", "1", "High", "Rare (dedicated parity)"],
+     ["5", "3", "n-1", "1", "High", "Small arrays, not databases"],
+     ["6", "4", "n-2", "2", "Very high", "Large arrays, big drives"],
+     ["10 / 0+1", "4", "n/2 (50 %)", "1 guaranteed (one per mirror)", "No", "High-load databases"],
+     ["50", "6", "(n-1) x arrays", "1 per RAID 5 set", "Moderate", "Larger RAID 5 with more performance"],
+     ["60 (quiz)", "-", "(n-2) x arrays", "2 per RAID 6 set", "-", "Quiz only: 100 x 5 TB in 2 sets = 480 TB"],
+     ["100", "8", "n/2 (50 %)", "like RAID 10", "Low", "Very large databases"]]},
+   {"title": "Backup types", "headers": ["Type", "Copies", "Backup speed/space", "Restore needs"], "rows": [
+     ["Full", "Everything", "Slowest, most space", "One backup set (fastest restore)"],
+     ["Incremental", "Changes since last backup (full or incremental)", "Fastest, least space", "Full + ALL incrementals (slowest restore)"],
+     ["Differential (cumulative)", "Changes since last FULL", "Grows during the week", "Full + latest differential"],
+     ["Synthetic full", "Built from full + incrementals/differentials offline", "No load on production", "Like a full backup"]]},
+   {"title": "Redundancy vs. replication vs. snapshot vs. backup", "headers": ["", "HW failure", "Site disaster", "Deleted/corrupted", "Ransomware", "Typical RPO"], "rows": [
+     ["Redundancy (RAID, clusters)", "Yes", "No", "No (errors kept)", "No", "0"],
+     ["Replication", "Yes", "Yes", "No (errors replicated)", "No (encryption replicated)", "0 - minutes"],
+     ["Snapshot", "No (same array)", "No", "Yes, short-term", "Only if immutable", "Minutes - hours"],
+     ["Backup", "Yes", "Yes if off-site", "Yes, long history", "Yes if immutable or offline", "Backup interval (e.g. 24 h)"]]},
+   {"title": "SLA table", "headers": ["Availability", "RTO", "RPO", "Downtime / year"], "rows": [
+     ["99.999 %", "30 min", "0", "5 min"],
+     ["99.99 %", "2 h", "15 min", "1 h"],
+     ["99.9 %", "24 h", "2-6 h", "9 h"],
+     ["99 %", "2 days", "12-24 h", "4 days"]]},
+   {"title": "Hardware vs. software RAID", "headers": ["Hardware RAID", "Software RAID"], "rows": [
+     ["Guaranteed performance, no CPU use", "Low cost, uses existing CPU"],
+     ["Many OSes, hot swap, battery-backed cache, auto rebuild", "Flexible, many RAID levels"],
+     ["Separate from OS, hardware encryption", "Tied to the OS, booting from it is risky"],
+     ["Higher cost, proprietary management", "CPU load under heavy I/O (SSDs)"]]}
+  ],
+  "remember": [
+   "Capacity: 0 = n, 1/10/100 = n/2, 5 = n-1, 6 = n-2, 50 = (n-1) per set, 60 = (n-2) per set.",
+   "Parity costs writes: 5 'High', 6 'Very high'.",
+   "RPO = Point = data. RTO = Time = downtime.",
+   "3-2-1-1-0: 3 copies, 2 media, 1 off-site, 1 immutable/offline, 0 restore errors.",
+   "Incremental = since last backup; differential = since last FULL."
+  ],
+  "traps": [
+   "RAID is not a backup.",
+   "RAID 10 and 0+1 have the same capacity, but 0+1 is fragile.",
+   "Differential restore = full + LATEST differential only.",
+   "Immutable backups do not protect against media failure - keep several copies."
+  ]
+ },
+ {
+  "lecture": 9,
+  "title": "Fire Protection and Physical Security",
+  "file": "PowerPoint-9.pdf",
+  "summary": [
+   "Fire needs heat, fuel and oxygen; removing one element prevents or extinguishes it.",
+   "Extinguishant requirements: reaches inside racks/devices, electrically non-conducting, no damage, no residue, safe for humans, not (too) harmful to the environment.",
+   "Not used: water (conducts, damages; water mist is the exception), foam and dry powder (hard to deliver, residues), CO2 (lethal to humans), wet chemical (for grease fires).",
+   "Clean agents: displace oxygen 21 % -> ~12-15 % (inert gases: nitrogen, argon, Inergen); remove heat (FM-200, FE-36, Novec 1230); inhibit chain reaction (Halons, Halotron BrX).",
+   "Halons banned since 1994; new HFC systems (FM-200) banned in the EU from 2025; 3M stopped Novec 1230 (PFAS).",
+   "Detectors: smoke (early; above the ceiling, below the raised floor and in the room; spot or aspirating e.g. VESDA), flame (too slow for smoldering fires), heat (70-80 C, too slow).",
+   "Extinguishers are portable/manual; suppression systems are fixed, automatic, flood the room, need a well-sealed room; tanks up to 100 m away.",
+   "Gas is expensive (~15 000 EUR/bottle); high-pressure water mist is local and controlled, cheap and environmentally friendly; pre-action sprinklers (dry pipes) at building level.",
+   "Concrete walls release water when heated; devices and media should stay below ~70 C and 85 % RH; cable runs outside are vulnerable. Fire protection rooms add protection.",
+   "Real fires: ING Bucharest 2016 (noise destroyed HDDs), OVHcloud 2021 (no automatic suppression), NIRS 2025 (Li-ion batteries moved during maintenance).",
+   "Physical security: concentric zones (site perimeter, building access point, internal sensitive zones).",
+   "Discreet signs, landscaping, professional CCTV on all entry points (PTZ moves unpredictably), 24x7 guard tours, all incidents logged, protect generators etc.",
+   "Access control: who (multifactor: card + PIN/biometrics), when, where; log everyone; mantraps prevent tailgating; visitors pre-booked, authenticated, accompanied; key control.",
+   "Building: strong exterior, no exterior walls/windows for sensitive rooms, internal walls > 30 cm slab-to-slab, strong metal-cored doors.",
+   "Server room: automatically locking doors, no windows or false ceiling, failsafe climate, sealed cable entries, raised floor >= 30 cm (60-100 cm), static-resistant unwaxed floor, locked racks, motion detectors.",
+   "Contamination: circulate internal air, filter outside air and close dampers on smoke alarm; no paper, trash or packaging inside."
+  ],
+  "tables": [
+   {"title": "Extinguishing agents", "headers": ["Agent", "Suitable?", "Why"], "rows": [
+     ["Water (sprinkler)", "No (except mist/pre-action)", "Conducts electricity, damages equipment"],
+     ["High-pressure water mist", "Yes", "Local, controlled amount, cheap, eco-friendly"],
+     ["Foam / dry powder", "No", "Hard to deliver into racks, damage, conductive residues"],
+     ["CO2", "Only unmanned", "Cheap, safe for equipment, lethal to humans"],
+     ["Wet chemical", "No", "Designed for grease/cooking oil fires"],
+     ["Inert gases (N2, Ar, Inergen)", "Yes", "Displace oxygen to ~12-15 %, safe for short durations"],
+     ["FM-200, FE-36, Novec 1230", "Yes (regulation tightening)", "Remove heat, no residue"],
+     ["Halons", "Banned (1994)", "Inhibit chain reaction; ozone depletion"]]},
+   {"title": "Fire detectors", "headers": ["Detector", "Detects", "Speed"], "rows": [
+     ["Smoke (spot / aspirating VESDA)", "Tiny smoke particles", "Early - best when placed correctly"],
+     ["Flame", "Visible / infrared light", "Too slow for smoldering fires"],
+     ["Heat", "Temperature rise (70-80 C)", "Too slow"]]},
+   {"title": "Physical security layers", "headers": ["Zone", "Controls"], "rows": [
+     ["Site perimeter", "Fence, guards, landscaping, bollards, discreet signs"],
+     ["Building access point", "Receptionist/guard, single entry, CCTV"],
+     ["Internal sensitive areas", "Card access zones, MFA, mantraps, logging, locked racks"]]}
+  ],
+  "remember": [
+   "Fire triangle: Heat - Fuel - Oxygen.",
+   "Clean agent mechanisms: O2 down / heat out / chain stop.",
+   "Detectors: smoke early, flame and heat too slow.",
+   "Mantrap = anti-tailgating."
+  ],
+  "traps": [
+   "Water mist IS used; plain water sprinklers are not.",
+   "CO2 is safe for equipment but lethal to people.",
+   "Gas suppression needs a sealed room - keep doors closed.",
+   "Halon is banned - never the 'best' answer."
+  ]
+ },
+ {
+  "lecture": 10,
+  "title": "Networking",
+  "file": "PowerPoint-10.pdf",
+  "summary": [
+   "Traditional hierarchy (access, aggregation, core) overloads with VM traffic; data center fabrics (leaf-spine / CLOS) use horizontal communication and act like one large logical switch, scaled by adding fabric switches.",
+   "AI: separate front-end (classic leaf-spine Ethernet) and back-end GPU fabric (non-blocking, lossless, very low latency, RDMA). InfiniBand dominates, Ethernet RoCEv2 / Ultra Ethernet 1.0 catching up; 800G mainstream, 1.6T ramping.",
+   "Media: LAN copper twisted pair (typically 10 Gbps; DAC up to 800 Gbps in-rack) or fiber (100-800 Gbps); SAN FC or Ethernet-based; KVM/management (iLO, iDRAC) over copper.",
+   "Each server: at least 2 LAN + 2 SAN + 1 management = 5 cables (blades connect via the chassis).",
+   "Cabling concepts: Top of Rack, End of Row (also dual), Middle of Row, Two Row Switching.",
+   "Patch cabling keeps things tidy and modular; congestion causes human errors and cooling problems.",
+   "Cable runs must not impair performance or cooling, ensure EMC and allow changes. Underfloor for fixed cabling (power, water), overhead for network cabling, trays for fiber.",
+   "Best practices: plan, patch cables, color codes per purpose, avoid interference, do not mix copper data and power cables, document and label.",
+   "WAN redundancy: multiple ISPs/private links, Active-Active (load sharing + failover) or Active-Passive (failover), physically diverse paths (C-Lion1 cut twice in 2024).",
+   "Copper: twisted pair max 100 m, 25/40 Gbps only up to 30 m (Cat8), 10GBASE-T is the norm; DAC few meters.",
+   "Optics: transceivers with lasers/LEDs per wavelength, up to 1.6 Tbps (800G mainstream); modules SFP to OSFP.",
+   "Connectors: LC duplex most common, MPO/MTP for parallel 40-800G, SN/CS emerging, E2000 with shutter. UPC (blue, flat) vs. APC (green, 8 degree, lower return loss, not compatible).",
+   "Capacity: SDM (more fibers), TDM (PDH/SDH), WDM (wavelengths). WDM parts: transponder, mux/demux, OADM, amplifier.",
+   "CWDM: 20 nm spacing, up to 18 (commonly 8) channels, 1-25 Gbps, cheap passive. DWDM: 40-96 channels, 400G-1.6T per channel, up to ~100 Tbps per fiber.",
+   "DR between DCs: synchronous replication (real-time, max ~100 km), asynchronous for longer distances (loss > 5 s < 5 min).",
+   "Finland: ISPs (Elisa, Telia, TDC, DNA), local ISPs, dark fiber leasing (dominant ISP must lease), Mikkeli-Helsinki 1-2 ms. IX: FICIX (Espoo, Helsinki, Oulu), TREX Tampere, Netnod Stockholm."
+  ],
+  "tables": [
+   {"title": "Cabling architectures", "headers": ["Concept", "+", "-"], "rows": [
+     ["Top of Rack", "Small cable volume, less horizontal cabling, easy to add servers, high density", "Ports used inefficiently, many switches, fixed access/aggregation, limited scalability"],
+     ["End of Row", "Flexible, scalable, efficient port use, simple MACs, more space for servers", "High horizontal cable volume, many patches"],
+     ["Dual End of Row", "Like EoR + redundancy", "Like EoR, one less rack for servers"],
+     ["Middle of Row", "Like EoR, shorter cable distances", "Like EoR, more horizontal cables, many patches"],
+     ["Two Row Switching", "Flexible, efficient ports, 2 locations, shorter backbone", "Large horizontal cable volume, many patches"]]},
+   {"title": "Optical module form factors", "headers": ["Module", "Max bandwidth", "Range", "Use"], "rows": [
+     ["SFP", "1 Gbps", "160 km", "Legacy, access"],
+     ["SFP+", "10 Gbps", "80 km", "Enterprise, DC aggregation"],
+     ["SFP28", "25 Gbps", "40 km", "Modern switches, servers"],
+     ["QSFP+", "40 Gbps", "40 km", "Core, short-haul"],
+     ["QSFP28", "100 Gbps", "40 km", "DC, aggregation, backbone"],
+     ["QSFP56", "200 Gbps", "10 km", "High-performance DC"],
+     ["QSFP-DD", "800 Gbps", "10 km", "Large DCs, core"],
+     ["OSFP", "1.6 Tbps", "10 km", "Hyperscale, AI"],
+     ["CFP/CFP2/CFP4", "100-400 Gbps", "Long-haul, metro", "Telecom backbones"]]},
+   {"title": "Optical connectors", "headers": ["Connector", "Fibers", "Notes"], "rows": [
+     ["LC", "2 (duplex)", "Most common overall, UPC or APC"],
+     ["MPO/MTP", "8/12/16/24", "Parallel optics, 40-800G short reach"],
+     ["SN / CS", "2 per connector", "Emerging, 400G/800G breakouts, smaller than LC"],
+     ["E2000", "2", "Built-in dust shutter, telecom"]]},
+   {"title": "CWDM vs. DWDM", "headers": ["", "CWDM", "DWDM"], "rows": [
+     ["Channel spacing", "20 nm", "Dense"],
+     ["Channels", "Up to 18 (commonly 8)", "40-96"],
+     ["Per channel", "1-25 Gbps", "400 Gbps - 1.6 Tbps"],
+     ["Distance / cost", "Shorter, no amplifiers, cheap passive units", "Long distance, thousands to tens of thousands EUR"]]}
+  ],
+  "remember": [
+   "5 cables per server: 2 LAN + 2 SAN + 1 mgmt.",
+   "APC = Angled = green; UPC = blue.",
+   "Synchronous <= ~100 km; farther = asynchronous.",
+   "SFP 1 / SFP+ 10 / SFP28 25 / QSFP28 100 / QSFP-DD 800 / OSFP 1600."
+  ],
+  "traps": [
+   "APC and UPC are not physically compatible.",
+   "Twisted pair: 100 m max, but 25/40 Gbps only 30 m.",
+   "Underfloor is for fixed cabling; network goes overhead.",
+   "Quiz Q32 says QSFP-DD 'up to 400 Gbps'; the slide table says up to 800 Gbps."
+  ]
+ },
+ {
+  "lecture": 11,
+  "title": "DCIM (Data Center Infrastructure Management)",
+  "file": "PowerPoint-11.pdf",
+  "summary": [
+   "DCIM combines software, hardware monitoring, facility systems and IT operations into a real-time view of the physical infrastructure - bridging IT and facility.",
+   "Before DCIM: facilities used BMS (power, HVAC), IT used its own monitoring; they did not communicate.",
+   "DCIM monitors and manages power, cooling/environment, rack space and capacity, cabling and assets, IT health and placement, security, workflow/lifecycle - 'data center telematics'.",
+   "Key capabilities: power monitoring (UPS/PDU/breaker loads, overload risk, PUE), thermal (temperature, humidity, airflow, hotspots), asset/capacity (rack contents, U-space, weight, cabling, digital twin), alarms (door, water leak, fire, badge/camera), workflow (install, move, decommission, work orders, audit), IT integration (utilization, predictive analytics).",
+   "Features: discover, visualize, model, control, report, predict; automatic discovery, MAC modeling, workflow, analytics, predictive capacity, links/control.",
+   "Discovery via SNMP, Modbus, BACnet, IPMI/Redfish; infrastructure devices often in closed networks for security.",
+   "Interactive 3D views show the web of relationships in the power chain - from the street transformer to every device.",
+   "Extra sensors are cheap (32 IP sensors ~500 EUR).",
+   "Integrations: migrate VMs by temperature, turn off cooling at low load, link programs to revenue, warn about feeds from the same distribution network.",
+   "AI-powered DCIM: predictive maintenance (UPS batteries, PDUs, cooling), energy optimization (10-20 % savings), capacity forecasting, anomaly detection (less alert fatigue), recommendations, digital twin what-ifs, ESG/PUE, workload placement.",
+   "Why DCIM: energy costs, dense racks (20-50 kW; AI 120-230 kW), sustainability, hybrid cloud, downtime, EU reporting (>= 500 kW report energy and PUE yearly).",
+   "Cost: basic 4000-5000 EUR (10 IPs); 15 racks/400 servers ~10 000 EUR; 1.5 MW/100 racks ~1 000 000 EUR.",
+   "Tools/demos: RackTables, OpenDCIM, NetBox (DCIM + IPAM).",
+   "Trends 2026: racks toward 1 MW, liquid cooling standard for AI, 800 V DC, software consolidation (BMS + power + SCADA into DCIM), fiber densification, busbars (~70 %), grid connection bottleneck (6-8 years in Frankfurt)."
+  ],
+  "tables": [
+   {"title": "DCIM key capabilities", "headers": ["Capability", "Examples"], "rows": [
+     ["Power monitoring", "UPS, PDU, breaker loads; overload risk; PUE"],
+     ["Thermal / environmental", "Temperature, humidity, airflow, hotspots, cooling capacity"],
+     ["Asset & capacity", "Rack contents, U-space, weight, cabling, digital twin"],
+     ["Environmental & security alarms", "Door open, water leak, fire system, camera and badge events"],
+     ["Workflow & lifecycle", "Install, move, decommission, work orders, change tracking"],
+     ["IT integration", "Utilization data, predictive analytics"]]},
+   {"title": "AI-powered DCIM", "headers": ["Function", "Example", "Benefit"], "rows": [
+     ["Predictive maintenance", "UPS battery degradation, PDU anomalies, cooling failures", "Less downtime"],
+     ["Energy optimization", "Fan speeds, airflow, setpoints", "10-20 % energy savings"],
+     ["Capacity forecasting", "When space/power/cooling runs out", "Faster planning"],
+     ["Anomaly detection", "Power spikes, rising rack temperatures", "Less alert fatigue"],
+     ["Digital twin", "'What if this UPS fails?', 'What if we add 130 kW racks?'", "Predictive insight"]]}
+  ],
+  "remember": [
+   "DCIM = IT + Facility in one view.",
+   "Protocols: SNMP, Modbus, BACnet, IPMI/Redfish.",
+   "Costs: 5k / 10k / 1M EUR."
+  ],
+  "traps": [
+   "DCIM does not replace backups or fix hardware - it monitors, models and automates.",
+   "EED (lecture 5) threshold for waste heat is 1 MW; DCIM lecture reporting threshold is 500 kW."
+  ]
+ }
+]
